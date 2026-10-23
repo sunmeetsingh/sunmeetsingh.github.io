@@ -12,7 +12,7 @@
       --text: #1C1A18;
       --text-muted: #6B6058;
       --border: #DCD6CD;
-      --accent-oak: #A88344;
+      --accent-oak: #7A583B;
       --accent-brass: #C9A96E;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,26 +21,49 @@
       background: #F5F0EB;
       color: var(--text);
       line-height: 1.5;
-      padding: 40px 20px;
+      padding: 36px 20px;
+    }
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1C1A18;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .toolbar a, .toolbar button {
+      background: #C9A96E;
+      color: #1C1A18;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
     }
     .sheet {
       max-width: 960px;
-      margin: 0 auto 40px auto;
+      margin: 0 auto 36px auto;
       background: var(--bg);
-      padding: 48px;
+      padding: 44px 48px;
       box-shadow: 0 4px 24px rgba(0,0,0,0.08);
       border-radius: 8px;
     }
     .header {
       border-bottom: 2px solid var(--text);
-      padding-bottom: 20px;
-      margin-bottom: 32px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
     }
     .header h1 {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
@@ -56,36 +79,79 @@
     }
     .meta-box strong { color: var(--text); }
     h2 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin: 28px 0 16px 0;
+      padding-bottom: 6px;
+      margin: 24px 0 14px 0;
     }
-    .render-container {
-      width: 100%;
-      text-align: center;
-      margin: 20px 0;
-      background: #FAFAFA;
-      border: 1px solid var(--border);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin: 16px 0 24px 0;
+    }
+    .render-box {
+      border: 1.5px solid var(--text);
       border-radius: 6px;
       overflow: hidden;
+      background: #FAFAFA;
+      text-align: center;
+      padding: 10px;
     }
-    .render-container img {
-      max-width: 100%;
-      max-height: 520px;
+    .render-box img {
+      width: 100%;
+      max-height: 440px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
+      border-radius: 4px;
     }
-    .drawing-container {
-      width: 100%;
-      margin: 20px 0;
+    .render-caption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .summary-card {
+      background: #FAF8F5;
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 16px;
+      font-size: 12.5px;
+    }
+    .summary-card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .summary-card ul {
+      list-style: none;
+    }
+    .summary-card li {
+      margin-bottom: 8px;
+      padding-left: 14px;
+      position: relative;
+    }
+    .summary-card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-oak);
+      font-weight: bold;
+    }
+    .drawing-container {
+      width: 100%;
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
       background: #FFFFFF;
     }
     .drawing-container img, .drawing-container svg {
@@ -96,13 +162,14 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
-      margin: 16px 0;
+      font-size: 12.5px;
+      margin: 12px 0;
     }
     th, td {
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-bottom: 1px solid var(--border);
       text-align: left;
+      vertical-align: top;
     }
     th {
       background: #F9F7F4;
@@ -111,23 +178,23 @@
     }
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       font-size: 11px;
       font-weight: 600;
       background: #EDE8E1;
       color: #3D3D3D;
     }
-    .badge-brass { background: #FBF5EB; color: #9E7431; }
+    .badge-primary { background: #FBF5EB; color: #8C6239; border: 1px solid #E6D5B8; }
     .checklist {
       list-style: none;
-      margin: 12px 0;
+      margin: 10px 0;
     }
     .checklist li {
       position: relative;
-      padding-left: 24px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      padding-left: 22px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
     }
     .checklist li::before {
       content: "✓";
@@ -140,180 +207,247 @@
     .notice {
       background: #FBF5EB;
       border-left: 4px solid var(--accent-oak);
-      padding: 14px 18px;
-      margin: 20px 0;
-      font-size: 13px;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 12.5px;
     }
     @media print {
       body { background: #FFFFFF; padding: 0; }
-      .sheet { box-shadow: none; padding: 24px; margin-bottom: 0; page-break-after: always; }
+      .toolbar { display: none; }
+      .sheet { box-shadow: none; padding: 20px 24px; margin-bottom: 0; page-break-after: always; }
       .sheet:last-child { page-break-after: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- SHEET 1: OVERVIEW & 3D VISUALIZATION -->
+  <div class="toolbar">
+    <span><strong>Schreiner-Dossier (A4 Druckansicht)</strong> — Bereit für PDF-Export oder Direktversand an den Schreiner</span>
+    <button onclick="window.print()">Als PDF speichern / Drucken (Cmd+P)</button>
+  </div>
+
+  <!-- ==================== SHEET 1: VISUALISIERUNG, KERNMASSE & KÜHLER-SPEZIFIKATION ==================== -->
   <div class="sheet">
     <div class="header">
       <div>
-        <h1>SCHREINER-DOSSIER &amp; AUSSCHREIBUNG</h1>
-        <p>Einbau-Getränkestation (Kaffee &amp; Bar Konsole) · 1200 mm Nische</p>
+        <h1>SCHREINER-DOSSIER &amp; OFFERTANFRAGE</h1>
+        <p>Massgeschneiderte Getränkestation (Kaffee- &amp; Weinbar) · 1200 mm Nische (60 / 60 Split)</p>
       </div>
       <div class="meta-box">
         <div><strong>Objekt:</strong> Zwyssigstrasse 11, 8047 Zürich</div>
-        <div><strong>Raum:</strong> Korridor Süd / Nische vor Wintergarten</div>
-        <div><strong>Datum:</strong> September 2026</div>
+        <div><strong>Einbauort:</strong> Nische (1200 mm) beim Wohn-/Essbereich</div>
+        <div><strong>Stand:</strong> Oktober 2026</div>
       </div>
     </div>
 
-    <h2>1. Visualisierung &amp; Designabsicht</h2>
-    <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px;">
-      Massgeschneiderte 1.20 m Getränkestation ("Day-to-Night"): Am Morgen professionelle Espressostation auf pflegeleichtem Quarzstein, am Abend beleuchtete Weinbar mit unterbaufähigem Weinkühler, Gläserhängeschienen und Rauchglas-Vitrinenoberschrank.
-    </p>
-
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;">
-      <div style="border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #FAFAFA; text-align: center; padding: 8px;">
-        <img src="render_oak.jpg" alt="Option A: Eiche geölt" style="max-height: 440px; width: 100%; object-fit: contain;">
-        <div style="font-size: 11px; font-weight: 600; color: var(--text); margin-top: 6px;">Option A: Eiche geölt / Vollschubladen (Warm Contemporary)</div>
+    <h2>1. Referenz-Design &amp; Konstruktionsprinzip (Bevorzugte Ausführung)</h2>
+    <div class="hero-grid">
+      <div class="render-box">
+        <img src="render_walnut.jpg" alt="Bevorzugtes Referenz-Mockup: 1200mm Getränkestation">
+        <div class="render-caption">HAUPTENTWURF (MASSGEBLICHE REFERENZ FÜR AUFTEILUNG &amp; DESIGN)</div>
       </div>
-      <div style="border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: #FAFAFA; text-align: center; padding: 8px;">
-        <img src="render_walnut.jpg" alt="Option B: Nussbaum &amp; offenes Regal" style="max-height: 440px; width: 100%; object-fit: contain;">
-        <div style="font-size: 11px; font-weight: 600; color: var(--text); margin-top: 6px;">Option B: Amerikanischer Nussbaum / Mit offenem Tablar-Regal</div>
+      <div class="summary-card">
+        <h3>Zusammenfassung der Bauweise</h3>
+        <ul>
+          <li><strong>Gesamtbreite 1200 mm (600 / 600 mm Raster):</strong> Exakte Halbierung in zwei 600-mm-Module.</li>
+          <li><strong>Unterbau Links (600 mm):</strong> Nische für unterbaufähigen 2-Zonen-Weinkühler (flächenbündig eingeschoben, Frontlüftung über schwarzen Sockelrost).</li>
+          <li><strong>Unterbau Rechts (600 mm):</strong>
+            <br>– <em>Oben:</em> <strong>2 × Schubladen</strong> (je 160 mm Fronthöhe) mit Vollauszug und schlanken Griffen in Messing gebürstet (für Barista-Tools, Siebträger, Bohnen).
+            <br>– <em>Unten:</em> <strong>2 × offene Regalfächer</strong> (je ~220 mm lichte Höhe, getrennt durch 1 festen Fachboden) für Kaffee-/Teedosen.
+          </li>
+          <li><strong>Arbeitsplatte (Höhe ~900 mm):</strong> 20 mm Quarzstein / Keramik (Hellgrau matt) für Espressomaschine &amp; Kaffeemühle.</li>
+          <li><strong>Rückwand (Raumhoch ~2420 mm):</strong> Durchgehende vertikale Akustik-Holzlamellen auf schwarzem Filz (Schalldämmung für Kaffeemühle + unsichtbare Kabelführung).</li>
+          <li><strong>Oberschrank / Vitrine (1200 × 400 × 320 mm):</strong> Volle Breite, Holzrahmen mit 2 Rauchglas-Türen, innen oben eingefräste 2700K LED-Lichtleiste.</li>
+          <li><strong>Gläserhalterung (Undermount):</strong> Messing-Schienen unter dem Oberschrank für hängende Weingläser (3 Reihen links, 3–4 Reihen rechts).</li>
+        </ul>
       </div>
     </div>
 
-    <h2>2. Kernmasse &amp; Raster (in mm)</h2>
+    <h2>2. Massübersicht nach Bauteilen (in mm)</h2>
     <table>
       <thead>
         <tr>
-          <th>Bauteil</th>
-          <th>Masse (B × T × H)</th>
-          <th>Funktion / Spezifikation</th>
+          <th style="width: 24%;">Bauteil</th>
+          <th style="width: 24%;">Masse (B × T × H)</th>
+          <th>Ausführung &amp; Konstruktionsdetails</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Gesamt-Nischenmass</strong></td>
+          <td><strong>Gesamtanlage</strong></td>
           <td><strong>1200 × 600 × ~2420 mm</strong></td>
-          <td>Volle Raumhöhe bis Decke, vertikale Eichen-Akustiklamellen auf schwarzem Filz</td>
+          <td>Einbaumöbel in 1.20 m Ecke/Nische; Rückwand raumhoch verkleidet mit Akustiklamellen</td>
         </tr>
         <tr>
-          <td><strong>Arbeitsplatte (Countertop)</strong></td>
+          <td><strong>Arbeitsplatte</strong></td>
           <td>1200 × 600 × 20 mm</td>
-          <td>Arbeitshöhe 900 mm OKFF. Quarzkomposit / Dekton matt, 150 mm Rückwand-Aufkantung</td>
+          <td>Oberkante <strong>~900 mm OKFF</strong>. Quarzstein / Dekton (Hellgrau matt), inkl. Kabeldurchlass hinten</td>
         </tr>
         <tr>
-          <td><strong>Modul Links (600 mm)</strong></td>
-          <td>600 × 585 × 825 mm</td>
-          <td>Nische für unterbaufähigen 2-Zonen-Weinkühler (z.B. Liebherr / Swisscave / Miele)</td>
+          <td><strong>Unterbau Links (Kühler)</strong></td>
+          <td>Lichtmass: <strong>600 × 580 × 825 mm</strong></td>
+          <td>Einbaunische für 60 cm Unterbau-Weinkühler (Gerätemasse siehe Tabelle 3 unten)</td>
         </tr>
         <tr>
-          <td><strong>Modul Rechts (600 mm)</strong></td>
-          <td>600 × 580 × 800 mm</td>
-          <td>3 Schubladen mit Vollauszug (Blum Legrabox): Tools (130 mm), Bohnen (240 mm), Flaschen (410 mm)</td>
+          <td><strong>Unterbau Rechts (Kombi)</strong></td>
+          <td>Aussen: <strong>600 × 580 × 880 mm</strong></td>
+          <td>
+            • <strong>2 × Schubladen oben:</strong> Fronthöhe je <strong>160 mm</strong> (Total 320 mm), Vollauszug Soft-Close<br>
+            • <strong>2 × Offene Fächer unten:</strong> Gesamthöhe <strong>~460 mm</strong> (mit 1 Mittelboden → 2 Fächer à ~220 mm)<br>
+            • <strong>Sockelblende:</strong> Höhe <strong>80–100 mm</strong> (fluchtend mit Lüftungssockel des Weinkühlers links)
+          </td>
         </tr>
         <tr>
-          <td><strong>Oberschrank (Display)</strong></td>
-          <td>1200 × 320 × 450 mm</td>
-          <td>Schwarze Alurahmen-Glastüren mit 4 mm ESG Rauchglas, LED-Warmtonbeleuchtung (2700K)</td>
+          <td><strong>Nischen-Freiraum Mitte</strong></td>
+          <td>1200 × 600 × <strong>580 mm (H)</strong></td>
+          <td>Abstand zwischen Arbeitsplatte (900 mm) und UK Oberschrank (~1480 mm) für Espressomaschine/Mühle</td>
         </tr>
         <tr>
-          <td><strong>Gläserhalter (Undermount)</strong></td>
-          <td>5 Schienenreihen</td>
-          <td>Messing gebürstet, bündig unter Oberschrank montiert für Stielgläser (kopfüber)</td>
+          <td><strong>Vitrinen-Oberschrank</strong></td>
+          <td><strong>1200 × 320 × 400 mm</strong></td>
+          <td>Holz-Korpusrahmen mit 2 × Rauchglas-Fronten (4 mm ESG), integrierte 2700K LED-Leiste oben innen</td>
         </tr>
         <tr>
-          <td><strong>Sockel</strong></td>
-          <td>Höhe 100 mm</td>
-          <td>Mit integriertem schwarzen Lüftungsgitter links (min. 200 cm² Querschnitt)</td>
+          <td><strong>Gläserhalter (Unten)</strong></td>
+          <td>6–7 Schienen (T: ~280 mm)</td>
+          <td>Messing gebürstet, unter dem Oberschrank verschraubt (3 Reihen links, 3–4 Reihen rechts)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Referenzgeräte Weinkühler (Masse für Nischenplanung Links)</h2>
+    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
+      Die linke 600-mm-Nische ist auf das europäische Standardmass für <strong>unterbaufähige 60-cm-Weinkühler (Frontbelüftung über Sockel)</strong> ausgelegt. Folgende Geräte aus unserer Auswahl dienen als exakte Massreferenz:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Modell (Auswahl Zürich / Galaxus)</th>
+          <th>Exakte Gerätemasse (B × T × H)</th>
+          <th>Kapazität / Zonen</th>
+          <th>Geräusch</th>
+          <th>Einbau- &amp; Lüftungsanforderung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Swisscave WIB-60DF</strong> <span class="badge badge-primary">Beispiel-Referenz 1</span></td>
+          <td><strong>595 × 575 × 820 mm</strong><br><span style="color:var(--text-muted);font-size:11px;">(59.5 × 57.5 × 82.0 cm)</span></td>
+          <td>~26–29 Flaschen · 2 Zonen</td>
+          <td>38 dB</td>
+          <td>Unterbaufähig, Frontlüftung durch integriertes Sockelgitter (kein Wandabstand hinten nötig)</td>
+        </tr>
+        <tr>
+          <td><strong>Liebherr UWTes 1672 Vinidor</strong> <span class="badge badge-primary">Beispiel-Referenz 2</span></td>
+          <td><strong>597 × 577 × 820–870 mm</strong><br><span style="color:var(--text-muted);font-size:11px;">(59.7 × 57.7 × 82.0–87.0 cm)</span></td>
+          <td>~34 Flaschen · 2 Zonen</td>
+          <td>36–38 dB</td>
+          <td>Unterbaufähig, Stellfüsse höhenverstellbar (820–870 mm) für bündigen Anschluss unter Steinplatte</td>
+        </tr>
+        <tr>
+          <td><strong>Miele KWTUS 7096 E</strong></td>
+          <td><strong>597 × 579 × 819 mm</strong><br><span style="color:var(--text-muted);font-size:11px;">(59.7 × 57.9 × 81.9 cm)</span></td>
+          <td>~34 Flaschen · 2 Zonen</td>
+          <td>37 dB</td>
+          <td>Unterbaufähig, grifflos (Push2open), Sockelbelüftung vorne</td>
+        </tr>
+        <tr>
+          <td><strong>Caso WineChef Pro 40 / Climadiff CBU50D2B</strong></td>
+          <td><strong>595 × 575 × 820 mm</strong><br><span style="color:var(--text-muted);font-size:11px;">(59.5 × 57.5 × 82.0 cm)</span></td>
+          <td>~38–44 Flaschen · 2 Zonen</td>
+          <td>39 dB</td>
+          <td>Unterbaufähig, Frontlüftung über schwarzen Gerätesockel</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- SHEET 2: TECHNICAL DRAWINGS & DETAILS -->
+  <!-- ==================== SHEET 2: WERKZEICHNUNG (SVG), MATERIALLISTE & ELEKTRO ==================== -->
   <div class="sheet">
     <div class="header">
       <div>
-        <h1>WERKZEICHNUNG &amp; SCHNITT (MASSE IN MM)</h1>
-        <p>Frontansicht &amp; Seitenprofil · 600 / 600 mm Aufteilung</p>
+        <h1>WERKZEICHNUNG, MATERIALIEN &amp; TECHNIK</h1>
+        <p>Frontansicht &amp; Seitenschnitt (alle Masse in mm) · Spezifikation für Offerte</p>
       </div>
       <div class="meta-box">
-        <div><strong>Plannummer:</strong> ZW11-BAR-001</div>
-        <div><strong>Status:</strong> Freigabe zur Offertstellung</div>
+        <div><strong>Plannummer:</strong> ZW11-BAR-001 (Rev. 2)</div>
+        <div><strong>Referenz:</strong> 2 Schubladen + 2 Offene Regale</div>
       </div>
     </div>
 
-    <h2>3. Masspläne (Front- &amp; Seitenansicht)</h2>
+    <h2>4. Masszeichnung (Frontansicht &amp; Seitenschnitt in mm)</h2>
     <div class="drawing-container">
-      <img src="elevation.svg" alt="Technical Elevation Drawing">
+      <img src="elevation.svg" alt="Masszeichnung Getränkestation 1200mm">
     </div>
 
-    <h2>4. Materialliste &amp; Beschläge (Schreiner-Vorgaben)</h2>
+    <h2>5. Material- &amp; Beschlagsliste (Vorgaben für Schreiner)</h2>
     <table>
       <thead>
         <tr>
-          <th>Komponente</th>
-          <th>Material / Ausführung</th>
-          <th>Hersteller / Modell</th>
+          <th style="width: 24%;">Komponente</th>
+          <th style="width: 46%;">Material / Ausführung</th>
+          <th>Details / Richtfabrikat</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Fronten Schubladen</td>
-          <td>Echtholzfurnier Eiche natur, stumpf gefügt, matt geölt</td>
-          <td>Passend zu OAKO Eichen-Schreibtisch</td>
+          <td><strong>Holzart / Furnier</strong></td>
+          <td>
+            <strong>Amerikanischer Nussbaum geölt</strong> (gemäss Haupt-Mockup, warmtonig matt)<br>
+            <em>Alternativoption nach Bemusterung:</em> Eiche natur matt geölt
+          </td>
+          <td>Echtholzfurnier (19 mm Trägerplatte), durchgehender Maserbild-Verlauf bei den 2 Schubladen</td>
         </tr>
         <tr>
-          <td>Korpus Innen</td>
-          <td>19 mm Spanplatte melaminbeschichtet Anthrazit / Tiefschwarz</td>
-          <td>Egger U999 oder ähnlich</td>
+          <td><strong>Rückwand (Akustik)</strong></td>
+          <td>Vertikale Holzlamellen (ca. 27 × 12 mm) auf 9 mm schwarzem Akustikfilz (Gesamtstärke ~21 mm)</td>
+          <td>Raumhoch (~2420 × 1200 mm), verdeckte Kabelführung hinter Filz</td>
         </tr>
         <tr>
-          <td>Schubkastenführungen</td>
-          <td>Vollauszug mit integrierter Dämpfung (Blumotion)</td>
-          <td>Blum Legrabox pure, Schwarz matt</td>
+          <td><strong>Schubladen (2 Stück)</strong></td>
+          <td>Vollauszug mit gedämpftem Selbsteinzug (Soft-Close), Belastbarkeit 40 kg</td>
+          <td>Blum Legrabox pure (Anthrazit/Schwarz matt) oder Blum Movento für Holzschubkasten</td>
         </tr>
         <tr>
-          <td>Griffe</td>
-          <td>Diskrete Griffleisten oder gefräste Griffmulden Messing gebürstet</td>
-          <td>Profilgriff Messing matt</td>
+          <td><strong>Offenes Regal unten</strong></td>
+          <td>2 offene Fächer (je ~220 mm hoch) unter den Schubladen, allseitig furniert</td>
+          <td>1 × Zwischenboden (19 mm) fest oder auf unsichtbaren Tablarträgern</td>
         </tr>
         <tr>
-          <td>Rückwand</td>
-          <td>Akustik-Lamellenpaneel Eiche (27×12 mm Lamellen auf 9 mm Filz schwarz)</td>
-          <td>Woodppl / Akuwood oder werkseitig gefertigt</td>
+          <td><strong>Griffe &amp; Glashalter</strong></td>
+          <td>2 × schlanke Möbelgriffe (B: ~160–200 mm) + 6–7 × Weinglashalter-Schienen unter Oberschrank</td>
+          <td>Messing gebürstet / Champagner-Gold matt (gemäss Mockup)</td>
         </tr>
         <tr>
-          <td>Vitrinenrahmen</td>
-          <td>Schlankes Aluminiumprofil, schwarz matt eloxiert</td>
-          <td>Alu-Systemrahmen 20 mm</td>
+          <td><strong>Oberschrank / Vitrine</strong></td>
+          <td>Holz-Aussenrahmen (1200 × 400 × 320 mm) mit 2 × Rauchglas-Türen in schlankem dunklem Rahmen</td>
+          <td>4 mm ESG Rauchglas (grau/bronze getönt), gedämpfte Topfbänder (Blum Onyx Schwarz)</td>
         </tr>
         <tr>
-          <td>Vitrinenverglasung</td>
-          <td>4 mm ESG Einscheiben-Sicherheitsglas, grau getönt (Rauchglas)</td>
-          <td>Rauchglas grau/bronze</td>
+          <td><strong>LED-Beleuchtung</strong></td>
+          <td>Warmweisse LED-Lichtleiste (2700K, CRI &gt;90, 24V COB) oben innen im Oberschrank eingefräst</td>
+          <td>Alu-Einbauprofil mit opaler Abdeckung, unsichtbarer Tast-/Sensordimmer</td>
         </tr>
         <tr>
-          <td>LED-Beleuchtung</td>
-          <td>LED-Band 24V COB, 2700K warmweiss, CRI &gt;90 in Alu-Einbauprofil opal</td>
-          <td>Tastdimmer unsichtbar unter Oberschrank</td>
+          <td><strong>Arbeitsplatte</strong></td>
+          <td>20 mm Quarzkomposit, Keramik oder Dekton in Hellgrau / Warmweiss matt (pflegeleicht, säurefest)</td>
+          <td>1200 × 600 × 20 mm (entweder via Schreiner oder bauseits durch Steinmetz)</td>
         </tr>
       </tbody>
     </table>
 
     <div class="notice">
-      <strong>Wichtiger Installationshinweis für die Kühlschranknische (Links 600 mm):</strong><br>
-      Der Weinkühler wird vom Bauherrn beigestellt (unterbaufähig mit Frontbelüftung). Das Nischen-Lichtmass muss exakt <strong>Breite 602–605 mm, Tiefe min. 585 mm, Höhe 825–870 mm</strong> betragen. Der Sockel muss eine Zuluft-Aussparung von mind. 200 cm² aufweisen.
+      <strong>Elektro- &amp; Lüftungshinweise für die Ausführung:</strong><br>
+      1. <strong>Stromanschlüsse oben (über Arbeitsplatte):</strong> 4-fach Steckdose (Typ 13) dezent in die Lamellenrückwand integriert für Espressomaschine, Kaffeemühle und Waage.<br>
+      2. <strong>Stromanschlüsse unten (im Korpus):</strong> 2-fach Steckdose hinter/neben der Schubladeneinheit für den Weinkühler und den 24V-LED-Trafo.<br>
+      3. <strong>Belüftung Weinkühler:</strong> Die linke Nische benötigt <strong>keine</strong> Lüftungsschlitze in der Arbeitsplatte, da alle 4 Referenzgeräte (Swisscave / Liebherr / Miele / Caso) reine <strong>Frontlüfter über den Gerätesockel</strong> sind. Der vordere Lüftungsrost des Geräts bleibt im Sockelbereich frei.
     </div>
 
-    <h2>5. Checkliste für Offertanfrage (An den Schreiner)</h2>
+    <h2>6. Gewünschter Offertumfang</h2>
     <ul class="checklist">
-      <li>Offerte inkl. Aufmass vor Ort, Werkstattfertigung, Lieferung und fachgerechter Montage in 8047 Zürich.</li>
-      <li>Option A: Lieferung inkl. 20 mm Quarzstein-Abdeckung mit 150 mm Aufkantung.</li>
-      <li>Option B: Vorbereitung für bauseitigen Steinmetz (nur Unterbau &amp; Schrankelemente).</li>
-      <li>Verkabelung: Bereitstellung von Kabelkanälen hinter den Akustiklamellen für bauseitige Elektrozuleitung.</li>
+      <li>Aufmass vor Ort an der Zwyssigstrasse 11, 8047 Zürich sowie Holzmuster-Vorlage (Nussbaum geölt &amp; Eiche geölt).</li>
+      <li>Werkstattfertigung des Unterbaus (60/60 Split mit 2 Schubladen + 2 offenen Fächern rechts und Kühler-Nische links), der Akustik-Lamellenrückwand und des Rauchglas-Oberschranks inkl. LED und Glashaltern.</li>
+      <li>Lieferung und Komplettmontage vor Ort (Steinabdeckung 20 mm bitte als separate Position ausweisen).</li>
     </ul>
   </div>
 
