@@ -11,18 +11,17 @@
 # Room footprints come from apartment/layout.yml `bbox` (the source of truth for room sizes).
 
 living_room:
-  # Room: 482 × 445 cm (design/layout.yml bbox). plan_left = corridor/TV+K2 wall, plan_top = kitchen,
-  # plan_right = balkon glazing (sheer curtains), plan_bottom = wintergarten partition.
-  # Arco base at (430, 65) gives ~216 cm diagonal reach to center of Santiago (299, 237).
-  - { id: k2_shelves,       type: storage, label: "Kriptonite K2", w: 35,  d: 220, x: 0,   y: 120, status: purchased }
-  - { id: tv_stand,         type: fixture, label: "TV (Eiffel)",   w: 40,  d: 120, x: 45,  y: 170, status: purchased }
-  - { id: salamanca_main,   type: sofa,    label: "Salamanca",     w: 105, d: 325, x: 370, y: 112, status: purchased }
-  - { id: salamanca_chaise, type: sofa,    label: "",              w: 110, d: 105, x: 260, y: 332, status: purchased }
-  - { id: santiago_table,   type: table,   label: "Santiago",      w: 68,  d: 125, x: 265, y: 175, status: purchased }
-  - { id: wassily_1,        type: chair,   label: "Wassily",       w: 79,  d: 69,  x: 285, y: 25,  rotation: 20,  status: purchased }
-  - { id: wassily_2,        type: chair,   label: "Wassily",       w: 79,  d: 69,  x: 165, y: 345, rotation: -25, status: purchased }
-  - { id: side_table,       type: table,   label: "Side Tbl",      w: 55,  d: 55,  x: 215, y: 35,  status: considering }
-  - { id: arco_base,        type: accent,  label: "Arco",          w: 24,  d: 24,  x: 430, y: 65,  status: considering }
+  # Room: 472 × 522 cm (layout.yml bbox: x=450, y=398, w=283, h=313 @ 60 px/m).
+  # Salamanca L-sofa (325 × 216 cm, depth 88 cm) is already drawn in floorplan.svg at x=250..467, y=177..502.
+  # Thick bottom pillar block sits along x=0 at y=435..522; circular balcony pillar is at (447, 162, r=10.5).
+  # Arco base at (435, 124) gives an exact ~217 cm diagonal sweep to Santiago center (299, 294.5).
+  - { id: k2_shelves,     type: storage, label: "Kriptonite K2", w: 32, d: 175, x: 0,   y: 340, status: purchased }
+  - { id: tv_stand,       type: fixture, label: "TV (Eiffel)",   w: 36, d: 115, x: 40,  y: 355, status: purchased }
+  - { id: santiago_table, type: table,   label: "Santiago",      w: 68, d: 125, x: 265, y: 232, status: purchased }
+  - { id: wassily_1,      type: chair,   label: "Wassily",       w: 79, d: 69,  x: 315, y: 82,  rotation: 20,  status: purchased }
+  - { id: side_table,     type: table,   label: "Side Tbl",      w: 52, d: 52,  x: 242, y: 90,  status: considering }
+  - { id: wassily_2,      type: chair,   label: "Wassily",       w: 79, d: 69,  x: 145, y: 98,  rotation: -22, status: purchased }
+  - { id: arco_base,      type: accent,  label: "Arco",          w: 24, d: 24,  x: 435, y: 124, status: considering }
 
 wintergarten:
   # Room: 635 × 250 cm. Pillar (42 × 195) sits just OUTSIDE plan_top-left corner (in corridor).

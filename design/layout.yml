@@ -241,8 +241,8 @@ rooms:
   living_room:
     label: Wohnen / Essen — "The Salon"
     area_m2: 45
-    dimensions_m: { length: 6.95, width: 4.43, note: "L-shape open-plan incl. kitchen zone; pure lounge zone ~4.45 × 4.43 m below kitchen" }
-    bbox: { x: 450, y: 398, w: 289, h: 267 }   # lounge zone only — kitchen has its own bbox
+    dimensions_m: { length: 7.72, width: 4.71, note: "L-shape open-plan incl. kitchen zone; pure lounge zone ~5.22 × 4.71 m below kitchen" }
+    bbox: { x: 450, y: 398, w: 283, h: 313 }   # lounge zone only — kitchen has its own bbox
     walls:
       plan_left: interior wall to corridor (living room runs along the east side of corridor)
       plan_top: flows from kitchen (no wall)
@@ -259,8 +259,9 @@ rooms:
     fixed_elements:
       - structural pillar near plan_bottom-left (0.42 m wide × 1.95 m deep) — defines wintergarten opening edge
       - corridor-side wall is solid; TV / media wall is intended here (per concept, near pillar)
+      - circular pillar next to balcony: diameter 0.21 m, located 3.50 m from the wintergarten divider to its bottom edge, and 0.35 m from the balcony wall to its left edge.
     planned_furniture:
-      - L-shaped sofa facing media wall near the pillar
+      - L-shaped sofa (3.245 m × 2.16 m, right-hand chaise return, depth 0.88 m) placed in the bottom-right corner, shifted 5 cm away from both the balcony wall and the wintergarten divider
       - coffee table (oiled oak, 120 × 60 cm)
       - wall-mounted TV + oak shelf panel near pillar
       - accent chair (forest green)
@@ -276,8 +277,8 @@ rooms:
   balkon:
     label: Balkon (balcony)
     area_m2: 10.4
-    dimensions_m: { length: 6.95, width: 1.5 }
-    bbox: { x: 739, y: 248, w: 90, h: 417 }
+    dimensions_m: { length: 7.72, width: 1.5 }
+    bbox: { x: 738, y: 248, w: 90, h: 463 }
     walls:
       plan_left: glass wall to living_room
       plan_bottom: opens through door to wintergarten (at plan_bottom-left corner)
@@ -297,7 +298,7 @@ rooms:
     label: Wintergarten (conservatory — planned new dining room)
     area_m2: 11.5
     dimensions_m: { length: 4.76, width: 2.5, note: "dining zone inside partition; total slab ~6.35 × 2.5 m including former balkon overhang on plan_right" }
-    bbox: { x: 448, y: 665, w: 381, h: 150 }
+    bbox: { x: 447, y: 716, w: 381, h: 150 }
     walls:
       plan_top: sliding glass partition to living_room (ordered — Ernst Schweizer Aldura Slide, 2-panel fixed-left / sliding-right, RAL 7016) + short door opening to balkon at plan_right
       plan_left: solid exterior (connects to 0.42 m pillar)
