@@ -11,15 +11,18 @@
 # Room footprints come from apartment/layout.yml `bbox` (the source of truth for room sizes).
 
 living_room:
-  # Room: 482 × 445 cm (bbox-derived). plan_left = corridor/TV wall, plan_top = kitchen,
-  # plan_right = balkon glazing, plan_bottom = wintergarten partition.
-  - { id: tv_panel,        type: fixture,  label: "TV / Oak Panel", w: 200, d: 20, x: 0,   y: 130 }
-  - { id: l_sofa,          type: sofa,     label: "L-Sofa",         w: 280, d: 180, x: 80, y: 180 }
-  - { id: coffee_table,    type: table,    label: "Coffee Table",   w: 120, d: 60,  x: 160, y: 100 }
-  - { id: accent_chair,    type: accent,   label: "Forest Chair",   w: 80,  d: 80,  x: 30,  y: 360 }
-  - { id: reading_chair,   type: accent,   label: "Reading Chair",  w: 90,  d: 80,  x: 360, y: 30 }
-  - { id: sideboard,       type: storage,  label: "Sideboard",      w: 180, d: 45,  x: 50,  y: 0 }
-  - { id: floor_lamp,      type: accent,   label: "Floor Lamp",     w: 35,  d: 35,  x: 410, y: 130 }
+  # Room: 482 × 445 cm (design/layout.yml bbox). plan_left = corridor/TV+K2 wall, plan_top = kitchen,
+  # plan_right = balkon glazing (sheer curtains), plan_bottom = wintergarten partition.
+  # Arco base at (430, 65) gives ~216 cm diagonal reach to center of Santiago (299, 237).
+  - { id: k2_shelves,       type: storage, label: "Kriptonite K2", w: 35,  d: 220, x: 0,   y: 120, status: purchased }
+  - { id: tv_stand,         type: fixture, label: "TV (Eiffel)",   w: 40,  d: 120, x: 45,  y: 170, status: purchased }
+  - { id: salamanca_main,   type: sofa,    label: "Salamanca",     w: 105, d: 325, x: 370, y: 112, status: purchased }
+  - { id: salamanca_chaise, type: sofa,    label: "",              w: 110, d: 105, x: 260, y: 332, status: purchased }
+  - { id: santiago_table,   type: table,   label: "Santiago",      w: 68,  d: 125, x: 265, y: 175, status: purchased }
+  - { id: wassily_1,        type: chair,   label: "Wassily",       w: 79,  d: 69,  x: 285, y: 25,  rotation: 20,  status: purchased }
+  - { id: wassily_2,        type: chair,   label: "Wassily",       w: 79,  d: 69,  x: 165, y: 345, rotation: -25, status: purchased }
+  - { id: side_table,       type: table,   label: "Side Tbl",      w: 55,  d: 55,  x: 215, y: 35,  status: considering }
+  - { id: arco_base,        type: accent,  label: "Arco",          w: 24,  d: 24,  x: 430, y: 65,  status: considering }
 
 wintergarten:
   # Room: 635 × 250 cm. Pillar (42 × 195) sits just OUTSIDE plan_top-left corner (in corridor).
@@ -36,11 +39,11 @@ wintergarten:
   - { id: plant_2,         type: accent,   label: "Plant",         w: 50,  d: 50,  x: 560, y: 170 }
 
 corridor:
-  # Bar nook: south end of corridor, against guest_bedroom plan_right wall.
-  # Corridor narrows from 170 → 125 cm below y≈445 (the pillar).
-  - { id: bar_console,     type: storage,  label: "Bar Console",   w: 150, d: 45,  x: 0,   y: 480 }
-  - { id: wine_fridge,     type: appliance, label: "Wine Fr.",     w: 45,  d: 45,  x: 100, y: 480 }
-  - { id: bar_shelf,       type: fixture,  label: "Oak Shelf ↑",   w: 150, d: 15,  x: 0,   y: 460 }
+  # Bar nook: dead-end south alcove (125 cm wide × 195 cm deep below pillar at y=445).
+  # Bespoke 120 × 60 cm 60/60 split console flush against south end wall (y=580–640).
+  - { id: wine_cooler,      type: appliance, label: "Wine 60",     w: 60,  d: 60,  x: 0,   y: 580, status: planned }
+  - { id: bar_console,      type: storage,   label: "Bar 60",      w: 60,  d: 60,  x: 60,  y: 580, status: planned }
+  - { id: bar_upper,        type: fixture,   label: "Display ↑",   w: 120, d: 32,  x: 0,   y: 608, status: planned }
 
 master_bedroom:
   # Room: 467 × 350 cm. plan_top wall = built-in wardrobe (along bath wall).

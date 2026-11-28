@@ -1,16 +1,17 @@
 ---
 layout: null
 permalink: /design/
-title: "Zwyssigstrasse 11 — Project Dashboard"
+title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zwyssigstrasse 11 — Project Dashboard</title>
+  <title>Zwyssigstrasse 11 — Architectural Soft-Modernism</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   {% if jekyll.environment == "production" and site.google_analytics %}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
   <script>
@@ -21,135 +22,224 @@ title: "Zwyssigstrasse 11 — Project Dashboard"
   </script>
   {% endif %}
   <style>
-    /* ── Tokens ─────────────────────────────────────────────── */
     :root {
-      --bg:           #F5F0EB;
+      --bg:           #F6F4F0;
       --surface:      #FFFFFF;
-      --surface-2:    #EDE8E1;
-      --border:       #DDD6CC;
-      --border-light: #EAE4DC;
-      --text:         #1C1A18;
-      --text-2:       #6B6058;
-      --text-3:       #9C9088;
-      --brass:        #B08B4E;
-      --brass-bg:     #FBF5EB;
-      --steel:        #3D3D3D;
-      --green:        #2D4A3E;
-      --green-bg:     #EAF0ED;
-      --red-bg:       #FAF0EE;
-      --red:          #B05440;
-      --shadow-sm:    0 1px 4px rgba(0,0,0,0.06);
-      --shadow:       0 2px 12px rgba(0,0,0,0.08);
-      --shadow-lg:    0 8px 32px rgba(0,0,0,0.10);
-      --radius:       12px;
-      --radius-sm:    8px;
+      --surface-2:    #EDEAE3;
+      --border:       #E3DFD6;
+      --border-light: #EFECE6;
+      --ink:          #161615;
+      --ink-2:        #5E5952;
+      --ink-3:        #8F8980;
+      --forest:       #2D4A3E;
+      --forest-bg:    #EBF1EE;
+      --brass:        #9E7C44;
+      --brass-bg:     #F9F4EA;
+      --chrome:       #B8BDC2;
+      --warn-bg:      #FAF3E8;
+      --warn-ink:     #825B22;
+      --shadow-sm:    0 1px 3px rgba(20, 19, 17, 0.04);
+      --shadow-md:    0 10px 30px rgba(20, 19, 17, 0.07);
+      --radius:       10px;
+      --radius-sm:    6px;
+      --serif:        'Newsreader', Georgia, serif;
+      --sans:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono:         'JetBrains Mono', ui-monospace, monospace;
     }
 
-    /* ── Reset ───────────────────────────────────────────────── */
-    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior: smooth; font-size: 16px; }
+    [data-theme="dark"] {
+      --bg:           #10100F;
+      --surface:      #181816;
+      --surface-2:    #22211E;
+      --border:       #2C2A27;
+      --border-light: #24221F;
+      --ink:          #EFECE6;
+      --ink-2:        #ABA59B;
+      --ink-3:        #736E66;
+      --forest:       #6BB093;
+      --forest-bg:    #16241E;
+      --brass:        #C9A96E;
+      --brass-bg:     #241E14;
+      --chrome:       #8A9096;
+      --warn-bg:      #262015;
+      --warn-ink:     #DFBA78;
+      --shadow-sm:    0 1px 4px rgba(0, 0, 0, 0.28);
+      --shadow-md:    0 12px 34px rgba(0, 0, 0, 0.45);
+    }
 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      font-family: var(--sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* ── Nav ─────────────────────────────────────────────────── */
+    a { color: inherit; }
+
+    /* ── Sticky Gallery Nav ────────────────────────────────── */
     .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(245, 240, 235, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(246, 244, 240, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
+    [data-theme="dark"] .nav { background: rgba(16, 16, 15, 0.88); }
+
     .nav-inner {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 28px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 52px;
-      gap: 24px;
+      gap: 20px;
     }
     .nav-brand {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
       white-space: nowrap;
+    }
+    .nav-brand-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand-tag {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
     }
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .nav-links::-webkit-scrollbar { display: none; }
     .nav-links a {
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
-      color: var(--text-2);
-      padding: 5px 12px;
-      border-radius: 100px;
-      transition: all 0.15s;
+      color: var(--ink-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
     }
-    .nav-links a:hover {
-      color: var(--text);
-      background: var(--surface-2);
+    .nav-links a:hover { background: var(--surface-2); color: var(--ink); }
+    .nav-links a.nav-ext { color: var(--ink); font-weight: 500; }
+
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s, color 0.15s;
     }
+    .theme-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+    [data-theme="dark"] .icon-moon { display: none; }
+    .icon-sun { display: none; }
+    [data-theme="dark"] .icon-sun { display: inline-flex; }
 
-    /* ── Page shell ──────────────────────────────────────────── */
-    .page { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; }
-
-    /* ── Section headers ─────────────────────────────────────── */
-    .section { margin-top: 60px; }
-    .section-header {
+    /* ── Layout Shell ──────────────────────────────────────── */
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 28px 96px;
+    }
+    .section {
+      margin-top: 76px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .sec-head {
       display: flex;
       align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 24px;
     }
-    .section-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .sec-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
     }
-    .section-meta {
-      font-size: 0.78rem;
-      color: var(--text-3);
+    .sec-title {
+      font-family: var(--serif);
+      font-size: 1.75rem;
       font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sec-meta {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-3);
     }
 
-    /* ── Project header ──────────────────────────────────────── */
-    .project-header {
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--border);
+    /* ── Split Editorial Hero ──────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 1.18fr;
+      gap: 40px;
+      align-items: center;
     }
-    .project-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 600;
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--brass);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .project-title {
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 8px;
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.15rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 14px;
     }
-    .project-subtitle {
+    .hero-sub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--ink-2);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+    .hero-copy {
       font-size: 0.9rem;
-      color: var(--text-2);
-      margin-bottom: 20px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      max-width: 52ch;
     }
-    .project-pills {
+    .hero-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -157,1907 +247,1667 @@ title: "Zwyssigstrasse 11 — Project Dashboard"
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      font-size: 0.75rem;
-      font-weight: 500;
-      border-radius: 100px;
-      border: 1px solid var(--border);
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
       background: var(--surface);
-      color: var(--text-2);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-2);
     }
-    .pill-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .dot-planning  { background: #C0A882; }
-    .dot-quoting   { background: var(--brass); }
-    .dot-active    { background: #6A9E7F; }
-    .dot-done      { background: var(--green); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .dot-owned   { background: var(--forest); }
+    .dot-ordered { background: var(--brass); }
+    .dot-ready   { background: var(--ink); }
 
-    /* ── Workstream cards ────────────────────────────────────── */
-    .workstreams {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-    .ws-card {
+    .photo-frame {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .photo-frame img {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius-sm);
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .photo-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px 2px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--ink-3);
+    }
+
+    /* ── Cards & Badges ────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
-    .ws-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-    .ws-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-    .ws-status {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 100px;
-      letter-spacing: 0.04em;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .status-planning  { background: var(--surface-2); color: var(--text-2); }
-    .status-quoting   { background: var(--brass-bg); color: var(--brass); border: 1px solid #E8D4A8; }
-    .status-sourcing  { background: var(--brass-bg); color: var(--brass); border: 1px solid #E8D4A8; }
-    .status-done      { background: var(--green-bg); color: var(--green); }
+    .badge-owned       { background: var(--forest-bg); color: var(--forest); }
+    .badge-considering { background: var(--brass-bg); color: var(--brass); border: 1px solid rgba(158, 124, 68, 0.25); }
+    .badge-open        { background: var(--surface-2); color: var(--ink-2); }
+    .badge-ordered     { background: var(--ink); color: var(--bg); }
 
-    .ws-detail {
-      font-size: 0.82rem;
-      color: var(--text-2);
-      line-height: 1.6;
+    /* ── Interactive Living Salon Study ────────────────────── */
+    .salon-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: start;
     }
-    .ws-budget {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-light);
+    .canvas-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .budget-label {
-      font-size: 0.7rem;
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .toggle-pill.active {
+      border-color: var(--brass);
+      background: var(--brass-bg);
+      color: var(--brass);
+    }
+    .canvas-note {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .study-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .study-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-3);
       margin-bottom: 8px;
     }
-    .budget-bar-wrap { position: relative; margin-bottom: 6px; }
-    .budget-bar-bg {
-      height: 6px;
-      background: var(--surface-2);
-      border-radius: 3px;
-      overflow: visible;
+    .study-p {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+      line-height: 1.55;
     }
-    .budget-bar-fill {
-      height: 100%;
-      border-radius: 3px;
-      background: linear-gradient(90deg, #C9A96E, #B08B4E);
-      position: relative;
+    .study-list {
+      list-style: none;
+      margin-top: 8px;
     }
-    .budget-bar-target {
-      position: absolute;
-      top: -4px;
-      width: 2px;
-      height: 14px;
-      background: var(--steel);
-      border-radius: 1px;
-    }
-    .budget-numbers {
+    .study-list li {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      padding: 6px 0;
+      border-top: 1px solid var(--border-light);
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--text-3);
+      gap: 10px;
+      align-items: baseline;
     }
-    .budget-numbers strong { color: var(--text-2); }
+    .study-list li strong { color: var(--ink); font-weight: 500; }
+    .watchout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      font-size: 0.77rem;
+      line-height: 1.5;
+    }
 
-    /* ── Room grid ───────────────────────────────────────────── */
+    /* ── Style & Materiality ───────────────────────────────── */
+    .swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .swatch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .swatch-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .swatch-name { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+    .swatch-use  { font-size: 0.71rem; color: var(--ink-3); line-height: 1.35; }
+
+    .tenets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .tenet-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .tenet-title { font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .tenet-desc  { font-size: 0.78rem; color: var(--ink-2); line-height: 1.55; }
+    .avoid-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+    }
+    .avoid-strip strong {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-right: 8px;
+    }
+
+    /* ── Master Floor Plan ─────────────────────────────────── */
+    .floorplan-wrap {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .floorplan-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ── Room Cards + Inline SVG Renderer ──────────────────── */
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
     .room-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 24px 24px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+      gap: 14px;
     }
-    .room-header {
+    .room-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 4px;
+      align-items: flex-start;
+      gap: 10px;
     }
-    .room-name {
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-    .room-size {
-      font-size: 0.75rem;
-      color: var(--text-3);
-    }
-    .room-status-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .room-status {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 100px;
-    }
-    .room-budget {
-      font-size: 0.75rem;
-      color: var(--text-3);
-    }
+    .room-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; line-height: 1.2; }
+    .room-dims  { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-3); margin-top: 2px; }
     .room-items {
       list-style: none;
-      flex: 1;
-    }
-    .room-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 5px 0;
-      border-bottom: 1px solid var(--border-light);
-      font-size: 0.8rem;
-      color: var(--text-2);
-    }
-    .room-item:last-child { border-bottom: none; }
-    .item-check {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border);
-      flex-shrink: 0;
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .item-check.done {
-      background: var(--green);
-      border-color: var(--green);
-    }
-    .item-check.done::after {
-      content: '';
-      width: 5px;
-      height: 3px;
-      border-left: 1.5px solid white;
-      border-bottom: 1.5px solid white;
-      transform: rotate(-45deg) translateY(-1px);
-    }
-    .item-check.sourcing {
-      border-color: var(--brass);
-    }
-    .item-check.sourcing::after {
-      content: '·';
-      color: var(--brass);
-      font-size: 1rem;
-      line-height: 0.7;
-    }
-    .item-text { line-height: 1.4; flex: 1; }
-    .item-text.done { color: var(--text-3); text-decoration: line-through; }
-    .item-price {
-      font-size: 0.72rem;
-      color: var(--text-3);
-      white-space: nowrap;
-      margin-top: 1px;
-    }
-
-    /* ── Progress bar (items) ────────────────────────────────── */
-    .room-progress {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-light);
-    }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      color: var(--text-3);
-      margin-bottom: 5px;
-    }
-    .progress-track {
-      height: 3px;
-      background: var(--surface-2);
-      border-radius: 2px;
-    }
-    .progress-fill {
-      height: 100%;
-      border-radius: 2px;
-      background: var(--green);
-      transition: width 0.6s ease;
-    }
-
-    /* ── Style panel ─────────────────────────────────────────── */
-    .style-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .style-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .style-card-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      margin-bottom: 16px;
-    }
-
-    /* Palette swatches */
-    .swatches {
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
-    .swatch-row {
+    .room-items li {
       display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .swatch {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      border: 1px solid rgba(0,0,0,0.06);
-    }
-    .swatch-info { flex: 1; }
-    .swatch-name {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-    .swatch-detail {
-      font-size: 0.7rem;
-      color: var(--text-3);
-    }
-
-    /* Rules */
-    .rules-list { list-style: none; }
-    .rule {
-      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 10px;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border-light);
-      font-size: 0.82rem;
+      font-size: 0.79rem;
+      color: var(--ink-2);
     }
-    .rule:last-child { border-bottom: none; }
-    .rule-icon {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      align-self: flex-start;
-      margin-top: 1px;
-    }
-    .rule-use  { background: var(--green-bg); color: var(--green); }
-    .rule-avoid { background: var(--red-bg); color: var(--red); }
-    .rule-text { color: var(--text-2); line-height: 1.5; }
+    .room-items li:last-child { border-bottom: none; }
+    .room-items li strong { color: var(--ink); font-weight: 500; }
 
-    /* ── Mood board ──────────────────────────────────────────── */
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .mood-img {
+    .room-svg-wrap {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      aspect-ratio: 4/3;
-      background: var(--surface-2);
     }
-    .mood-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .mood-img:hover img { transform: scale(1.03); }
-    .mood-img-label {
+    .room-svg-wrap svg { display: block; width: 100%; height: auto; }
+    .rd-loading {
+      padding: 40px 16px;
+      text-align: center;
+      font-family: var(--mono);
       font-size: 0.72rem;
-      color: var(--text-3);
-      margin-top: 6px;
+      color: var(--ink-3);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
     }
-    .mood-item { display: flex; flex-direction: column; }
+    .rd-expand-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid #DDD6CC;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4A443D;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .rd-expand-btn:hover { background: #161615; color: #FFFFFF; }
 
-    /* ── Wintergarten panel ──────────────────────────────────── */
-    .wg-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    /* ── Curated Ideas Filterable Grid ─────────────────────── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
     }
-    .wg-card {
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-family: var(--sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .idea-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
       box-shadow: var(--shadow-sm);
     }
-    .spec-list { list-style: none; }
-    .spec-row {
+    .idea-card.is-hidden { display: none; }
+    .idea-card.is-rec { border-color: var(--brass); }
+    .idea-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 8px;
+    }
+    .idea-room {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .idea-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-top: 4px;
+    }
+    .idea-sub {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+    .idea-body {
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .idea-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.74rem;
+    }
+    .idea-source { color: var(--ink-3); font-family: var(--mono); font-size: 0.68rem; }
+    .idea-link {
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+    .idea-link:hover { border-color: var(--ink); }
+
+    .skip-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 0.79rem;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+    .skip-box strong { color: var(--ink); }
+
+    /* ── Architectural Projects (Wintergarten + Bar) ───────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .spec-list { list-style: none; margin-top: 12px; }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
       gap: 12px;
       padding: 7px 0;
       border-bottom: 1px solid var(--border-light);
-      font-size: 0.82rem;
+      font-size: 0.79rem;
     }
-    .spec-row:last-child { border-bottom: none; }
-    .spec-key { color: var(--text-2); }
-    .spec-val { font-weight: 500; color: var(--text); text-align: right; }
-    .constraint-note {
-      margin-top: 12px;
-      padding: 10px 14px;
-      background: var(--red-bg);
-      border-left: 3px solid var(--red);
-      border-radius: 0 6px 6px 0;
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-k { color: var(--ink-3); }
+    .spec-v { color: var(--ink); font-weight: 500; text-align: right; }
+
+    .steps-list { list-style: none; margin-top: 14px; }
+    .steps-list li {
+      display: flex;
+      gap: 10px;
+      padding: 6px 0;
       font-size: 0.78rem;
-      color: var(--red);
+      color: var(--ink-2);
     }
-    .vendor-list { list-style: none; }
-    .vendor-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border-light);
-      gap: 12px;
-    }
-    .vendor-row:last-child { border-bottom: none; }
-    .vendor-name { font-size: 0.85rem; font-weight: 500; }
-    .vendor-note { font-size: 0.75rem; color: var(--text-2); }
-    .vendor-badge {
+    .step-n {
+      font-family: var(--mono);
       font-size: 0.68rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 100px;
-      white-space: nowrap;
+      color: var(--forest);
       flex-shrink: 0;
+      margin-top: 1px;
     }
-    .badge-preferred { background: var(--green-bg); color: var(--green); }
-    .badge-quote     { background: var(--brass-bg); color: var(--brass); }
-    .badge-ruled-out { background: var(--red-bg); color: var(--red); }
 
-    /* ── Next actions ────────────────────────────────────────── */
-    .actions-list { list-style: none; }
-    .action-item {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border-light);
-      align-items: flex-start;
+    .bar-preview {
+      margin: 12px 0;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
     }
-    .action-item:last-child { border-bottom: none; }
-    .action-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-2);
-      flex-shrink: 0;
-    }
-    .action-body { flex: 1; }
-    .action-title { font-size: 0.85rem; font-weight: 500; }
-    .action-detail { font-size: 0.78rem; color: var(--text-2); margin-top: 2px; }
-
-    /* ── Sourcing table ──────────────────────────────────────── */
-    .sourcing-table {
+    .bar-preview img {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
+      display: block;
+      max-height: 300px;
+      object-fit: cover;
     }
-    .sourcing-table thead th {
-      text-align: left;
-      padding: 8px 16px;
-      background: var(--surface-2);
-      color: var(--text-2);
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .sourcing-table thead th:first-child { border-radius: var(--radius-sm) 0 0 0; }
-    .sourcing-table thead th:last-child  { border-radius: 0 var(--radius-sm) 0 0; }
-    .sourcing-table tbody td {
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border-light);
-      color: var(--text-2);
-      vertical-align: top;
-    }
-    .sourcing-table tbody td strong { color: var(--text); font-weight: 500; }
-    .sourcing-table tbody tr:last-child td { border-bottom: none; }
-    .sourcing-table a {
-      color: var(--brass);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(176,139,78,0.25);
-    }
-    .sourcing-table a:hover { border-bottom-color: var(--brass); }
-
-    /* ── Room layout diagrams ────────────────────────────────── */
-    .room-layout-toggle {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-light);
-    }
-    .room-layout-toggle summary {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--text-3);
-      cursor: pointer;
-      user-select: none;
-      list-style: none;
+    .btn-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-    .room-layout-toggle summary::-webkit-details-marker { display: none; }
-    .room-layout-toggle summary::before {
-      content: '▶';
-      font-size: 0.55rem;
-      transition: transform 0.2s;
-    }
-    .room-layout-toggle[open] summary::before { transform: rotate(90deg); }
-    .room-layout-toggle summary:hover { color: var(--text-2); }
-    .room-diagram {
-      margin-top: 12px;
-      background: var(--surface-2);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      position: relative;
-      font-size: 0.62rem;
-      font-weight: 500;
-      color: var(--text-2);
-      letter-spacing: 0.02em;
-    }
-    .rd-grid {
-      display: grid;
-      gap: 4px;
-      width: 100%;
-    }
-    .rd-cell {
-      background: var(--surface);
+      padding: 7px 14px;
+      border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 4px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.3;
-      min-height: 28px;
-    }
-    .rd-cell.wall  { background: var(--steel); color: transparent; min-height: 8px; border-radius: 2px; border: none; }
-    .rd-cell.window { background: #D4E8F5; border-color: #A8C8E0; color: #4A7A9B; }
-    .rd-cell.door  { background: var(--surface-2); border-style: dashed; color: var(--text-3); }
-    .rd-cell.done  { background: var(--green-bg); border-color: #A8C8B8; color: var(--green); }
-    .rd-cell.sofa  { background: var(--brass-bg); border-color: #E0C898; color: #7A5A28; }
-    .rd-cell.empty { background: transparent; border: none; }
-    .rd-note {
-      font-size: 0.65rem;
-      color: var(--text-3);
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    /* SVG renderer (anchored to apartment/layout.yml + interior/furniture.yml) */
-    .room-svg-wrap {
-      width: 100%;
-      max-height: 480px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-    .room-svg-wrap svg {
-      width: 100%;
-      height: auto;
-      max-height: 480px;
-      background: #FAF8F4;
-      border-radius: var(--radius-sm);
-    }
-    .rd-loading { font-size: 0.7rem; color: var(--text-3); text-align: center; padding: 20px; }
-
-    /* Expand button on room layout diagrams */
-    .rd-expand-btn {
-      position: absolute;
-      top: 8px; right: 8px;
-      width: 22px; height: 22px;
-      background: transparent;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: transparent;
-      transition: background 0.18s, color 0.18s;
-      z-index: 3;
-      padding: 0;
-    }
-    /* Reveal on hover of parent wrap (desktop) */
-    .room-svg-wrap:hover .rd-expand-btn {
-      background: rgba(250,248,244,0.88);
-      color: var(--text-2);
-    }
-    .rd-expand-btn:hover {
-      background: #fff !important;
-      color: var(--brass) !important;
-    }
-    /* Always show on touch devices (no hover) */
-    @media (pointer: coarse) {
-      .rd-expand-btn {
-        background: rgba(250,248,244,0.82);
-        color: var(--text-2);
-        width: 28px; height: 28px;
-      }
-    }
-
-    /* Optional item style */
-    .room-item.optional { opacity: 0.55; }
-    .item-badge {
-      display: inline-block;
-      padding: 1px 5px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      font-size: 0.6rem;
-      color: var(--text-3);
-      margin-left: 5px;
-      vertical-align: middle;
+      color: var(--ink);
+      font-size: 0.76rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.15s;
     }
+    .btn:hover { background: var(--ink); color: var(--bg); }
 
-    /* Layout modal overlay */
+    /* ── Expand Modal ──────────────────────────────────────── */
     .rd-modal-overlay {
-      opacity: 0;
-      pointer-events: none;
-      position: fixed; inset: 0;
-      background: rgba(20,16,12,0.42);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      z-index: 9999;
-      display: flex;
-      align-items: center; justify-content: center;
-      transition: opacity 0.22s ease;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(16, 16, 15, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
-    .rd-modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .rd-modal-overlay.open { display: flex; }
     .rd-modal-box {
       background: var(--surface);
-      border-radius: var(--radius);
-      padding: 20px;
-      max-width: min(92vw, 880px);
-      max-height: 92vh;
-      width: 100%;
-      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
-      display: flex; flex-direction: column; gap: 14px;
-      transform: translateY(10px) scale(0.98);
-      transition: transform 0.22s ease;
-    }
-    .rd-modal-overlay.open .rd-modal-box { transform: translateY(0) scale(1); }
-    .rd-modal-header {
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .rd-modal-title {
-      font-size: 0.8rem; font-weight: 600; color: var(--text-2);
-      letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .rd-modal-close {
-      width: 30px; height: 30px;
-      background: transparent; border: none; border-radius: 50%;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      color: var(--text-3);
-      transition: background 0.15s, color 0.15s;
-      padding: 0;
-    }
-    .rd-modal-close:hover { background: var(--surface-2); color: var(--text); }
-    .rd-modal-body { overflow: auto; flex: 1; }
-    .rd-modal-body svg { width: 100%; height: auto; max-height: 80vh; background: #FAF8F4; border-radius: var(--radius-sm); display: block; }
-
-    /* ── Utility ─────────────────────────────────────────────── */
-    .card-wrap {
-      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+      width: min(900px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
     }
-
-    /* ── Dark theme ─────────────────────────────────────────── */
-    [data-theme="dark"] {
-      --bg:           #17150F;
-      --surface:      #1F1C16;
-      --surface-2:    #272319;
-      --border:       #3A332A;
-      --border-light: #2E2820;
-      --text:         #EDE8DE;
-      --text-2:       #A89070;
-      --text-3:       #6B5E50;
-      --brass:        #D4AC72;
-      --brass-bg:     #261E0E;
-      --steel:        #6A6056;
-      --green:        #5A9070;
-      --green-bg:     #152018;
-      --red-bg:       #241610;
-      --red:          #C07055;
-      --shadow-sm:    0 1px 4px rgba(0,0,0,0.5);
-      --shadow:       0 2px 12px rgba(0,0,0,0.6);
-      --shadow-lg:    0 8px 40px rgba(0,0,0,0.7);
+    .rd-modal-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    [data-theme="dark"] .nav {
-      background: rgba(23, 21, 15, 0.90);
-    }
-    [data-theme="dark"] .status-quoting,
-    [data-theme="dark"] .status-sourcing { border-color: #5A3E18; }
-    [data-theme="dark"] .swatch { border-color: rgba(255,255,255,0.07); }
-    [data-theme="dark"] .room-svg-wrap svg,
-    [data-theme="dark"] .rd-modal-body svg { background: #1F1C16; }
-    [data-theme="dark"] .rd-expand-btn:hover { background: #2A2620 !important; }
-
-    /* ── Theme toggle ────────────────────────────────────────── */
-    .theme-toggle {
-      width: 32px; height: 32px;
+    .rd-modal-title { font-family: var(--serif); font-size: 1.15rem; }
+    .rd-modal-close {
       background: transparent;
       border: 1px solid var(--border);
+      color: var(--ink-2);
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-2);
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-      flex-shrink: 0;
-      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
-    .theme-toggle .icon-sun  { display: none;  align-items: center; }
-    .theme-toggle .icon-moon { display: flex;  align-items: center; }
-    [data-theme="dark"] .theme-toggle .icon-sun  { display: flex; }
-    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    .rd-modal-body {
+      padding: 18px;
+      background: #FFFFFF;
+      overflow: auto;
+    }
+    .rd-modal-body svg { width: 100%; height: auto; max-height: 74vh; display: block; }
 
-    /* ── Active Sourcing section ─────────────────────────────── */
-    .sourcing-card { margin-bottom: 16px; }
-    .sourcing-card-head {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 16px; margin-bottom: 16px;
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero, .salon-grid, .rooms-grid, .projects-grid { grid-template-columns: 1fr; }
+      .tenets-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .sourcing-card-room {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--brass); margin-bottom: 4px;
-    }
-    .sourcing-card-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-    .sourcing-card-sub { font-size: 0.75rem; color: var(--text-3); font-family: 'SF Mono', 'Fira Code', monospace; }
-    .sourcing-card-body { border-top: 1px solid var(--border-light); padding-top: 16px; }
-    .sourcing-note {
-      font-size: 0.8rem; color: var(--text-2); background: var(--surface-2);
-      border-left: 3px solid var(--brass); border-radius: 4px;
-      padding: 10px 14px; margin-bottom: 16px; line-height: 1.6;
-    }
-    .option-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-    .option-table th {
-      text-align: left; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em;
-      text-transform: uppercase; color: var(--text-3); padding: 0 12px 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .option-table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border-light); color: var(--text-2); vertical-align: top; }
-    .option-table td:first-child { color: var(--text); font-weight: 500; }
-    .option-table td:nth-child(2) { white-space: nowrap; color: var(--text); font-weight: 600; }
-    .option-table tr:last-child td { border-bottom: none; }
-    .option-table tr.option-rec td { background: var(--green-bg); }
-    .option-link {
-      display: inline-flex; align-items: center;
-      font-size: 0.75rem; font-weight: 600; color: var(--brass);
-      text-decoration: none; white-space: nowrap;
-      padding: 3px 8px; border: 1px solid var(--brass);
-      border-radius: 4px; transition: background 0.15s;
-    }
-    .option-link:hover { background: var(--brass-bg); }
-    .sourcing-verdict {
-      font-size: 0.8rem; color: var(--text-2); line-height: 1.6;
-      margin-top: 14px; padding: 12px 14px;
-      background: var(--brass-bg); border-radius: var(--radius-sm);
-    }
-    .sourcing-verdict strong { color: var(--text); }
-
-    /* ── Scroll reveal ───────────────────────────────────────── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.42s ease, transform 0.42s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── Responsive ──────────────────────────────────────────── */
-    @media (max-width: 800px) {
-      .page { padding: 24px 16px 60px; }
+    @media (max-width: 600px) {
+      .page { padding: 28px 16px 64px; }
       .nav-inner { padding: 0 16px; }
-      .project-title { font-size: 1.6rem; }
-      .style-grid { grid-template-columns: 1fr; }
-      .wg-grid { grid-template-columns: 1fr; }
-      .mood-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links a { padding: 5px 8px; }
-    }
-    @media (max-width: 540px) {
-      .rooms-grid { grid-template-columns: 1fr; }
-      .mood-grid { grid-template-columns: 1fr; }
-      .project-title { font-size: 1.4rem; }
+      .tenets-grid { grid-template-columns: 1fr; }
+      .nav-brand-tag { display: none; }
     }
   </style>
 </head>
 <body>
 
-<!-- ── Navigation ──────────────────────────────────────────── -->
-<nav class="nav">
-  <div class="nav-inner">
-    <span class="nav-brand">Zwyssigstrasse 11</span>
-    <div class="nav-links">
-      <a href="#overview">Overview</a>
-      <a href="#floorplan">Floor Plan</a>
-      <a href="#rooms">Rooms</a>
-      <a href="#style">Style</a>
-      <a href="/design/bar/" style="color: var(--brass); font-weight: 600;">Bar Console 🍸</a>
-      <a href="#wintergarten">Wintergarten</a>
-      <a href="#active-sourcing">Sourcing</a>
-      <a href="#sourcing">Strategy</a>
-      <a href="/zwyssigstrasse/" style="color: var(--green); font-weight: 600;">Heating ⚡</a>
-    </div>
-    <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
-      <span class="icon-moon">
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.5 8.5A5 5 0 0 1 4.5 2.5a5 5 0 1 0 6 6z"/>
-        </svg>
-      </span>
-      <span class="icon-sun">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <circle cx="7" cy="7" r="2.5"/>
-          <path d="M7 1v1.5M7 11.5V13M1 7h1.5M11.5 7H13M2.93 2.93l1.06 1.06M10.01 10.01l1.06 1.06M2.93 11.07l1.06-1.06M10.01 3.99l1.06-1.06"/>
-        </svg>
-      </span>
-    </button>
-  </div>
-</nav>
-
-<div class="page">
-
-  <!-- ── Project Header ───────────────────────────────────── -->
-  <div id="overview" class="project-header">
-    <div class="project-eyebrow">Apartment Renovation · Zurich</div>
-    <h1 class="project-title">Zwyssigstrasse 11</h1>
-    <p class="project-subtitle">4.5-room, 1st floor, ~100 m² · Design direction: <strong>Warm Contemporary</strong> · Sculptural · Material-honest · Timeless</p>
-    <div class="project-pills">
-      <span class="pill"><span class="pill-dot dot-planning"></span>Interior Planning</span>
-      <span class="pill"><span class="pill-dot dot-quoting"></span>Wintergarten Quoting</span>
-      <span class="pill"><span class="pill-dot" style="background:#C0A882"></span>Target: ~20,000 CHF</span>
-    </div>
-  </div>
-
-  <!-- ── Workstreams ───────────────────────────────────────── -->
-  <div class="workstreams">
-
-    <div class="ws-card reveal">
-      <div class="ws-header">
-        <div class="ws-name">Interior Furnishing</div>
-        <span class="ws-status status-planning">Planning</span>
+  <!-- ── Navigation ──────────────────────────────────────────── -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-title">Zwyssigstrasse 11</span>
+        <span class="nav-brand-tag">ZH · 1. OG</span>
+      </a>
+      <div class="nav-links">
+        <a href="#salon">Salon</a>
+        <a href="#style">Style</a>
+        <a href="#floorplan">Floor Plan</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#ideas">Curated Ideas</a>
+        <a href="#projects">Projects</a>
+        <a href="/design/bar/" class="nav-ext">Bar Console ↗</a>
+        <a href="/zwyssigstrasse/" class="nav-ext">Heating ↗</a>
       </div>
-      <div class="ws-detail">
-        All rooms planned. Sofa, dining table, and bed are the priority purchases. Everything else can be staggered or sourced secondhand.
+      <button class="theme-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">
+        <span class="icon-moon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.2 9.1A5.2 5.2 0 0 1 4.9 2.8a5.2 5.2 0 1 0 6.3 6.3z"/>
+          </svg>
+        </span>
+        <span class="icon-sun">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <circle cx="7" cy="7" r="2.4"/>
+            <path d="M7 1v1.4M7 11.6V13M1 7h1.4M11.6 7H13M2.8 2.8l1 1M10.2 10.2l1 1M2.8 11.2l1-1M10.2 3.8l1-1"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="top" class="page">
+
+    <!-- ── Editorial Hero ────────────────────────────────────── -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">Zurich · 1. Obergeschoss · ~100 m² · 4.5 Rooms</div>
+        <h1 class="hero-title">Zwyssigstrasse 11</h1>
+        <p class="hero-sub">Architectural Soft-Modernism — Zurich–Milan gallery clarity meets sculptural comfort.</p>
+        <p class="hero-copy">
+          Built around large-format dark anthracite stone tiles, smooth warm-white walls, and floor-to-ceiling sheer drapery, the apartment pairs generous bouclé and veined ceramic volumes with matte-black architectural metalwork and deliberate Bauhaus chrome icons.
+        </p>
+        <div class="hero-pills">
+          <span class="pill"><span class="dot dot-owned"></span>5 Living Anchors Owned</span>
+          <span class="pill"><span class="dot dot-ordered"></span>Wintergarten Ordered · Dec 2026</span>
+          <span class="pill"><span class="dot dot-ready"></span>Bar Niche Specs Ready</span>
+        </div>
       </div>
-      <div class="ws-budget">
-        <div class="budget-label">Budget · CHF</div>
-        <div class="budget-bar-wrap">
-          <div class="budget-bar-bg">
-            <!-- fill = low/high * 100 = 17200/32550 = 53% ; target at 20000/32550 = 61% -->
-            <div class="budget-bar-fill" style="width:53%">
-              <div class="budget-bar-target" style="left: calc(61% / 53% * 100% - 1px)"></div>
+
+      <figure class="photo-frame">
+        <img src="/design/living_room_actual.jpg" alt="Actual living salon showing BoConcept Salamanca sofa and Santiago coffee table on dark anthracite tiles">
+        <figcaption class="photo-cap">
+          <span>The Living Salon · BoConcept Salamanca &amp; Santiago on dark anthracite stone</span>
+          <span>Nov 2026</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ── Section 1: Living Salon & Castiglioni Placement Study ─ -->
+    <section id="salon" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">01 · Spatial &amp; Lighting Study</div>
+          <h2 class="sec-title">The Living Salon — Wassily, Flos Arco &amp; Side Table Placement</h2>
+        </div>
+        <span class="sec-meta">482 × 445 cm lounge zone · scaled from layout.yml</span>
+      </div>
+
+      <div class="salon-grid">
+        <div class="canvas-card">
+          <div class="controls-bar">
+            <div class="seg-group" role="tablist" aria-label="Wassily chair layout options">
+              <button class="seg-btn active" data-layout="flanking" type="button">Option A · Flanking Sofa</button>
+              <button class="seg-btn" data-layout="paired" type="button">Option B · Paired Salon Wing</button>
             </div>
+            <button class="toggle-pill active" id="arco-toggle" type="button" aria-pressed="true">
+              <span class="dot dot-ordered"></span>Flos Arco Sweep (216 cm)
+            </button>
+          </div>
+
+          <div id="salon-canvas">
+            <div class="rd-loading">Loading interactive salon plan…</div>
+          </div>
+
+          <div class="canvas-note">
+            <span id="salon-layout-caption">Option A: Wassily chairs frame both open ends of the Salamanca without blocking TV sightlines or corridor circulation.</span>
+            <span style="font-family:var(--mono); font-size:0.68rem;">Click expand icon for full view</span>
           </div>
         </div>
-        <div class="budget-numbers">
-          <span>Low: <strong>17,200</strong></span>
-          <span>Target: <strong>~20,000</strong></span>
-          <span>High: <strong>32,550</strong></span>
-        </div>
-      </div>
-    </div>
 
-    <div class="ws-card reveal">
-      <div class="ws-header">
-        <div class="ws-name">Wintergarten Partition</div>
-        <span class="ws-status status-quoting">Quoting</span>
-      </div>
-      <div class="ws-detail">
-        Evaluating <strong>Ernst Schweizer Aldura Slide</strong> and <strong>4B ST2</strong> as top candidates. Schema K (F-S-S-F, centre-opening). Getting competing quotes before committing.
-      </div>
-      <div class="ws-budget">
-        <div class="budget-label">Budget · CHF</div>
-        <div class="budget-bar-wrap">
-          <div class="budget-bar-bg">
-            <!-- fill = 8000/14000 = 57% ; target at 11000/14000 = 79% -->
-            <div class="budget-bar-fill" style="width:57%">
-              <div class="budget-bar-target" style="left: calc(78.5% - 1px)"></div>
+        <div class="study-stack">
+          <div class="card">
+            <div class="study-card-title">
+              <span>Owned Living Room Anchors</span>
+              <span class="badge badge-owned">5 Owned</span>
+            </div>
+            <p class="study-p">
+              Every piece keeps the dark anthracite floor open underneath—no bulky media boxes or heavy pedestals.
+            </p>
+            <ul class="study-list">
+              <li><strong>BoConcept Salamanca Ecksofa</strong><span>White Lucca 3321 · 328×215 cm</span></li>
+              <li><strong>BoConcept Santiago Table</strong><span>Veined ceramic · fluted taupe</span></li>
+              <li><strong>2× Knoll Wassily (Breuer, 1925)</strong><span>Chrome steel · black leather</span></li>
+              <li><strong>Kriptonite K2 Shelving</strong><span>Matte black · behind TV</span></li>
+              <li><strong>FITUEYES Eiffel TV Stand</strong><span>Matte black &amp; wood easel</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="study-card-title">
+              <span>Flos Arco LED (Castiglioni, 1962)</span>
+              <span class="badge badge-considering">Lighting Study</span>
+            </div>
+            <p class="study-p">
+              Tucking the <strong>24 × 24 cm</strong> Carrara marble base in the NE balcony-pillar corner <code>(430, 65)</code> leaves zero tripping hazard and hits an exact <strong>216 cm diagonal reach</strong>—centering the Ø 32 cm aluminium reflector directly above the Santiago table while linking the marble/stainless palette to the Wassily chairs.
+            </p>
+            <div class="watchout">
+              <strong>Ceiling Clearance Watch-Out:</strong> Building detail drawings confirm a ~<strong>242 cm</strong> floor-to-ceiling height (measured wintergarten opening: <strong>241.2 cm</strong>). At full extension the Arco peaks at <strong>240 cm</strong> (only 1–2 cm clearance). Measure the living room slab before ordering and plan to set the 3-position telescopic stem to its intermediate (~<strong>232 cm</strong>) notch.
             </div>
           </div>
-        </div>
-        <div class="budget-numbers">
-          <span>Low: <strong>8,000</strong></span>
-          <span>Target: <strong>~11,000</strong></span>
-          <span>High: <strong>14,000</strong></span>
+
+          <div class="card">
+            <div class="study-card-title">
+              <span>Side Table &amp; Next Priority Layer</span>
+              <span class="badge badge-open">Considering</span>
+            </div>
+            <ul class="study-list">
+              <li><strong>Zanotta Servomuto (Castiglioni)</strong><span>Ø 50 × H 46 cm · best Wassily reach</span></li>
+              <li><strong>Zanotta Cumano (Castiglioni)</strong><span>Ø 55 × H 70 cm · tall corner perch</span></li>
+              <li><strong>Gubi TS Marble (#1241)</strong><span>Ø 55 × H 41 cm · deep green accent</span></li>
+              <li><strong>Thonet B9 (#1293, Breuer)</strong><span>65×45 × H 50.5 cm · chrome Bauhaus</span></li>
+              <li><strong>Flatweave Wool Rug (Priority #1)</strong><span>300 × 400 cm · warm stone/oatmeal</span></li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-  </div>
-
-  <!-- ── Floor Plan ───────────────────────────────────────── -->
-  <div id="floorplan" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Floor Plan</h2>
-      <span class="section-meta">1. Obergeschoss · not to scale</span>
-    </div>
-    <div class="card-wrap" style="padding:0;overflow:hidden;background:white;">
-      <img src="/design/floorplan.svg" alt="Apartment floor plan" style="width:100%;display:block;border-radius:var(--radius);">
-    </div>
-  </div>
-
-  <!-- ── Rooms ─────────────────────────────────────────────── -->
-  <div id="rooms" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Rooms</h2>
-      <span class="section-meta">○ planned &nbsp;·&nbsp; ◑ sourcing &nbsp;·&nbsp; ● done</span>
-    </div>
-    <div class="rooms-grid">
-
-      <!-- Living Room -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Living Room — "The Salon &amp; Listening Lounge"</div>
-          <div class="room-size">45 m²</div>
+    <!-- ── Section 2: Style Language & Materiality ───────────── -->
+    <section id="style" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02 · Design System (v7)</div>
+          <h2 class="sec-title">Style Language — Architectural Soft-Modernism</h2>
         </div>
-        <div class="room-status-row">
-          <span class="room-status status-sourcing">4 selected</span>
-          <span class="room-budget">5,950–10,600 CHF</span>
+        <span class="sec-meta">BoConcept × Kriptonite × Knoll/Bauhaus × Italian Lighting</span>
+      </div>
+
+      <div class="swatches-grid">
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#F5F0EB;"></div>
+          <div>
+            <div class="swatch-name">Warm White &amp; Sheer Greige</div>
+            <div class="swatch-use">Smooth plaster walls + floor-to-ceiling curtains</div>
+          </div>
         </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">BoConcept Salamanca Ecksofa — weisser Lucca-Stoff 3321 / mattschwarzer Strukturlack (328×215 cm)</div>
-            <div class="item-price">Selected</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">BoConcept Santiago Couchtisch oval — weisse Keramik / matter aschgrauer Lack</div>
-            <div class="item-price">Selected</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">FITUEYES Eiffel FT88 — architectural easel floor TV stand</div>
-            <div class="item-price">Selected</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">Kriptonite K2 bookcase at pillar — matt black + oak shelf, LPs &amp; Audio-Technica turntable</div>
-            <div class="item-price">Selected</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Accent chair — deep forest green</div>
-            <div class="item-price">600–1,000</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Reading armchair — cognac leather</div>
-            <div class="item-price">700–1,200</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Sideboard — oak, flat-faced, brass pulls, 180 cm</div>
-            <div class="item-price">700–1,400</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Rug — flatweave wool, warm stone, 300×400 cm</div>
-            <div class="item-price">500–1,000</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Lighting — sculptural black metal / warm diffused globes (Gubi, Flos, Audo JWDA)</div>
-            <div class="item-price">300–600</div>
-          </li>
-        </ul>
-        <div class="room-progress">
-          <div class="progress-label"><span>Items sourced</span><span>4 / 9</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:44%"></div></div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#EDE8E1;"></div>
+          <div>
+            <div class="swatch-name">Lucca 3321 Bouclé &amp; Wool</div>
+            <div class="swatch-use">Salamanca sofa, warm stone rugs, office daybed</div>
+          </div>
         </div>
-        <details class="room-layout-toggle">
-          <summary>Room layout</summary>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#1A1A19;"></div>
+          <div>
+            <div class="swatch-name">Matte Black Metalwork</div>
+            <div class="swatch-use">Kriptonite K2, FITUEYES Eiffel, RAL 7016</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:linear-gradient(135deg,#D9DDE0 0%,#9DA3A8 48%,#1D1D1B 52%,#111110 100%);"></div>
+          <div>
+            <div class="swatch-name">Chrome &amp; Black Leather</div>
+            <div class="swatch-use">2× Knoll Wassily, Arco stem, Bauhaus classics</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#EAE7E0;"></div>
+          <div>
+            <div class="swatch-name">Ceramic, Carrara &amp; Travertine</div>
+            <div class="swatch-use">Santiago table, Arco plinth, mineral side tables</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:linear-gradient(135deg,#9E8259 0%,#6F5839 100%);"></div>
+          <div>
+            <div class="swatch-name">Oiled Oak Touchpoints</div>
+            <div class="swatch-use">OAKO desk, FITUEYES stand, bar console, dining</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#B08B4E;"></div>
+          <div>
+            <div class="swatch-name">Restrained Brushed Brass</div>
+            <div class="swatch-use">Warm lighting sconce, task lamps, bar hardware</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#2D4A3E;"></div>
+          <div>
+            <div class="swatch-name">Forest Green Accent</div>
+            <div class="swatch-use">One mineral/object hit max (Gubi TS marble)</div>
+          </div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-chip" style="background:#3A3A3A;"></div>
+          <div>
+            <div class="swatch-name">Dark Anthracite Stone</div>
+            <div class="swatch-use">Fixed tile floor throughout — let it breathe</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tenets-grid">
+        <div class="card">
+          <div class="tenet-num">01 / ARCHITECTURE</div>
+          <div class="tenet-title">Monochrome Bones</div>
+          <div class="tenet-desc">Anthracite stone floors, warm white plaster, and crisp black steel frames establish discipline before color or pattern enters.</div>
+        </div>
+        <div class="card">
+          <div class="tenet-num">02 / ICONS</div>
+          <div class="tenet-title">Intentional Bauhaus Chrome</div>
+          <div class="tenet-desc">Polished tubular steel appears only in museum-grade icons (Wassily, Arco, Breuer/Vitra), never as generic hardware trim.</div>
+        </div>
+        <div class="card">
+          <div class="tenet-num">03 / TACTILITY</div>
+          <div class="tenet-title">Soft &amp; Mineral Balance</div>
+          <div class="tenet-desc">Generous bouclé, warm stone wool rugs, oiled oak, and diffused opal glass keep the dark tile floor inviting rather than austere.</div>
+        </div>
+        <div class="card">
+          <div class="tenet-num">04 / VOLUME</div>
+          <div class="tenet-title">Airy Floating Silhouettes</div>
+          <div class="tenet-desc">Open shelving behind a freestanding easel TV, central table pedestals, and slender frames let light move across the floor.</div>
+        </div>
+      </div>
+
+      <div class="avoid-strip">
+        <strong>Avoid:</strong> Generic chrome bathroom/cabinet fixtures · boxy closed media consoles · heavy reddish 1960s teak clutter · aged/antiqued bronze · jute rugs · Edison cage sconces · shaker profiles · loose-covered linen dining chairs.
+      </div>
+    </section>
+
+    <!-- ── Section 3: Master Floor Plan ──────────────────────── -->
+    <section id="floorplan" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">03 · Architectural Plan</div>
+          <h2 class="sec-title">Master Floor Plan</h2>
+        </div>
+        <span class="sec-meta">1. Obergeschoss · proportional SVG (60 px/m)</span>
+      </div>
+      <div class="floorplan-wrap">
+        <img src="/design/floorplan.svg" alt="Zwyssigstrasse 11 master apartment floor plan">
+      </div>
+    </section>
+
+    <!-- ── Section 4: Rooms & Scaled Spatial Diagrams ────────── -->
+    <section id="rooms" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">04 · Room-by-Room Blueprint</div>
+          <h2 class="sec-title">Rooms &amp; Spatial Layouts</h2>
+        </div>
+        <span class="sec-meta">Solid border = owned · dashed border = considering / planned</span>
+      </div>
+
+      <div class="rooms-grid">
+
+        <!-- Living Room -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Living Salon</h3>
+              <div class="room-dims">45 m² open-plan · 482 × 445 cm lounge bay</div>
+            </div>
+            <span class="badge badge-owned">5 Owned</span>
+          </div>
           <div class="room-diagram" data-room="living_room">
             <div class="rd-loading">Loading layout…</div>
           </div>
-        </details>
-      </div>
+          <ul class="room-items">
+            <li><span><strong>BoConcept Salamanca</strong> — white Lucca 3321, 328×215 cm</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>BoConcept Santiago</strong> — veined ceramic, fluted taupe</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>2× Knoll Wassily</strong> — chromed steel, black leather</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>Kriptonite K2</strong> — matte black shelving behind TV</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>FITUEYES Eiffel</strong> — matte black &amp; wood TV easel</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>Flatweave Wool Rug</strong> — warm stone, 300×400 cm (Priority #1)</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Flos Arco LED</strong> or Glo-Ball / Ilio lighting</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Side Table</strong> — Servomuto / Gubi TS green marble / Thonet B9</span><span class="badge badge-considering">Considering</span></li>
+          </ul>
+        </article>
 
-      <!-- Wintergarten Dining -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Wintergarten — Dining</div>
-          <div class="room-size">~11.5 m²</div>
-        </div>
-        <div class="room-status-row">
-          <span class="room-status status-planning">Planning</span>
-          <span class="room-budget">2,600–5,100 CHF</span>
-        </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Dining table — solid oak, 200×90 cm (Mazawood or Tikamoon)</div>
-            <div class="item-price">900–1,800</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">6× dining chairs — wood frame + upholstered seat pad</div>
-            <div class="item-price">900–1,800</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Pendant light — single sculptural (Gubi Giant or Normann)</div>
-            <div class="item-price">300–600</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Rug — flatweave wool, 250×350 cm</div>
-            <div class="item-price">300–500</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Plants — 2–3 large pots, architectural varieties</div>
-            <div class="item-price">200–400</div>
-          </li>
-        </ul>
-        <div class="room-progress">
-          <div class="progress-label"><span>Items sourced</span><span>0 / 5</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-        </div>
-        <details class="room-layout-toggle">
-          <summary>Room layout</summary>
+        <!-- Wintergarten Dining -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Wintergarten Dining</h3>
+              <div class="room-dims">~11.5 m² · 4.76 × 2.50 m bay behind Aldura Slide</div>
+            </div>
+            <span class="badge badge-open">Planning</span>
+          </div>
           <div class="room-diagram" data-room="wintergarten">
             <div class="rd-loading">Loading layout…</div>
           </div>
-        </details>
-      </div>
+          <ul class="room-items">
+            <li><span><strong>Dining Table</strong> — solid oak 200×90 cm (or Lehni black #1020)</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>6× Dining Chairs</strong> — Horgen Glarus Einpunkt, S533, or J39</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Pendant Light</strong> — Fog &amp; Mørup Semi Ø 70 cm or Gubi/Normann</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Flatweave Wool Rug</strong> — warm stone, 250×350 cm</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Architectural Plants</strong> — 2–3 sculptural planters</span><span class="badge badge-open">Open</span></li>
+          </ul>
+        </article>
 
-      <!-- Bar Station -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Beverage Station (Coffee &amp; Bar)</div>
-          <div class="room-size">1200 mm niche</div>
-        </div>
-        <div class="room-status-row">
-          <span class="room-status status-sourcing">Plans ready</span>
-          <span class="room-budget">1,800–3,200 CHF</span>
-        </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">Bespoke 60/60 console — oiled oak, 3-tier Blum Legrabox drawers</div>
-            <div class="item-price">Spec ready</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">60 cm undercounter wine cooler — dual-zone, front-breathing (Liebherr / Swisscave / Caso)</div>
-            <div class="item-price">1,100–2,400</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">Countertop &amp; splashback — 20 mm matte quartz/Dekton, 150 mm upstand</div>
-            <div class="item-price">Spec ready</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">Upper smoked glass display — black aluminium frame, 2700K warm LED wash</div>
-            <div class="item-price">Spec ready</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">Acoustic slatted wall — floor-to-ceiling oiled oak on black felt (dampens grinder)</div>
-            <div class="item-price">Spec ready</div>
-          </li>
-        </ul>
-        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center;">
-          <a href="/design/bar/" style="font-size: 0.8rem; font-weight: 600; color: var(--brass); text-decoration: none;">View 3D Render &amp; Carpenter Plans →</a>
-          <a href="/design/bar/dossier.html" target="_blank" style="font-size: 0.75rem; color: var(--text-2); text-decoration: none;">Print Dossier 📄</a>
-        </div>
-        <details class="room-layout-toggle" style="margin-top: 10px;">
-          <summary>Room layout</summary>
+        <!-- Bar & Coffee Station -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Coffee &amp; Bar Niche</h3>
+              <div class="room-dims">125 × 195 cm south corridor alcove · 120 × 60 cm unit</div>
+            </div>
+            <span class="badge badge-owned">Specs Ready</span>
+          </div>
           <div class="room-diagram" data-room="corridor" data-view="bar_nook">
             <div class="rd-loading">Loading layout…</div>
           </div>
-        </details>
-      </div>
+          <ul class="room-items">
+            <li><span><strong>60/60 Joinery</strong> — black surround, closed oak drawers (render_oak)</span><span class="badge badge-owned">Spec Ready</span></li>
+            <li><span><strong>60 cm Wine Cooler</strong> — dual-zone front-breathing undercounter</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Counter &amp; Smoked Display</strong> — 20 mm light quartz + 2700K LED</span><span class="badge badge-owned">Spec Ready</span></li>
+            <li><span><strong>Acoustic Slatted Backdrop</strong> — oak slats on black felt</span><span class="badge badge-owned">Spec Ready</span></li>
+          </ul>
+        </article>
 
-      <!-- Master Bedroom -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Master Bedroom</div>
-          <div class="room-size">16 m²</div>
-        </div>
-        <div class="room-status-row">
-          <span class="room-status status-planning">Planning</span>
-          <span class="room-budget">2,650–4,950 CHF</span>
-        </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">King bed — upholstered headboard, linen/wool, 180×200 cm</div>
-            <div class="item-price">1,200–2,000</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Foot bench — dark leather or ribbed wool</div>
-            <div class="item-price">300–600</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">2× nightstands — oiled oak, open shelf</div>
-            <div class="item-price">300–600</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Curtains — blackout linen, floor-to-ceiling</div>
-            <div class="item-price">200–400</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Rug — wool, 200×300 cm</div>
-            <div class="item-price">300–600</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Wall sconces ×2 — brushed brass reading (Tala / Astro)</div>
-            <div class="item-price">150–350</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Bedding — linen + knit throw</div>
-            <div class="item-price">200–400</div>
-          </li>
-        </ul>
-        <div class="room-progress">
-          <div class="progress-label"><span>Items sourced</span><span>0 / 7</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-        </div>
-        <details class="room-layout-toggle">
-          <summary>Room layout</summary>
-          <div class="room-diagram" data-room="master_bedroom">
-            <div class="rd-loading">Loading layout…</div>
+        <!-- Home Office -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Home Office</h3>
+              <div class="room-dims">14 m² middle room · 465 × 270 cm</div>
+            </div>
+            <span class="badge badge-owned">1 Owned</span>
           </div>
-        </details>
-      </div>
-
-      <!-- Home Office -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Home Office</div>
-          <div class="room-size">14 m² · middle room</div>
-        </div>
-        <div class="room-status-row">
-          <span class="room-status status-sourcing">1 purchased</span>
-          <span class="room-budget">2,600–4,800 CHF remaining</span>
-        </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check done"></div>
-            <div class="item-text done">OAKO Alive Oak Desk — 140×80 cm, live-edge oak, black motor frame, height-adjustable</div>
-            <div class="item-price">~1,500</div>
-          </li>
-          <li class="room-item optional">
-            <div class="item-check"></div>
-            <div class="item-text">Office chair — cognac leather, wood base (HAY AAC22 or Vitra Hal Wood) <span class="item-badge">optional</span></div>
-            <div class="item-price">500–900</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">L-sofa / daybed — 220×90 + 90×100 chaise, back ≤70 cm, structured wool warm stone, oak legs (Muuto Outline, HAY Mags Soft, or Bolia Denver)</div>
-            <div class="item-price">2,000–3,500</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Low side table — oak, ~45×45 cm, next to sofa</div>
-            <div class="item-price">150–300</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Rug — wool flatweave, ~200×200 cm, under L footprint</div>
-            <div class="item-price">300–500</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Task lamp — Anglepoise or Gubi Bestlite on desk</div>
-            <div class="item-price">150–350</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Reading light — brushed brass sconce or floor lamp at chaise end by window</div>
-            <div class="item-price">150–300</div>
-          </li>
-        </ul>
-        <div class="room-progress">
-          <div class="progress-label"><span>Items sourced</span><span>1 / 6</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:16.7%"></div></div>
-        </div>
-        <details class="room-layout-toggle">
-          <summary>Room layout</summary>
           <div class="room-diagram" data-room="home_office">
             <div class="rd-loading">Loading layout…</div>
           </div>
-        </details>
-      </div>
+          <ul class="room-items">
+            <li><span><strong>OAKO Alive Oak Desk</strong> — 140×80 cm live-edge oak, black motor</span><span class="badge badge-owned">Owned</span></li>
+            <li><span><strong>L-Sofa / Daybed</strong> — HAY Mags Soft or Muuto Outline, back &le;70 cm</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Desk Chair</strong> — Vitra EA 208 Soft Pad (#1719) or HAY AAC22</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Task &amp; Side Pieces</strong> — Kaiser Idell / Zett lamp, USM pedestal, travertine</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Artwork</strong> — Picasso <em>Bouquet de Fleurs</em> (1958, above chaise)</span><span class="badge badge-considering">Considering</span></li>
+          </ul>
+        </article>
 
-      <!-- Guest Bedroom -->
-      <div class="room-card reveal">
-        <div class="room-header">
-          <div class="room-name">Guest Bedroom</div>
-          <div class="room-size">14 m²</div>
-        </div>
-        <div class="room-status-row">
-          <span class="room-status status-planning">Planning</span>
-          <span class="room-budget">1,100–2,200 CHF</span>
-        </div>
-        <ul class="room-items">
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Queen bed — oak frame, clean lines</div>
-            <div class="item-price">600–1,100</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Nightstand — oiled oak</div>
-            <div class="item-price">100–300</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Bedding — linen</div>
-            <div class="item-price">150–300</div>
-          </li>
-          <li class="room-item">
-            <div class="item-check"></div>
-            <div class="item-text">Rug — wool, 160×230 cm</div>
-            <div class="item-price">250–500</div>
-          </li>
-        </ul>
-        <div class="room-progress">
-          <div class="progress-label"><span>Items sourced</span><span>0 / 4</span></div>
-          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
-        </div>
-        <details class="room-layout-toggle">
-          <summary>Room layout</summary>
+        <!-- Master Bedroom -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Master Bedroom</h3>
+              <div class="room-dims">16 m² · 465 × 350 cm · en-suite to Bad</div>
+            </div>
+            <span class="badge badge-open">Planning</span>
+          </div>
+          <div class="room-diagram" data-room="master_bedroom">
+            <div class="rd-loading">Loading layout…</div>
+          </div>
+          <ul class="room-items">
+            <li><span><strong>King Bed (180×200 cm)</strong> — upholstered wool/linen headboard</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Foot Bench &amp; Nightstands</strong> — dark leather/wool + oiled oak</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Lighting &amp; Mirror</strong> — Fontana Arte 1853 pair / Magis Officina mirror</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Wool Rug &amp; Blackout Drapery</strong> — 200×300 cm + floor-to-ceiling</span><span class="badge badge-open">Open</span></li>
+          </ul>
+        </article>
+
+        <!-- Guest Bedroom + Entry/Kitchen -->
+        <article class="room-card">
+          <div class="room-head">
+            <div>
+              <h3 class="room-title">Guest Bedroom, Kitchen &amp; Entry</h3>
+              <div class="room-dims">14 m² corner bedroom (465 × 270 cm) + kitchen island &amp; entrée</div>
+            </div>
+            <span class="badge badge-open">Planning</span>
+          </div>
           <div class="room-diagram" data-room="guest_bedroom">
             <div class="rd-loading">Loading layout…</div>
           </div>
-        </details>
+          <ul class="room-items">
+            <li><span><strong>Guest Queen Bed (160×200 cm)</strong> — Bauhaus black steel (#1566) or oak</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Guest Nightstand &amp; Wool Rug</strong> — oiled oak + 160×230 cm wool</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Kitchen Island Stools</strong> — 2× Vitra Tabouret Haut (#1396, H 66 cm)</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Entrée Coat Storage</strong> — Lehni matte-black wall rack (#1648, W 51 cm)</span><span class="badge badge-considering">Considering</span></li>
+          </ul>
+        </article>
+
       </div>
+    </section>
 
-    </div><!-- /rooms-grid -->
-  </div><!-- /rooms section -->
-
-  <!-- ── Style Direction ───────────────────────────────────── -->
-  <div id="style" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Style Direction — Warm Contemporary</h2>
-      <span class="section-meta">Locked decisions</span>
-    </div>
-    <div class="style-grid">
-
-      <div class="style-card reveal">
-        <div class="style-card-title">Material &amp; Finish Palette</div>
-        <div class="swatches">
-          <div class="swatch-row">
-            <div class="swatch" style="background:#F5F0EB;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Warm White — walls</div>
-              <div class="swatch-detail">#F5F0EB · everywhere</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#EDE8E1;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">White Lucca / Stone — upholstery</div>
-              <div class="swatch-detail">BoConcept Lucca 3321 textured bouclé, oatmeal wool</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#1C1C1C;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Matte Black — architectural metal</div>
-              <div class="swatch-detail">Kriptonite K2, FITUEYES Eiffel, sofa plinth</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#F2F2F0; border:1px solid #DDD6CC;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">White Ceramic &amp; Ash Grey — surfaces</div>
-              <div class="swatch-detail">BoConcept Santiago oval table</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#B08955;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Brushed Brass — accent metal</div>
-              <div class="swatch-detail">#C9A96E · hardware, lighting, bar details</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#B08955; background: linear-gradient(135deg,#8A7D6A 0%,#5C5248 100%);"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Oiled Oak — tactile wood touchpoints</div>
-              <div class="swatch-detail">Desk, K2 accent shelf, coffee/bar console</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#2D4A3E;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Forest Green — accent</div>
-              <div class="swatch-detail">#2D4A3E · one hit per room, maximum</div>
-            </div>
-          </div>
-          <div class="swatch-row">
-            <div class="swatch" style="background:#3D3D3D;"></div>
-            <div class="swatch-info">
-              <div class="swatch-name">Dark Anthracite — floor (fixed)</div>
-              <div class="swatch-detail">Large-format stone tile throughout · design around it</div>
-            </div>
-          </div>
+    <!-- ── Section 5: Curated Ideas & Sourcing ───────────────── -->
+    <section id="ideas" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">05 · Curated Archive &amp; New Editions</div>
+          <h2 class="sec-title">Curated Ideas &amp; Sourcing</h2>
         </div>
+        <span class="sec-meta">elster&amp;kauz (Aargau) · madeindesign.ch · Swiss/EU ateliers</span>
       </div>
 
-      <div class="style-card reveal">
-        <div class="style-card-title">Material Rules</div>
-        <ul class="rules-list">
-          <li class="rule">
-            <span class="rule-icon rule-use">USE</span>
-            <span class="rule-text">Oiled oak with flat-faced, precise joinery — no shaker-style panels or farmhouse profiles</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-use">USE</span>
-            <span class="rule-text">Brushed brass hardware — warm and precise, not ornate</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-use">USE</span>
-            <span class="rule-text">Structured wool or tight-weave performance fabric on sofas — deep seat, defined silhouette</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-use">USE</span>
-            <span class="rule-text">Low-pile or flatweave wool rugs — not jute</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-use">USE</span>
-            <span class="rule-text">Architectural lighting — sculptural metal/glass forms (Gubi, Flos, Louis Poulsen)</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-avoid">AVOID</span>
-            <span class="rule-text">Aged bronze — reads antique and will date in 10 years</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-avoid">AVOID</span>
-            <span class="rule-text">Jute rugs, Edison cage sconces, linen-shade floor lamps — fights the contemporary floor</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-avoid">AVOID</span>
-            <span class="rule-text">Pale sage as a dominant accent — too trend-tied (2023–24)</span>
-          </li>
-          <li class="rule">
-            <span class="rule-icon rule-avoid">AVOID</span>
-            <span class="rule-text">Loose-covered linen dining chairs — too soft and shapeless against dark modern tiles</span>
-          </li>
-        </ul>
+      <div class="filter-bar" role="tablist" aria-label="Filter curated ideas by category">
+        <button class="filter-btn active" data-filter="all" type="button">All Ideas</button>
+        <button class="filter-btn" data-filter="living" type="button">Living Salon</button>
+        <button class="filter-btn" data-filter="castiglioni" type="button">Achille Castiglioni</button>
+        <button class="filter-btn" data-filter="kitchen" type="button">Kitchen</button>
+        <button class="filter-btn" data-filter="wintergarten" type="button">Wintergarten</button>
+        <button class="filter-btn" data-filter="office" type="button">Home Office</button>
+        <button class="filter-btn" data-filter="bedrooms" type="button">Bedrooms, Entry &amp; Balkon</button>
       </div>
 
-    </div>
+      <div class="ideas-grid">
 
-    <!-- Mood board -->
-    <div class="section-header" style="margin-top:32px">
-      <h3 class="section-title" style="font-size:0.9rem;color:var(--text-2)">Mood Reference</h3>
-    </div>
-    <div class="mood-grid">
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/living_room_concept.png" alt="Living room reference" loading="lazy"></div>
-        <div class="mood-img-label">Living room</div>
-      </div>
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/wintergarten_dining_concept.png" alt="Wintergarten dining reference" loading="lazy"></div>
-        <div class="mood-img-label">Wintergarten dining</div>
-      </div>
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/bar/render.jpg" alt="Bar station render" loading="lazy"></div>
-        <div class="mood-img-label">Bar station</div>
-      </div>
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/master_bedroom_concept.png" alt="Master bedroom reference" loading="lazy"></div>
-        <div class="mood-img-label">Master bedroom</div>
-      </div>
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/office_concept.png" alt="Office reference" loading="lazy"></div>
-        <div class="mood-img-label">Home office</div>
-      </div>
-      <div class="mood-item reveal">
-        <div class="mood-img"><img src="/design/color_palette.png" alt="Colour palette" loading="lazy"></div>
-        <div class="mood-img-label">Colour palette</div>
-      </div>
-    </div>
-  </div>
+        <!-- Castiglioni + Living -->
+        <article class="idea-card is-rec" data-cats="living castiglioni">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Floor Lamp</span>
+              <span class="badge badge-considering">Top Idea</span>
+            </div>
+            <h3 class="idea-title">Flos Arco LED (1962)</h3>
+            <div class="idea-sub">Achille &amp; Pier Giacomo Castiglioni · H max 240 cm · Reach 215–220 cm</div>
+            <p class="idea-body">Carrara marble plinth (24×24×55 cm) tucked at the NE column reaches 216 cm to center over the Santiago table. Measure ceiling vs ~242 cm height and use the intermediate ~232 cm telescopic notch.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">madeindesign.ch</span>
+            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
+          </div>
+        </article>
 
-  <!-- ── Wintergarten Project ──────────────────────────────── -->
-  <div id="wintergarten" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Wintergarten Partition</h2>
-      <span class="section-meta">Status: Getting quotes</span>
-    </div>
-    <div class="wg-grid">
+        <article class="idea-card is-rec" data-cats="living castiglioni">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Side Table</span>
+              <span class="badge badge-considering">Best Castiglioni Fit</span>
+            </div>
+            <h3 class="idea-title">Zanotta Servomuto (1974)</h3>
+            <div class="idea-sub">Achille Castiglioni · Ø 50 × H 46 cm tabletop (86 cm w/ handle)</div>
+            <p class="idea-body">Matte black steel pedestal with slim top grab handle. Ideal low reach height right beside the Wassily chair armrests (~58 cm) and effortless to shift one-handed.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">madeindesign.ch</span>
+            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
+          </div>
+        </article>
 
-      <div class="wg-card reveal">
-        <div class="style-card-title">Technical Specs</div>
-        <ul class="spec-list">
-          <li class="spec-row">
-            <span class="spec-key">Opening width</span>
-            <span class="spec-val">4.76 m</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Opening height</span>
-            <span class="spec-val">2.42 m</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Step-over depth</span>
-            <span class="spec-val">~60 mm</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Thermal standard</span>
-            <span class="spec-val">SIA 380/1 · U ≤ 1.3 W/m²K</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">System type</span>
-            <span class="spec-val">Lift-and-slide (Hebe-Schiebetür)</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Chosen config</span>
-            <span class="spec-val">Schema K · 4 panels · F-S-S-F</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Clear opening</span>
-            <span class="spec-val">~50% (centre-opening)</span>
-          </li>
-          <li class="spec-row">
-            <span class="spec-key">Budget</span>
-            <span class="spec-val">8,000–14,000 CHF</span>
-          </li>
-        </ul>
-        <div class="constraint-note">
-          Frameless glazing systems (Solarlux, Lumon, etc.) do NOT meet SIA 380/1. Do not request quotes from them.
+        <article class="idea-card" data-cats="living castiglioni">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living / Balkon · Side Table</span>
+              <span class="badge badge-open">Bistro Height</span>
+            </div>
+            <h3 class="idea-title">Zanotta Cumano (1978)</h3>
+            <div class="idea-sub">Achille Castiglioni · Ø 55 × H 70 cm folding steel</div>
+            <p class="idea-body">Ultra-clean folding bistro disc that hangs flat on a wall hook. At 70 cm it sits above Wassily arms—better as a tall corner cocktail perch or balcony accent.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">madeindesign.ch</span>
+            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card is-rec" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Side Table</span>
+              <span class="badge badge-considering">Color Hit</span>
+            </div>
+            <h3 class="idea-title">Gubi TS Marble Side Table</h3>
+            <div class="idea-sub">GamFratesi · Ø 55 × H 41 cm · Forest green marble / black metal</div>
+            <p class="idea-body">Restores the apartment's single deep forest-green accent in mineral stone next to the Wassily chairs while echoing Santiago and K2. Minor base/marble marks—inspect in person.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1241</span>
+            <a href="https://elsterundkauz.ch/1241" target="_blank" rel="noopener" class="idea-link">View #1241 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Side Table</span>
+              <span class="badge badge-open">Bauhaus Continuity</span>
+            </div>
+            <h3 class="idea-title">Thonet B9 Side Table</h3>
+            <div class="idea-sub">Marcel Breuer · 65 × 45 × H 50.5 cm · Chromed steel</div>
+            <p class="idea-body">Designed by Breuer alongside the Wassily chair. Crisp chrome frame and white top give pure Bauhaus continuity if you prefer monochrome over green marble.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1293</span>
+            <a href="https://elsterundkauz.ch/1293" target="_blank" rel="noopener" class="idea-link">View #1293 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card is-rec" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Floor Lamp</span>
+              <span class="badge badge-considering">Soft Light</span>
+            </div>
+            <h3 class="idea-title">Flos Glo-Ball F3 / F1</h3>
+            <div class="idea-sub">Jasper Morrison · F3 H 185 (Ø 44) · F1 H 135 (Ø 33 cm)</div>
+            <p class="idea-body">Hand-blown opal glass globe on a slim satin metal stem. Strong alternative (or secondary reading corner light) to soften chrome and dark stone tiles.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1149 / #1082</span>
+            <a href="https://elsterundkauz.ch/1149" target="_blank" rel="noopener" class="idea-link">View #1149 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Floor Lamp</span>
+              <span class="badge badge-open">Uplighter</span>
+            </div>
+            <h3 class="idea-title">Artemide Ilio (Matt Black)</h3>
+            <div class="idea-sub">Ernesto Gismondi · Slim dimmable architectural column</div>
+            <p class="idea-body">Washes the warm-white ceiling indirectly with zero glare on the balcony and wintergarten glass walls. Clean matte black match with K2 and FITUEYES.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1016</span>
+            <a href="https://elsterundkauz.ch/1016" target="_blank" rel="noopener" class="idea-link">View #1016 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="living castiglioni">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Floor Column</span>
+              <span class="badge badge-open">Castiglioni</span>
+            </div>
+            <h3 class="idea-title">Flos Stylos Floor Lamp</h3>
+            <div class="idea-sub">Achille Castiglioni · H 200 cm · 2× E27 · 2 available</div>
+            <p class="idea-body">Luminous opal cylinder anchoring a dim corner with pure vertical diffused warmth (standard LED bulbs supported).</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1032</span>
+            <a href="https://elsterundkauz.ch/1032" target="_blank" rel="noopener" class="idea-link">View #1032 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="living bedrooms">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living / Master · Table Lamp</span>
+              <span class="badge badge-considering">4 Available</span>
+            </div>
+            <h3 class="idea-title">Fontana Arte 1853 Medium</h3>
+            <div class="idea-sub">Max Ingrand · Ø 32 × H 53 cm · Opal glass lantern</div>
+            <p class="idea-body">Architectural all-glass glow for a console/K2 end or as a matching bedside pair in the master bedroom.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1120</span>
+            <a href="https://elsterundkauz.ch/1120" target="_blank" rel="noopener" class="idea-link">View #1120 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Accent &amp; Storage</span>
+              <span class="badge badge-open">As New</span>
+            </div>
+            <h3 class="idea-title">Mox Bukan Rack &amp; Walnut Sideboard</h3>
+            <div class="idea-sub">Bukan: 55×16×55 cm black steel · Sideboard: Swiss walnut + chrome legs</div>
+            <p class="idea-body">Bukan (#1652) holds LPs or art monographs neatly by the Wassily chair; #1461 offers clean walnut sliding doors on chrome legs only if K2 needs backup storage.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1652 / #1461</span>
+            <a href="https://elsterundkauz.ch/1652" target="_blank" rel="noopener" class="idea-link">View #1652 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card is-rec" data-cats="living">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Living · Priority #1 Layer</span>
+              <span class="badge badge-open">Essential</span>
+            </div>
+            <h3 class="idea-title">Large Flatweave Wool Rug</h3>
+            <div class="idea-sub">300 × 400 cm · Warm stone / oatmeal low-pile wool</div>
+            <p class="idea-body">The single highest-impact addition next to the sofa: ties the Salamanca, Santiago, and black-leather Wassily chairs together and warms the anthracite tiles.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">Benuta / Nordic Knots</span>
+            <a href="https://www.benuta.ch" target="_blank" rel="noopener" class="idea-link">Benuta.ch ↗</a>
+          </div>
+        </article>
+
+        <!-- Kitchen -->
+        <article class="idea-card is-rec" data-cats="kitchen">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Kitchen Island · Counter Stools</span>
+              <span class="badge badge-considering">Counter Height</span>
+            </div>
+            <h3 class="idea-title">Vitra Tabouret Haut</h3>
+            <div class="idea-sub">Jean Prouvé, 1947 · H 66 × Ø 33 cm · Dark wood + chrome ring · 4 avail</div>
+            <p class="idea-body">True 66 cm counter height for a ~90 cm kitchen island overhang. Brings dark wood warmth into the white kitchen while the chrome ring echoes the Wassily chairs.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1396</span>
+            <a href="https://elsterundkauz.ch/1396" target="_blank" rel="noopener" class="idea-link">View #1396 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="kitchen">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Kitchen · High Bar Only</span>
+              <span class="badge badge-open">Check Height</span>
+            </div>
+            <h3 class="idea-title">Horgen Glarus Max Bill Bar Stools</h3>
+            <div class="idea-sub">Max Bill, 1964 · H 78 cm · Black leather + chrome · Set of 2</div>
+            <p class="idea-body">Direct visual twin to the Wassily chairs in black leather and chrome, but 78 cm seat height only fits ~105 cm raised bars (too tall for 90 cm counters).</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1399</span>
+            <a href="https://elsterundkauz.ch/1399" target="_blank" rel="noopener" class="idea-link">View #1399 ↗</a>
+          </div>
+        </article>
+
+        <!-- Wintergarten -->
+        <article class="idea-card is-rec" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Dining Chairs</span>
+              <span class="badge badge-considering">Swiss Modern</span>
+            </div>
+            <h3 class="idea-title">Horgen Glarus Einpunkt</h3>
+            <div class="idea-sub">Hans Bellmann · Black moulded wood + chromed legs · &gt;20 avail</div>
+            <p class="idea-body">Architectural Swiss classics that bridge cleanly from the Wassily chairs across the Aldura Slide glass wall and pair effortlessly with solid oak.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1353</span>
+            <a href="https://elsterundkauz.ch/1353" target="_blank" rel="noopener" class="idea-link">View #1353 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Dining Chairs</span>
+              <span class="badge badge-open">Set of 6 / 8 Avail</span>
+            </div>
+            <h3 class="idea-title">Mies S533 Cantilevers or Mogensen J39</h3>
+            <div class="idea-sub">S533-style (#1369, black leather, 6) · J39 (#1316, solid oak/cord, 8)</div>
+            <p class="idea-body">Choose S533-style cantilevers for full Bauhaus leather-and-chrome continuity, or Mogensen J39 oak + paper cord for maximum warmth under the glass roof.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1369 / #1316</span>
+            <a href="https://elsterundkauz.ch/1369" target="_blank" rel="noopener" class="idea-link">View #1369 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Table &amp; Pendant</span>
+              <span class="badge badge-open">200 × 90 cm</span>
+            </div>
+            <h3 class="idea-title">Solid Oak Table &amp; Fog &amp; Mørup Semi</h3>
+            <div class="idea-sub">Mazawood / Tikamoon oak (or Lehni #1020) · Semi Ø 70 cm chrome (#1105)</div>
+            <p class="idea-body">A clean-lined 200×90 cm solid oak dining table keeps the wintergarten warm; verify glass-roof ceiling mount feasibility before picking the Ø 70 cm Semi chrome dome.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">Mazawood / #1105</span>
+            <a href="https://elsterundkauz.ch/1105" target="_blank" rel="noopener" class="idea-link">View #1105 ↗</a>
+          </div>
+        </article>
+
+        <!-- Home Office -->
+        <article class="idea-card is-rec" data-cats="office">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Home Office · Desk Chair</span>
+              <span class="badge badge-considering">Swivel Icon</span>
+            </div>
+            <h3 class="idea-title">Vitra EA 208 Soft Pad</h3>
+            <div class="idea-sub">Charles &amp; Ray Eames · W 56 × H 83 cm · Black leather + chrome 4-star</div>
+            <p class="idea-body">Pairs directly with the OAKO live-edge oak + black motor desk while extending the chrome-and-black-leather vocabulary cleanly. Inspect rear corner wear in person.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1719</span>
+            <a href="https://elsterundkauz.ch/1719" target="_blank" rel="noopener" class="idea-link">View #1719 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="office">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Home Office · Lamps &amp; Storage</span>
+              <span class="badge badge-open">Shortlisted</span>
+            </div>
+            <h3 class="idea-title">Kaiser Idell 6751 / Zett / USM / Travertine</h3>
+            <div class="idea-sub">Brass Bauhaus (#1161) · LED Zett (#1112) · USM Pedestal (#1507) · Travertine (#1261a)</div>
+            <p class="idea-body">Compact architectural accessories tailored to the OAKO desk and future office daybed without adding visual clutter.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1161 / #1507</span>
+            <a href="https://elsterundkauz.ch/1161" target="_blank" rel="noopener" class="idea-link">View #1161 ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="office">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Home Office · Daybed &amp; Art</span>
+              <span class="badge badge-open">220×90 + Chaise</span>
+            </div>
+            <h3 class="idea-title">HAY Mags Soft &amp; Picasso Lithograph</h3>
+            <div class="idea-sub">Back &le;70 cm warm stone wool · <em>Bouquet de Fleurs</em> (1958, 65×50 cm)</div>
+            <p class="idea-body">Low-back L-chaise doubles as guest sleeping while leaving the wall free above the arm for a framed 1958 Picasso lithograph. Track HAY Mags Soft via Tutti/Ricardo or smow.com.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">Tutti / smow / MyArtBroker</span>
+            <a href="https://www.smow.com/hay/mags-sofa/" target="_blank" rel="noopener" class="idea-link">smow.com ↗</a>
+          </div>
+        </article>
+
+        <!-- Bedrooms, Entry, Balkon -->
+        <article class="idea-card is-rec" data-cats="bedrooms">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Guest · Entrée · Master · Balkon</span>
+              <span class="badge badge-considering">Multi-Room</span>
+            </div>
+            <h3 class="idea-title">Bauhaus Bed, Lehni Rack, Officina &amp; Landi</h3>
+            <div class="idea-sub">160×200 steel bed (#1566) · Lehni coat rack (#1648) · Magis mirror (#1559) · Landi (#1532)</div>
+            <p class="idea-body">Tool-free black tubular queen bed for the guest room, slim wall-mounted black rack for the 1.7 m entrée, wrought-iron standing mirror for master, and classic Landi balcony chairs.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">elster&amp;kauz · #1566 / #1648</span>
+            <a href="https://elsterundkauz.ch/1566" target="_blank" rel="noopener" class="idea-link">View #1566 ↗</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="skip-box">
+        <strong>Ruled Out / Source Elsewhere:</strong> <strong>elster&amp;kauz</strong> does not stock <strong>rugs</strong> (living 300×400 cm wool rug is Priority #1), <strong>180×200 cm master king beds</strong> (use Pfister), or deep <strong>office daybeds</strong> (#1196 and #1545 are only 73 cm deep). Visually ruled out from inventory: De Padova Mate #1592 (terracotta red), Louis Poulsen AJ #1088 (steel blue), George Nelson Cigar lamps #1104 (tall narrow shapes), Classicon Roquebrune #1693 (heavy leather scratch), and Gudme oak table #1264 (yellowish/wide).
+      </div>
+    </section>
+
+    <!-- ── Section 6: Architectural Projects ─────────────────── -->
+    <section id="projects" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">06 · Active Architectural Works</div>
+          <h2 class="sec-title">Wintergarten Partition &amp; Coffee/Bar Console</h2>
         </div>
+        <span class="sec-meta">Ordered &amp; technical specification dossiers</span>
       </div>
 
-      <div class="wg-card reveal">
-        <div class="style-card-title">Vendors</div>
-        <ul class="vendor-list">
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">Ernst Schweizer Aldura Slide</div>
-              <div class="vendor-note">Hedingen ZH · Swiss manufacturer · clean alu profile · ⚠️ request Uw data sheet to confirm SIA 380/1 ≤ 1.3</div>
-            </div>
-            <span class="vendor-badge badge-preferred">Considering</span>
-          </li>
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">4B ST2</div>
-              <div class="vendor-note">Adliswil ZH · confirmed to fit opening · Nullschwelle</div>
-            </div>
-            <span class="vendor-badge badge-preferred">Considering</span>
-          </li>
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">EgoKiefer</div>
-              <div class="vendor-note">Request competing quote</div>
-            </div>
-            <span class="vendor-badge badge-quote">Get quote</span>
-          </li>
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">Triseko</div>
-              <div class="vendor-note">Request competing quote</div>
-            </div>
-            <span class="vendor-badge badge-quote">Get quote</span>
-          </li>
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">Renovafenster AG</div>
-              <div class="vendor-note">Alternative if others are out of budget</div>
-            </div>
-            <span class="vendor-badge badge-quote">Backup</span>
-          </li>
-          <li class="vendor-row">
-            <div>
-              <div class="vendor-name">Solarlux / Lumon</div>
-              <div class="vendor-note">Frameless — does not meet SIA 380/1</div>
-            </div>
-            <span class="vendor-badge badge-ruled-out">Ruled out</span>
-          </li>
-        </ul>
+      <div class="projects-grid">
 
-        <div style="margin-top:20px;">
-          <div class="style-card-title">Next Actions</div>
-          <ul class="actions-list">
-            <li class="action-item">
-              <div class="action-num">1</div>
-              <div class="action-body">
-                <div class="action-title">Request Aldura Slide Uw data sheet from Ernst Schweizer</div>
-                <div class="action-detail">Must confirm Uw ≤ 1.3 W/m²K before committing — then get quote for 4.76×2.42 m</div>
-              </div>
-            </li>
-            <li class="action-item">
-              <div class="action-num">2</div>
-              <div class="action-body">
-                <div class="action-title">Get formal quote from 4B</div>
-                <div class="action-detail">Schema K, 4-panel F-S-S-F, 4.76×2.42 m, Nullschwelle</div>
-              </div>
-            </li>
-            <li class="action-item">
-              <div class="action-num">3</div>
-              <div class="action-body">
-                <div class="action-title">Request competing quotes from EgoKiefer + Triseko</div>
-                <div class="action-detail">Same spec — compare on price, lead time, and installation service</div>
-              </div>
-            </li>
-            <li class="action-item">
-              <div class="action-num">4</div>
-              <div class="action-body">
-                <div class="action-title">Check building permit requirements</div>
-                <div class="action-detail">Confirm with building management if Baubewilligung is needed</div>
-              </div>
-            </li>
-            <li class="action-item">
-              <div class="action-num">5</div>
-              <div class="action-body">
-                <div class="action-title">Decide &amp; order</div>
-                <div class="action-detail">Lead times are typically 8–14 weeks</div>
-              </div>
-            </li>
+        <!-- Wintergarten Partition -->
+        <div class="card">
+          <div class="study-card-title">
+            <span>Wintergarten Thermal Partition</span>
+            <span class="badge badge-ordered">Ordered · Dec 2026</span>
+          </div>
+          <p class="study-p">
+            Separates the ~11.5 m² dining conservatory thermally from the living salon while aligning in finish with the apartment's matte black/anthracite metalwork.
+          </p>
+          <ul class="spec-list">
+            <li><span class="spec-k">System</span><span class="spec-v">Ernst Schweizer Aldura Slide (AlSl)</span></li>
+            <li><span class="spec-k">Configuration</span><span class="spec-v">2-panel · Fixed left + Sliding right-to-left</span></li>
+            <li><span class="spec-k">Opening (measured)</span><span class="spec-v">4,758 × 2,412 mm (160 mm frame)</span></li>
+            <li><span class="spec-k">Finish &amp; Glazing</span><span class="spec-v">RAL 7016 Anthrazitgrau · Triple Ug 0.6 W/m²K</span></li>
+            <li><span class="spec-k">Floor Track</span><span class="spec-v">Glued (Montagekleber — UFH-safe)</span></li>
+            <li><span class="spec-k">Delivery &amp; Sign-Off</span><span class="spec-v">Mplanwerk GmbH · Plan und Bau · AfB photo closure</span></li>
+          </ul>
+          <ul class="steps-list">
+            <li><span class="step-n">01</span><span>Confirm Mplanwerk delivery &amp; crane installation window (Dec 2026).</span></li>
+            <li><span class="step-n">02</span><span>Remove floor metal angle &amp; adjust baseboards ahead of track gluing.</span></li>
+            <li><span class="step-n">03</span><span>Install full-width 2-panel assembly and send AfB completion photos.</span></li>
           </ul>
         </div>
+
+        <!-- Coffee & Bar Console -->
+        <div class="card">
+          <div class="study-card-title">
+            <span>Beverage Station (Coffee &amp; Bar Console)</span>
+            <span class="badge badge-owned">v7 Review</span>
+          </div>
+          <p class="study-p">
+            Built into the 125 cm south corridor alcove (1200 × 600 mm 60/60 split). Comparing the existing concepts against the apartment's real finishes, <strong>render_oak.jpg</strong> is the clear architectural winner:
+          </p>
+          <div class="bar-preview">
+            <img src="/design/bar/render_oak.jpg" alt="Coffee and bar console oak render on dark anthracite tile floor">
+          </div>
+          <ul class="spec-list">
+            <li><span class="spec-k">Why Oak Render Wins</span><span class="spec-v">Matte black surround + closed drawers on anthracite tiles</span></li>
+            <li><span class="spec-k">Machine &amp; Metal Match</span><span class="spec-v">Chrome E61 espresso echoes Wassily + single brass sconce</span></li>
+            <li><span class="spec-k">Electrical Watch-Out</span><span class="spec-v">Verify espresso + grinder + cooler vs 10A Swiss breaker</span></li>
+          </ul>
+          <div class="btn-row">
+            <a href="/design/bar/" class="btn">Open Bar Console Page ↗</a>
+            <a href="/design/bar/dossier.html" target="_blank" rel="noopener" class="btn">Print Schreiner Dossier ↗</a>
+          </div>
+        </div>
+
       </div>
+    </section>
 
-    </div><!-- /wg-grid -->
-  </div>
+  </main>
 
-  <!-- ── Active Sourcing ─────────────────────────────────────── -->
-  <div id="active-sourcing" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Active Sourcing</h2>
-      <span class="section-meta">Researched options · ready to decide</span>
-    </div>
-
-    <!-- Art: Picasso Bouquet de Fleurs -->
-    <div class="sourcing-card card-wrap reveal">
-      <div class="sourcing-card-head">
-        <div>
-          <div class="sourcing-card-room">Home Office · Art</div>
-          <div class="sourcing-card-title">Pablo Picasso — Bouquet de Fleurs, 1958</div>
-          <div class="sourcing-card-sub">Original lithograph · Edition 200 · Czwiklitzer 147 · 65 × 50 cm · signed in stone</div>
-        </div>
-        <span class="ws-status status-quoting">Ready to buy</span>
-      </div>
-      <div class="sourcing-card-body">
-        <div class="sourcing-note">
-          Genuine Picasso — verified by Czwiklitzer catalogue raisonné. 8 auction appearances since 2000, consistent demand. Plate-signed edition of 200 on Arches paper. At CHF 4,000–7,000 all-in, this is strong value for a catalogued Picasso original. 65×50 cm fits perfectly above the chaise arm (framed ~80×65 cm).
-        </div>
-        <table class="option-table">
-          <thead>
-            <tr><th>Option</th><th>Price (all-in est.)</th><th>Notes</th><th></th></tr>
-          </thead>
-          <tbody>
-            <tr class="option-rec">
-              <td><strong>Auction via MyArtBroker</strong></td>
-              <td>CHF 4,000–7,000</td>
-              <td>Hammer £2,890–£4,917 + ~25% buyer's premium. Register a price alert — next sale notification is free.</td>
-              <td><a href="https://www.myartbroker.com/artist-pablo-picasso/artwork-bouquet-de-fleurs-signed-print" target="_blank" rel="noopener" class="option-link">Alert →</a></td>
-            </tr>
-            <tr>
-              <td><strong>Forum Auctions London</strong></td>
-              <td>CHF 4,000–7,000</td>
-              <td>Appeared twice in 2021. Watch upcoming prints &amp; multiples sales.</td>
-              <td><a href="https://www.forumauctions.co.uk" target="_blank" rel="noopener" class="option-link">Watch →</a></td>
-            </tr>
-            <tr>
-              <td><strong>"Bouquet of Peace" — Pamono</strong> <span class="item-badge">different piece</span></td>
-              <td>€850 + shipping</td>
-              <td>Same year, same series (Cramer 147). Genuine original, free CH shipping, COA included. In stock now.</td>
-              <td><a href="https://www.pamono.eu/pablo-picasso-bouquet-of-peace-original-lithograph-1958" target="_blank" rel="noopener" class="option-link">Buy →</a></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="sourcing-verdict">
-          <strong>Recommendation:</strong> Register the MyArtBroker alert for Czwiklitzer 147 — it costs nothing and pings you when one surfaces. If you want something now, the Pamono "Bouquet of Peace" at €850 is a genuine Picasso of the same period and ships free to CH. Confirm which exact image you saw before committing to the auction route.
-        </div>
-      </div>
-    </div>
-
-    <!-- Sofa: L-shaped chaise shortlist -->
-    <div class="sourcing-card card-wrap reveal">
-      <div class="sourcing-card-head">
-        <div>
-          <div class="sourcing-card-room">Home Office · L-Sofa / Daybed</div>
-          <div class="sourcing-card-title">L-Sofa with Chaise — Shortlist</div>
-          <div class="sourcing-card-sub">220 × 90 cm main + 90 × 100 cm chaise · back ≤70 cm · warm stone wool · oak or alu legs</div>
-        </div>
-        <span class="ws-status status-planning">Evaluating</span>
-      </div>
-      <div class="sourcing-card-body">
-        <div class="sourcing-note">
-          ⚠️ All new-price options exceed the original CHF 2,000–3,500 budget. Best path: set a saved search on Tutti.ch / Ricardo for "HAY Mags sofa" — they appear regularly at CHF 1,500–2,500. If buying new, HAY Mags Soft via smow.com (ships to CH) is the best spec match.
-        </div>
-        <table class="option-table">
-          <thead>
-            <tr><th>Option</th><th>Back ht.</th><th>Price (new)</th><th>Notes</th></tr>
-          </thead>
-          <tbody>
-            <tr class="option-rec">
-              <td><strong>HAY Mags Soft</strong> (récamière config)</td>
-              <td>67 cm ✓</td>
-              <td>~€4,880+</td>
-              <td>Best back height. Modular — configure exact L dimensions. Warm stone fabric available. Alu legs (no oak option). Ships via smow.com to CH.</td>
-            </tr>
-            <tr>
-              <td><strong>Muuto Outline Chaise</strong></td>
-              <td>71 cm ⚠️</td>
-              <td>~€5,248</td>
-              <td>1 cm over limit — marginal. Beautiful form. Alu legs only. Worth checking if art hangs above 80 cm from floor.</td>
-            </tr>
-            <tr>
-              <td><strong>Secondhand HAY / Muuto</strong></td>
-              <td>varies</td>
-              <td>CHF 1,500–2,500 est.</td>
-              <td>Best value. Search tutti.ch, ricardo.ch, marktplaats.nl. These appear regularly — set saved search.</td>
-            </tr>
-            <tr>
-              <td><strong>SofaCompany</strong> (custom chaise)</td>
-              <td>~65–70 cm</td>
-              <td>~€2,200–3,000</td>
-              <td>Danish DTC brand. Custom fabric + leg options including oak. Ships to CH. Lower design cachet but solid quality and within budget.</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="sourcing-verdict">
-          <strong>Recommendation:</strong> Set a saved search now on <a href="https://tutti.ch" target="_blank" rel="noopener" style="color:var(--brass)">Tutti.ch</a> and <a href="https://ricardo.ch" target="_blank" rel="noopener" style="color:var(--brass)">Ricardo.ch</a> for "HAY Mags sofa". If you want new and are willing to stretch the budget, order via <a href="https://www.smow.com/hay/mags-sofa/" target="_blank" rel="noopener" style="color:var(--brass)">smow.com</a> — they have a Solothurn store and deliver to CH.
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ── Sourcing ───────────────────────────────────────────── -->
-  <div id="sourcing" class="section">
-    <div class="section-header">
-      <h2 class="section-title">Sourcing Strategy</h2>
-      <span class="section-meta">Prioritise sofa, dining table, bed · rest can be budget or secondhand</span>
-    </div>
-    <div class="card-wrap">
-      <table class="sourcing-table">
-        <thead>
-          <tr>
-            <th>Supplier</th>
-            <th>Best for</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong><a href="https://mazawood.fr" target="_blank" rel="noopener">Mazawood</a></strong></td>
-            <td>Dining table, coffee table</td>
-            <td>French atelier, custom oak, direct shipping to CH. Request quote: "Table Chêne Massif 200×90"</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://sklum.com/ch" target="_blank" rel="noopener">SKLUM</a></strong></td>
-            <td>Sofa, chairs, shelving</td>
-            <td>40–60% less than Swiss retail. Ships direct to CH.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://hay.com" target="_blank" rel="noopener">HAY</a></strong></td>
-            <td>Office chair, accent chairs, lighting</td>
-            <td>HAY AAC22 for office chair. HAY Mags for sofa reference.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://beliani.ch" target="_blank" rel="noopener">Beliani</a></strong></td>
-            <td>Rugs, bed frames, basics</td>
-            <td>Good value, ships to CH. Good for guest bedroom.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://pfister.ch" target="_blank" rel="noopener">Pfister</a></strong></td>
-            <td>Beds, nightstands</td>
-            <td>Swiss delivery + assembly. Good for master bedroom bed.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://galaxus.ch" target="_blank" rel="noopener">Galaxus</a></strong></td>
-            <td>Wine fridge, hardware, lighting</td>
-            <td>Zero customs hassle, fast returns. Wine fridge: search "30cm wine cooler".</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://tutti.ch" target="_blank" rel="noopener">Tutti.ch</a> / Ricardo</strong></td>
-            <td>Sideboard, armchairs, vintage</td>
-            <td>Secondhand for character pieces — sideboard, reading armchair.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://tikamoon.ch" target="_blank" rel="noopener">Tikamoon</a></strong></td>
-            <td>Dining table, coffee table</td>
-            <td>Alternative to Mazawood. "Pol" or "Urbain" table.</td>
-          </tr>
-          <tr>
-            <td><strong><a href="https://meineinkauf.ch" target="_blank" rel="noopener">MeinEinkauf.ch</a></strong></td>
-            <td>DE/FR → CH forwarding</td>
-            <td>For DE/FR shops that don't ship to CH. 0% DE VAT + 8.1% CH VAT at border.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-</div><!-- /page -->
-
-<!-- ── Room layout renderer ──────────────────────────────────────────
-     Loads apartment/layout.yml + interior/furniture.yml (mirrored to
-     /design/) and renders each [data-room] container as a scaled SVG
-     anchored to the master floorplan coordinate system.
--->
-<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-<script>
-(async function renderRooms() {
-  const containers = document.querySelectorAll('[data-room]');
-  if (!containers.length) return;
-
-  let layout, furniture;
-  try {
-    const [layoutTxt, furnitureTxt] = await Promise.all([
-      fetch('/design/layout.yml').then(r => r.text()),
-      fetch('/design/furniture.yml').then(r => r.text())
-    ]);
-    layout = jsyaml.load(layoutTxt);
-    furniture = jsyaml.load(furnitureTxt);
-  } catch (e) {
-    console.error('Failed to load room data', e);
-    containers.forEach(c => c.innerHTML = '<div class="rd-loading">Layout data unavailable</div>');
-    return;
-  }
-
-  const PX_PER_M    = layout.meta.scale_px_per_m || 60;
-  const PX_TO_CM    = 100 / PX_PER_M;   // floorplan px → cm (≈1.667)
-  const CM_TO_PX    = PX_PER_M / 100;   // cm → floorplan px (= 0.6)
-  const FLOORPLAN_PX = 900;             // floorplan.svg is 900×900 px
-  const CONTEXT_PX   = 100;             // ~1.67 m context shown around each room
-
-  const TYPE_FILL = {
-    sofa:      '#E8D6B8',
-    bed:       '#E8DDC8',
-    table:     '#D4C5A8',
-    chair:     '#EFE4CC',
-    storage:   '#C9B89A',
-    sanitary:  '#D8E8F2',
-    appliance: '#DCDCDC',
-    fixture:   '#EAE0CC',
-    accent:    '#C5D4C8'
-  };
-  const FOREST = '#2D4A3E';
-  const PURCHASED_STROKE = '#4F7A5F';
-
-  function renderItem(item, bx, by) {
-    // Convert furniture cm (room-relative) → floorplan px
-    const px = bx + item.x * CM_TO_PX;
-    const py = by + item.y * CM_TO_PX;
-    const pw = item.w * CM_TO_PX;
-    const ph = item.d * CM_TO_PX;
-
-    const isForest = item.id === 'accent_chair';
-    const fill     = isForest ? FOREST : (TYPE_FILL[item.type] || '#EAE0CC');
-    const stroke   = item.status === 'purchased' ? PURCHASED_STROKE : '#8A7A5A';
-    const sW       = item.status === 'purchased' ? 1.5 : 1.0;
-    const cx = px + pw / 2;
-    const cy = py + ph / 2;
-    const transform = item.rotation ? `rotate(${item.rotation} ${cx} ${cy})` : '';
-    const fontSize  = Math.max(3.5, Math.min(pw, ph) * 0.22);
-    const label     = item.label || '';
-    const labelEl   = label
-      ? `<text x="${cx}" y="${cy}" font-size="${fontSize}" text-anchor="middle"
-               dominant-baseline="middle" fill="${isForest ? '#FFF' : '#5C4F3A'}"
-               font-family="Helvetica, Arial, sans-serif">${label}</text>`
-      : '';
-    return `<g ${transform ? `transform="${transform}"` : ''}>
-      <rect x="${px}" y="${py}" width="${pw}" height="${ph}"
-            fill="${fill}" fill-opacity="0.88"
-            stroke="${stroke}" stroke-width="${sW}" rx="0.8"/>
-      ${labelEl}
-    </g>`;
-  }
-
-  function renderRoom(roomKey, container) {
-    const room = layout.rooms[roomKey];
-    if (!room || !room.bbox) {
-      container.innerHTML = `<div class="rd-loading">No bbox for "${roomKey}"</div>`;
-      return;
-    }
-    const items = furniture[roomKey] || [];
-    const { x: bx, y: by, w: bw, h: bh } = room.bbox;
-
-    // For sub-area views (e.g., bar_nook within the corridor), crop to the
-    // bounding box of the furniture items rather than the full room bbox.
-    let cropBx = bx, cropBy = by, cropBw = bw, cropBh = bh;
-    if (container.dataset.view && items.length > 0) {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      items.forEach(item => {
-        minX = Math.min(minX, item.x); minY = Math.min(minY, item.y);
-        maxX = Math.max(maxX, item.x + item.w); maxY = Math.max(maxY, item.y + item.d);
-      });
-      cropBx = bx + minX * CM_TO_PX;
-      cropBy = by + minY * CM_TO_PX;
-      cropBw = (maxX - minX) * CM_TO_PX;
-      cropBh = (maxY - minY) * CM_TO_PX;
-    }
-
-    // Crop region: focus area + context padding, clamped to floorplan bounds
-    const cx0 = Math.max(0,             cropBx - CONTEXT_PX);
-    const cy0 = Math.max(0,             cropBy - CONTEXT_PX);
-    const cx1 = Math.min(FLOORPLAN_PX,  cropBx + cropBw + CONTEXT_PX);
-    const cy1 = Math.min(FLOORPLAN_PX,  cropBy + cropBh + CONTEXT_PX);
-
-    const itemsSvg = items.map(item => renderItem(item, bx, by)).join('');
-    const wM = (bw * PX_TO_CM / 100).toFixed(2);
-    const hM = (bh * PX_TO_CM / 100).toFixed(2);
-    const dimFs = Math.max(6, Math.min(bw * 0.038, 10));
-
-    container.innerHTML = `
-      <div class="room-svg-wrap">
-        <button class="rd-expand-btn" title="Expand layout" aria-label="Expand layout">
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 3.5V1h2.5M6.5 1H9v2.5M9 6.5V9H6.5M3.5 9H1V6.5"/>
+  <!-- ── Expand Modal ────────────────────────────────────────── -->
+  <div id="rd-modal" class="rd-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rd-modal-title">
+    <div class="rd-modal-box">
+      <div class="rd-modal-head">
+        <span class="rd-modal-title" id="rd-modal-title">Room Layout</span>
+        <button id="rd-modal-close" class="rd-modal-close" type="button" aria-label="Close">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M1 1l10 10M11 1L1 11"/>
           </svg>
         </button>
-        <svg viewBox="${cx0} ${cy0} ${cx1 - cx0} ${cy1 - cy0}"
-             preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-          <!-- Floorplan as context background -->
-          <image href="/design/floorplan.svg" x="0" y="0"
-                 width="${FLOORPLAN_PX}" height="${FLOORPLAN_PX}"/>
-          <!-- Active room highlight (brass border + subtle warm tint) -->
-          <rect x="${bx}" y="${by}" width="${bw}" height="${bh}"
-                fill="rgba(255,252,248,0.32)" stroke="#B08B4E" stroke-width="2.5"/>
-          <!-- Furniture items -->
-          ${itemsSvg}
-          <!-- Dimensions caption (inside room, bottom-right) -->
-          <text x="${bx + bw - 2}" y="${by + bh - 2}"
-                font-size="${dimFs}" text-anchor="end"
-                fill="#88776A" font-family="Helvetica, Arial, sans-serif" font-style="italic">
-            ${wM} × ${hM} m
-          </text>
-        </svg>
       </div>
-    `;
+      <div class="rd-modal-body"></div>
+    </div>
+  </div>
 
-    const expandBtn = container.querySelector('.rd-expand-btn');
-    if (expandBtn) {
-      expandBtn.addEventListener('click', e => {
+  <!-- ── Interactive Layout & Filter Script ──────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <script>
+  (function initTheme() {
+    var root = document.documentElement;
+    var stored = localStorage.getItem('theme');
+    if (stored === 'dark') root.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (dark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  })();
+
+  (function initIdeaFilters() {
+    var btns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.idea-card');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.dataset.filter;
+        btns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        cards.forEach(function (card) {
+          var cats = (card.dataset.cats || '').split(/\s+/);
+          var show = f === 'all' || cats.indexOf(f) !== -1;
+          card.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  })();
+
+  (async function initRoomLayouts() {
+    var salonCanvas = document.getElementById('salon-canvas');
+    var containers = document.querySelectorAll('[data-room]');
+    var modal = document.getElementById('rd-modal');
+    var modalTitle = document.getElementById('rd-modal-title');
+    var modalBody = modal.querySelector('.rd-modal-body');
+
+    var layout, furniture;
+    try {
+      var res = await Promise.all([
+        fetch('/design/layout.yml').then(function (r) { return r.text(); }),
+        fetch('/design/furniture.yml').then(function (r) { return r.text(); })
+      ]);
+      layout = jsyaml.load(res[0]);
+      furniture = jsyaml.load(res[1]);
+    } catch (err) {
+      console.error('Failed to load layout/furniture YAML', err);
+      if (salonCanvas) salonCanvas.innerHTML = '<div class="rd-loading">Layout data unavailable</div>';
+      containers.forEach(function (c) { c.innerHTML = '<div class="rd-loading">Layout data unavailable</div>'; });
+      return;
+    }
+
+    var PX_PER_M = (layout.meta && layout.meta.scale_px_per_m) || 60;
+    var PX_TO_CM = 100 / PX_PER_M;
+    var CM_TO_PX = PX_PER_M / 100;
+    var FLOORPLAN_PX = 900;
+    var CONTEXT_PX = 92;
+
+    var TYPE_FILL = {
+      sofa:      '#ECE9E2',
+      bed:       '#EAE5DC',
+      table:     '#DFD9CD',
+      chair:     '#E4E7EA',
+      storage:   '#C8C4BC',
+      sanitary:  '#DAE6EE',
+      appliance: '#D4D6D8',
+      fixture:   '#D8D4CC',
+      accent:    '#DCE5DF'
+    };
+
+    var salonState = { mode: 'flanking', showArco: true };
+
+    function renderItem(item, bx, by) {
+      var px = bx + item.x * CM_TO_PX;
+      var py = by + item.y * CM_TO_PX;
+      var pw = item.w * CM_TO_PX;
+      var ph = item.d * CM_TO_PX;
+
+      var isForest = item.id === 'side_table';
+      var isArco = item.id === 'arco_base';
+      var owned = item.status === 'purchased';
+
+      var fill = isForest ? '#2D4A3E' : isArco ? '#C9A96E' : (TYPE_FILL[item.type] || '#E5E1D9');
+      var stroke = isForest ? '#1F362C' : isArco ? '#7E612F' : (owned ? '#1C1B19' : '#8A8479');
+      var sW = owned ? 1.35 : 0.9;
+      var dash = owned ? '' : 'stroke-dasharray="2.4 1.6"';
+
+      var cx = px + pw / 2;
+      var cy = py + ph / 2;
+      var transform = item.rotation ? 'rotate(' + item.rotation + ' ' + cx + ' ' + cy + ')' : '';
+      var fs = Math.max(3.6, Math.min(pw, ph) * 0.21);
+      var label = item.label || '';
+      var textColor = isForest ? '#FFFFFF' : '#1E1D1B';
+
+      var labelEl = label
+        ? '<text x="' + cx + '" y="' + cy + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="middle" fill="' + textColor + '" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="500">' + label + '</text>'
+        : '';
+
+      return '<g ' + (transform ? 'transform="' + transform + '"' : '') + '>' +
+        '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" fill="' + fill + '" fill-opacity="0.92" stroke="' + stroke + '" stroke-width="' + sW + '" ' + dash + ' rx="1"/>' +
+        labelEl +
+        '</g>';
+    }
+
+    function renderArcoOverlay(bx, by) {
+      var ax = bx + 442 * CM_TO_PX;
+      var ay = by + 77 * CM_TO_PX;
+      var tx = bx + 299 * CM_TO_PX;
+      var ty = by + 237.5 * CM_TO_PX;
+      var cx = bx + 422 * CM_TO_PX;
+      var cy = by + 188 * CM_TO_PX;
+      var rHead = 16 * CM_TO_PX;
+
+      return '<g class="arco-overlay">' +
+        '<path d="M ' + ax + ' ' + ay + ' Q ' + cx + ' ' + cy + ' ' + tx + ' ' + ty + '" fill="none" stroke="#9E7C44" stroke-width="1.5" stroke-dasharray="3.2 2.2"/>' +
+        '<circle cx="' + tx + '" cy="' + ty + '" r="' + rHead + '" fill="rgba(201,169,110,0.22)" stroke="#9E7C44" stroke-width="1.3" stroke-dasharray="2.5 1.5"/>' +
+        '<circle cx="' + tx + '" cy="' + ty + '" r="1.8" fill="#9E7C44"/>' +
+        '<text x="' + (tx + rHead + 3) + '" y="' + (ty - 4) + '" font-size="5.2" fill="#7E612F" font-family="JetBrains Mono, monospace">216 cm · Ø32</text>' +
+        '</g>';
+    }
+
+    function buildRoomSvgHtml(roomKey, items, options) {
+      var opts = options || {};
+      var room = layout.rooms[roomKey];
+      if (!room || !room.bbox) return '<div class="rd-loading">No room data</div>';
+
+      var bx = room.bbox.x, by = room.bbox.y, bw = room.bbox.w, bh = room.bbox.h;
+      var cropBx = bx, cropBy = by, cropBw = bw, cropBh = bh;
+
+      if (opts.view && items.length > 0) {
+        var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        items.forEach(function (it) {
+          minX = Math.min(minX, it.x);
+          minY = Math.min(minY, it.y);
+          maxX = Math.max(maxX, it.x + it.w);
+          maxY = Math.max(maxY, it.y + it.d);
+        });
+        cropBx = bx + minX * CM_TO_PX;
+        cropBy = by + minY * CM_TO_PX;
+        cropBw = (maxX - minX) * CM_TO_PX;
+        cropBh = (maxY - minY) * CM_TO_PX;
+      }
+
+      var pad = opts.pad || CONTEXT_PX;
+      var cx0 = Math.max(0, cropBx - pad);
+      var cy0 = Math.max(0, cropBy - pad);
+      var cx1 = Math.min(FLOORPLAN_PX, cropBx + cropBw + pad);
+      var cy1 = Math.min(FLOORPLAN_PX, cropBy + cropBh + pad);
+
+      var itemsSvg = items.map(function (it) { return renderItem(it, bx, by); }).join('');
+      var extraSvg = opts.showArco ? renderArcoOverlay(bx, by) : '';
+      var wM = (bw * PX_TO_CM / 100).toFixed(2);
+      var hM = (bh * PX_TO_CM / 100).toFixed(2);
+      var dimFs = Math.max(5.5, Math.min(bw * 0.036, 9.5));
+
+      return '<div class="room-svg-wrap">' +
+        '<button class="rd-expand-btn" type="button" title="Expand layout" aria-label="Expand layout">' +
+          '<svg width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M1 3.5V1h2.5M6.5 1H9v2.5M9 6.5V9H6.5M3.5 9H1V6.5"/>' +
+          '</svg>' +
+        '</button>' +
+        '<svg viewBox="' + cx0 + ' ' + cy0 + ' ' + (cx1 - cx0) + ' ' + (cy1 - cy0) + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<image href="/design/floorplan.svg" x="0" y="0" width="' + FLOORPLAN_PX + '" height="' + FLOORPLAN_PX + '"/>' +
+          '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="rgba(255,254,250,0.34)" stroke="#9E7C44" stroke-width="2"/>' +
+          itemsSvg +
+          extraSvg +
+          '<text x="' + (bx + bw - 3) + '" y="' + (by + bh - 3) + '" font-size="' + dimFs + '" text-anchor="end" fill="#6F685F" font-family="JetBrains Mono, monospace">' + wM + ' × ' + hM + ' m</text>' +
+        '</svg>' +
+      '</div>';
+    }
+
+    function bindExpand(container, titleLabel) {
+      var btn = container.querySelector('.rd-expand-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function (e) {
         e.stopPropagation();
-        const svgEl = container.querySelector('.room-svg-wrap > svg');
+        var svgEl = container.querySelector('.room-svg-wrap > svg');
         if (!svgEl) return;
-        const modal = document.getElementById('rd-modal');
-        modal.querySelector('.rd-modal-title').textContent =
-          roomKey.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-        modal.querySelector('.rd-modal-body').innerHTML = svgEl.outerHTML;
+        modalTitle.textContent = titleLabel;
+        modalBody.innerHTML = svgEl.outerHTML;
         modal.classList.add('open');
       });
     }
-  }
 
-  containers.forEach(c => renderRoom(c.dataset.room, c));
-
-  // Modal close handlers
-  const modal = document.getElementById('rd-modal');
-  if (modal) {
-    document.getElementById('rd-modal-close').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
-  }
-})();
-</script>
-
-<script>
-// ── Dark mode ──────────────────────────────────────────────────
-(function() {
-  const root = document.documentElement;
-  const stored = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (stored === 'dark' || (!stored && prefersDark)) root.setAttribute('data-theme', 'dark');
-
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const isDark = root.getAttribute('data-theme') === 'dark';
-    if (isDark) {
-      root.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    } else {
-      root.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    }
-  });
-})();
-
-// ── Scroll reveal ──────────────────────────────────────────────
-(function() {
-  const cards = document.querySelectorAll('.reveal');
-  if (!cards.length) return;
-
-  // Stagger siblings within each grid container
-  document.querySelectorAll('.workstreams, .rooms-grid, .style-grid, .wg-grid, .mood-grid').forEach(grid => {
-    Array.from(grid.querySelectorAll('.reveal')).forEach((card, i) => {
-      card.style.transitionDelay = `${i * 55}ms`;
-    });
-  });
-
-  if (!('IntersectionObserver' in window)) {
-    cards.forEach(el => el.classList.add('visible'));
-    return;
-  }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+    function renderSalonInteractive() {
+      if (!salonCanvas) return;
+      var baseItems = (furniture.living_room || []).map(function (it) { return Object.assign({}, it); });
+      if (salonState.mode === 'paired') {
+        baseItems.forEach(function (it) {
+          if (it.id === 'wassily_1') { it.x = 315; it.y = 25; it.rotation = 18; }
+          if (it.id === 'side_table') { it.x = 245; it.y = 35; }
+          if (it.id === 'wassily_2') { it.x = 155; it.y = 30; it.rotation = -18; }
+        });
       }
+      var visibleItems = salonState.showArco
+        ? baseItems
+        : baseItems.filter(function (it) { return it.id !== 'arco_base'; });
+
+      salonCanvas.innerHTML = buildRoomSvgHtml('living_room', visibleItems, {
+        showArco: salonState.showArco,
+        pad: 76
+      });
+      var label = salonState.mode === 'paired'
+        ? 'Living Salon — Option B (Paired Salon Wing)'
+        : 'Living Salon — Option A (Flanking Sofa)';
+      bindExpand(salonCanvas, label);
+    }
+
+    renderSalonInteractive();
+
+    var capEl = document.getElementById('salon-layout-caption');
+    document.querySelectorAll('.seg-btn[data-layout]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        salonState.mode = btn.dataset.layout;
+        document.querySelectorAll('.seg-btn[data-layout]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        if (capEl) {
+          capEl.textContent = salonState.mode === 'paired'
+            ? 'Option B: Both Wassily chairs pair with the side table along the open kitchen edge, keeping the wintergarten sliding threshold completely clear.'
+            : 'Option A: Wassily chairs frame both open ends of the Salamanca without blocking TV sightlines or corridor circulation.';
+        }
+        renderSalonInteractive();
+      });
     });
-  }, { rootMargin: '0px 0px -28px 0px', threshold: 0.04 });
 
-  cards.forEach(el => observer.observe(el));
-})();
-</script>
+    var arcoBtn = document.getElementById('arco-toggle');
+    if (arcoBtn) {
+      arcoBtn.addEventListener('click', function () {
+        salonState.showArco = !salonState.showArco;
+        arcoBtn.classList.toggle('active', salonState.showArco);
+        arcoBtn.setAttribute('aria-pressed', salonState.showArco ? 'true' : 'false');
+        renderSalonInteractive();
+      });
+    }
 
-<!-- Layout expand modal -->
-<div id="rd-modal" class="rd-modal-overlay" role="dialog" aria-modal="true">
-  <div class="rd-modal-box">
-    <div class="rd-modal-header">
-      <span class="rd-modal-title"></span>
-      <button id="rd-modal-close" class="rd-modal-close" title="Close" aria-label="Close">
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M1 1l10 10M11 1L1 11"/>
-        </svg>
-      </button>
-    </div>
-    <div class="rd-modal-body"></div>
-  </div>
-</div>
+    containers.forEach(function (c) {
+      var rk = c.dataset.room;
+      var items = furniture[rk] || [];
+      c.innerHTML = buildRoomSvgHtml(rk, items, {
+        view: c.dataset.view,
+        showArco: rk === 'living_room'
+      });
+      var niceTitle = rk.replace(/_/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+      bindExpand(c, niceTitle);
+    });
+
+    document.getElementById('rd-modal-close').addEventListener('click', function () { modal.classList.remove('open'); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.remove('open'); });
+  })();
+  </script>
 </body>
 </html>

@@ -252,7 +252,7 @@ rooms:
       - { space: küche, type: open, note: open-plan, wall: plan_top }
       - { space: corridor, type: open, wall: plan_left }
       - { space: balkon, type: glass wall, note: floor-to-ceiling glazing, door at plan_bottom-right corner passes through to wintergarten-balkon junction, wall: plan_right }
-      - { space: wintergarten, type: sliding glass partition (planned — 4B ST2 Schema K, F-S-S-F), note: step-over ~60 mm, wall: plan_bottom }
+      - { space: wintergarten, type: sliding glass partition (ordered — Ernst Schweizer Aldura Slide, 2-panel fixed-left / sliding-right, RAL 7016), note: measured 4.758 × 2.412 m; 160 mm frame; floor-glued track (UFH-safe); est. install Dec 2026, wall: plan_bottom }
     windows:
       - { wall: plan_right, count: 1, orientation: exterior, type: floor-to-ceiling glazing (to balkon), span_m: 6.95 }
       - { wall: plan_bottom, count: 1, orientation: exterior, type: floor-to-ceiling glazing + sliding partition (to wintergarten), span_m: 4.85 }
@@ -299,12 +299,12 @@ rooms:
     dimensions_m: { length: 4.76, width: 2.5, note: "dining zone inside partition; total slab ~6.35 × 2.5 m including former balkon overhang on plan_right" }
     bbox: { x: 448, y: 665, w: 381, h: 150 }
     walls:
-      plan_top: sliding glass partition to living_room (planned — 4B ST2 Schema K) + short door opening to balkon at plan_right
+      plan_top: sliding glass partition to living_room (ordered — Ernst Schweizer Aldura Slide, 2-panel fixed-left / sliding-right, RAL 7016) + short door opening to balkon at plan_right
       plan_left: solid exterior (connects to 0.42 m pillar)
       plan_right: full-height glazing (exterior)
       plan_bottom: full-height glazing (exterior)
     adjacent_to:
-      - { space: living_room, type: sliding glass partition (planned), note: "opening 4.76 m wide × 2.42 m high, step-over ~60 mm; F-S-S-F centre-opening, ~50% clear opening; must meet SIA 380/1 (U ≤ 1.3 W/m²K)", wall: plan_top }
+      - { space: living_room, type: sliding glass partition (ordered), note: "measured 4.758 × 2.412 m (RAM 4.742 × 2.397 m), 160 mm frame; 2-panel fixed-left / sliding-right; triple glazing Ug = 0.6 W/m²K (SIA 380/1 compliant)", wall: plan_top }
       - { space: balkon, type: door, wall: plan_top, note: small door at plan_right end connecting to balkon corner }
       - { space: corridor, type: open (step-over ~60 mm), note: via gap between pillar and partition }
     windows:
@@ -313,7 +313,7 @@ rooms:
       - { wall: plan_left, count: 1, orientation: exterior, type: floor-to-ceiling glazing, span_m: 2.5 }
     fixed_elements:
       - glass ceiling (existing — provides primary atmosphere for dining room)
-      - 60 mm step-over at partition threshold (Nullschwelle required for 4B ST2 system)
+      - 60 mm step-over at partition threshold (Aldura Slide floor track glued with Montagekleber — UFH-safe)
       - structural pillar (0.42 × 1.95 m) at plan_top-left corner (shared with corridor)
     planned_furniture:
       - dining table (solid oak, 200 × 90 cm)
@@ -341,7 +341,7 @@ adjacency_edges:
   - [master_bedroom, bad, door]                  # en-suite
   - [küche, living_room, open]                   # open-plan
   - [living_room, balkon, glass_wall]
-  - [living_room, wintergarten, sliding_partition_planned]
+  - [living_room, wintergarten, sliding_partition_ordered]
   - [balkon, wintergarten, door]
 
 # --- ORIENTATION NOTES ---
