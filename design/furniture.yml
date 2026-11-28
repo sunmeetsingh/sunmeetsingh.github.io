@@ -13,10 +13,11 @@
 living_room:
   # Room: 472 × 522 cm (layout.yml bbox: x=450, y=398, w=283, h=313 @ 60 px/m).
   # Salamanca L-sofa (325 × 216 cm, depth 88 cm) is already drawn in floorplan.svg at x=250..467, y=177..502.
-  # Thick bottom pillar block sits along x=0 at y=435..522; circular balcony pillar is at (447, 162, r=10.5).
+  # Thick bottom pillar block sits at x=-46.7..-5, y=435..522; circular corridor pillar at (-25, 162); balcony pillar at (447, 162).
+  # K2 continues north in-line with the 0.42 m pillar block to visually separate the corridor (180×36 cm placeholder pending nikelshop dims).
   # Arco base at (435, 124) gives an exact ~217 cm diagonal sweep to Santiago center (299, 294.5).
-  - { id: k2_shelves,     type: storage, label: "Kriptonite K2", w: 32, d: 175, x: 0,   y: 340, status: purchased }
-  - { id: tv_stand,       type: fixture, label: "TV (Eiffel)",   w: 36, d: 115, x: 40,  y: 355, status: purchased }
+  - { id: k2_shelves,     type: storage, label: "Kriptonite K2", w: 36, d: 180, x: -42, y: 255, status: purchased }
+  - { id: tv_stand,       type: fixture, label: "TV (Eiffel)",   w: 36, d: 115, x: 4,   y: 288, status: purchased }
   - { id: santiago_table, type: table,   label: "Santiago",      w: 68, d: 125, x: 265, y: 232, status: purchased }
   - { id: wassily_1,      type: chair,   label: "Wassily",       w: 79, d: 69,  x: 315, y: 82,  rotation: 20,  status: purchased }
   - { id: side_table,     type: table,   label: "Side Tbl",      w: 52, d: 52,  x: 242, y: 90,  status: considering }
