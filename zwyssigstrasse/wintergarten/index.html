@@ -1,7 +1,7 @@
 ---
 layout: null
 permalink: /zwyssigstrasse/wintergarten/
-title: "Wintergarten Threshold — 2D/3D Technical Schematic"
+title: "Wintergarten Threshold — 1:1 CAD 2D/3D Schematic"
 ---
 <!DOCTYPE html>
 <html lang="de" data-lang="de">
@@ -9,7 +9,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Wintergarten Schwelle — 2D/3D Technisches Schema (1. OG)</title>
+  <title>Wintergarten Schwelle — 1:1 CAD 2D/3D Schema (1. OG)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">
@@ -38,7 +38,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       --danger-bg: #FEE2E2;
       --blue: #1D4ED8;
       --orange: #EA580C;
-      --steel: #334155;
       --radius: 10px;
       --radius-sm: 6px;
       --shadow: 0 1px 4px rgba(28, 26, 24, 0.06);
@@ -58,7 +57,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     html[data-lang="en"] .de { display: none !important; }
     html[data-lang="de"] .en { display: none !important; }
 
-    /* Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -68,7 +66,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 10px 16px;
       display: flex;
@@ -77,11 +75,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
     .brand-title {
       font-size: 1rem;
       font-weight: 700;
@@ -100,10 +94,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       padding: 2px 7px;
       border-radius: 4px;
     }
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-2);
-    }
+    .brand-sub { font-size: 0.78rem; color: var(--text-2); }
     .lang-switch {
       display: inline-flex;
       background: var(--surface-2);
@@ -127,9 +118,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
 
-    /* Container */
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 16px;
       display: flex;
@@ -137,7 +127,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       gap: 14px;
     }
 
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -151,7 +140,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       box-shadow: var(--shadow);
     }
     .kpi-label {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-2);
       text-transform: uppercase;
@@ -159,15 +148,11 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     }
     .kpi-val {
       font-family: var(--mono);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       margin-top: 2px;
     }
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--text-2);
-      margin-top: 2px;
-    }
+    .kpi-sub { font-size: 0.74rem; color: var(--text-2); margin-top: 2px; }
     .kpi.ok { border-color: #86EFAC; background: #F4FBF6; }
     .kpi.ok .kpi-val { color: #166534; }
     .kpi.warn { border-color: #FCD34D; background: #FFFBEB; }
@@ -175,7 +160,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     .kpi.danger { border-color: #FCA5A5; background: #FEF2F2; }
     .kpi.danger .kpi-val { color: var(--danger); }
 
-    /* Workspace Layout */
     .workspace {
       display: grid;
       grid-template-columns: 320px minmax(0, 1fr);
@@ -183,7 +167,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       align-items: start;
     }
 
-    /* Control Panel */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -192,10 +175,10 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
     .panel-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -203,11 +186,7 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       border-bottom: 1px solid var(--border-light);
       padding-bottom: 6px;
     }
-    .presets {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-    }
+    .presets { display: grid; grid-template-columns: 1fr; gap: 7px; }
     .preset-btn {
       text-align: left;
       padding: 9px 11px;
@@ -218,31 +197,13 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       transition: all 0.12s ease;
     }
     .preset-btn:hover { border-color: var(--text-2); }
-    .preset-btn.danger-outline.active {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-    }
-    .preset-btn.ok-outline.active {
-      background: var(--accent-bg);
-      border-color: var(--accent);
-    }
-    .preset-head {
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: block;
-    }
-    .preset-desc {
-      font-size: 0.74rem;
-      color: var(--text-2);
-      display: block;
-      margin-top: 1px;
-    }
+    .preset-btn.danger-outline.active { background: var(--danger-bg); border-color: var(--danger); }
+    .preset-btn.warn-outline.active { background: var(--warn-bg); border-color: var(--warn); }
+    .preset-btn.ok-outline.active { background: var(--accent-bg); border-color: var(--accent); }
+    .preset-head { font-size: 0.81rem; font-weight: 700; display: block; }
+    .preset-desc { font-size: 0.73rem; color: var(--text-2); display: block; margin-top: 2px; }
 
-    .control-block {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .control-block { display: flex; flex-direction: column; gap: 6px; }
     .slider-header {
       display: flex;
       justify-content: space-between;
@@ -252,19 +213,14 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     }
     .mono-pill {
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       background: var(--surface-2);
       border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 4px;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-      height: 6px;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 6px; }
     .range-scale {
       display: flex;
       justify-content: space-between;
@@ -286,18 +242,14 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       color: #78350F;
     }
 
-    .toggles {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .toggles { display: flex; flex-direction: column; gap: 7px; }
     .toggle-row {
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       cursor: pointer;
-      padding: 4px 2px;
+      padding: 3px 2px;
       user-select: none;
     }
     .toggle-row input[type="checkbox"] {
@@ -309,9 +261,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       cursor: pointer;
     }
     .toggle-main { font-weight: 600; display: block; line-height: 1.3; }
-    .toggle-sub { font-size: 0.73rem; color: var(--text-2); display: block; margin-top: 1px; }
+    .toggle-sub { font-size: 0.72rem; color: var(--text-2); display: block; margin-top: 1px; }
 
-    /* Viewer Card */
     .viewer-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -329,60 +280,36 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
-    .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-2);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       padding: 7px 12px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.12s ease;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-    .tab-meta {
-      font-family: var(--mono);
-      font-size: 0.73rem;
-      color: var(--text-2);
-    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .tab-meta { font-family: var(--mono); font-size: 0.72rem; color: var(--text-2); }
 
     .tab-pane { display: none; padding: 12px; }
     .tab-pane.active { display: block; }
 
     .svg-wrap {
       width: 100%;
-      background: #FCFBF8;
-      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
     }
-    .svg-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .plan-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .plan-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .plan-stack { display: flex; flex-direction: column; gap: 12px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .subcard-head {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       color: var(--text-2);
       padding: 7px 10px;
@@ -391,16 +318,10 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       display: flex;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    /* 3D Viewer */
-    .cam-bar {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
       align-items: center;
     }
+
+    .cam-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; }
     .cam-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -412,14 +333,10 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       cursor: pointer;
     }
     .cam-btn:hover { background: var(--border-light); }
-    .cam-btn.active {
-      background: var(--accent-bg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .cam-btn.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
     #three-stage {
       width: 100%;
-      height: 520px;
+      height: 530px;
       background: linear-gradient(180deg, #EDEAE2 0%, #FAF8F4 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -452,35 +369,20 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       max-width: calc(100% - 20px);
     }
 
-    /* Legend & Site Reference */
     .legend-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 9px 16px;
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border-light);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-2);
     }
-    .leg-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      border: 1px solid rgba(0,0,0,0.18);
-      flex-shrink: 0;
-    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
 
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
+    .checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -488,52 +390,16 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       padding: 14px 16px;
       box-shadow: var(--shadow);
     }
-    .card h2 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .spec-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 0.82rem;
-    }
-    .spec-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-    .spec-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-    .spec-table td {
-      padding: 5px 6px;
-      border-bottom: 1px solid var(--border-light);
-      vertical-align: top;
-    }
-    .spec-table td:first-child {
-      color: var(--text-2);
-      width: 44%;
-    }
-    .spec-table td:last-child {
-      font-family: var(--mono);
-      font-weight: 500;
-    }
+    .card h2 { font-size: 0.92rem; font-weight: 700; margin-bottom: 10px; }
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.81rem; }
+    .spec-list li { padding-left: 14px; position: relative; }
+    .spec-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+    .spec-table td { padding: 5px 6px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+    .spec-table td:first-child { color: var(--text-2); width: 45%; }
+    .spec-table td:last-child { font-family: var(--mono); font-weight: 500; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .workspace { grid-template-columns: 1fr; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .plan-grid { grid-template-columns: 1fr; }
@@ -542,8 +408,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     }
     @media (max-width: 520px) {
       .container { padding: 10px; }
-      .kpi-val { font-size: 1.08rem; }
-      .tab-btn { padding: 6px 9px; font-size: 0.78rem; }
+      .kpi-val { font-size: 1.05rem; }
+      .tab-btn { padding: 6px 9px; font-size: 0.77rem; }
       #three-stage { height: 370px; }
     }
   </style>
@@ -554,13 +420,13 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
   <div class="topbar-inner">
     <div class="brand">
       <div class="brand-title">
-        <span class="de">Wintergarten-Schwelle · 2D/3D Schema</span>
-        <span class="en">Wintergarten Threshold · 2D/3D Schematic</span>
+        <span class="de">Wintergarten-Schwelle · 1:1 CAD 2D/3D Schema</span>
+        <span class="en">Wintergarten Threshold · 1:1 CAD 2D/3D Schematic</span>
         <span class="tag">1. OG · Aldura Slide 160 mm</span>
       </div>
       <div class="brand-sub">
-        <span class="de">Öffnung 4'758 × 2'412 mm · Bestandspläne 2000 (+2.80 / +2.70) &amp; Ausführungsplan 2026</span>
-        <span class="en">Opening 4,758 × 2,412 mm · 2000 As-Built Plans (+2.80 / +2.70) &amp; 2026 Shop Drawing</span>
+        <span class="de">Öffnung 4'758 × 2'412 mm · Links Box 15×65 cm · Rechts Box 65×15 cm · 6.5 cm Beton · +5.0 cm Schwelle</span>
+        <span class="en">Opening 4,758 × 2,412 mm · Left Box 15×65 cm · Right Box 65×15 cm · 6.5 cm Concrete · +5.0 cm Outer Step</span>
       </div>
     </div>
     <div class="lang-switch" role="group" aria-label="Language">
@@ -572,75 +438,83 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
 
 <main class="container">
 
-  <!-- Live KPI Strip -->
   <section class="kpi-grid" aria-label="Live Metrics">
     <div class="kpi" id="kpi-frame">
       <div class="kpi-label">
         <span class="de">Rahmen-Lage (Massband)</span>
         <span class="en">Frame Position (Tape)</span>
       </div>
-      <div class="kpi-val" id="val-frame-span">-12 … 148 mm</div>
-      <div class="kpi-sub" id="sub-frame-span">160 mm Aluminium (+5 mm aussen)</div>
+      <div class="kpi-val" id="val-frame-span">0 … 160 mm</div>
+      <div class="kpi-sub" id="sub-frame-span">65 mm auf Beton · 95 mm über Kanal</div>
     </div>
 
     <div class="kpi" id="kpi-overhang">
       <div class="kpi-label">
-        <span class="de">Überhang rechter Schacht</span>
-        <span class="en">Right Trench Overhang</span>
+        <span class="de">Überhang über 65×15 Box</span>
+        <span class="en">Overhang on 65×15 Box</span>
       </div>
-      <div class="kpi-val" id="val-overhang">68 mm</div>
-      <div class="kpi-sub" id="sub-overhang">Abgedeckt über 80…215 mm Kanal</div>
+      <div class="kpi-val" id="val-overhang">95 mm</div>
+      <div class="kpi-sub" id="sub-overhang">Überlappt 65…215 mm Schacht</div>
     </div>
 
-    <div class="kpi ok" id="kpi-opening">
+    <div class="kpi warn" id="kpi-opening">
       <div class="kpi-label">
         <span class="de">Freie Restöffnung (Rechts)</span>
         <span class="en">Remaining Open Slot (Right)</span>
       </div>
-      <div class="kpi-val" id="val-opening">67 mm</div>
-      <div class="kpi-sub" id="sub-opening">50 mm Strombox heraushebbar</div>
+      <div class="kpi-val" id="val-opening">55 mm (5.5 cm)</div>
+      <div class="kpi-sub" id="sub-opening">Knapp für 50 mm Box — vorab testen!</div>
     </div>
 
-    <div class="kpi" id="kpi-load">
+    <div class="kpi ok" id="kpi-load">
       <div class="kpi-label">
         <span class="de">Auflage Schiebetür (~130 kg)</span>
         <span class="en">Roller Support (~130 kg)</span>
       </div>
       <div class="kpi-val" id="val-load">Stahlplatte</div>
-      <div class="kpi-sub" id="sub-load">Flachstahl auf 0…80 mm Beton</div>
+      <div class="kpi-sub" id="sub-load">~75 cm Flachstahl über 65 cm Box</div>
     </div>
   </section>
 
-  <!-- Main Workspace -->
   <section class="workspace">
 
-    <!-- Left Controls -->
     <aside class="panel">
       <div class="panel-title">
-        <span class="de">Szenarien &amp; Parameter</span>
-        <span class="en">Scenarios &amp; Controls</span>
+        <span class="de">Szenarien (Klick zum Vergleichen)</span>
+        <span class="en">Scenarios (Click to Compare)</span>
       </div>
 
       <div class="presets">
-        <button type="button" class="preset-btn danger-outline" id="btn-preset-risk">
+        <button type="button" class="preset-btn warn-outline active" id="btn-preset-pragmatic">
           <span class="preset-head">
-            <span class="de">⚠ Risiko-Zustand (ohne Anpassung)</span>
-            <span class="en">⚠ Current Risk (No Prep Fix)</span>
+            <span class="de">★ Pragmatisch (Altmetall bleibt)</span>
+            <span class="en">★ Pragmatic (Keep Metal Strip)</span>
           </span>
           <span class="preset-desc">
-            <span class="de">Altmetall drin · ohne Stahlauflage · Box begraben</span>
-            <span class="en">Metal kept · unreinforced · 230V box buried</span>
+            <span class="de">0…160 mm · 6.5 cm Beton · Stahlplatte · Box rechts · 5.5 cm frei</span>
+            <span class="en">0…160 mm · 6.5 cm concrete · steel plate · box front · 5.5 cm</span>
           </span>
         </button>
 
-        <button type="button" class="preset-btn ok-outline active" id="btn-preset-fix">
+        <button type="button" class="preset-btn ok-outline" id="btn-preset-max">
           <span class="preset-head">
-            <span class="de">✓ Saubere Lösung (Empfohlen)</span>
-            <span class="en">✓ Clean Fix (Recommended)</span>
+            <span class="de">✓ Maximal (Altmetall entfernt)</span>
+            <span class="en">✓ Maximum Space (Metal Cut)</span>
           </span>
           <span class="preset-desc">
-            <span class="de">Metall weg (-12 mm) · Stahlplatte · Box vorn</span>
-            <span class="en">Metal removed (-12 mm) · steel plate · box front</span>
+            <span class="de">-10…150 mm · Stahlplatte · Box rechts · komfortable 6.5 cm frei</span>
+            <span class="en">-10…150 mm · steel plate · box front · comfortable 6.5 cm clear</span>
+          </span>
+        </button>
+
+        <button type="button" class="preset-btn danger-outline" id="btn-preset-risk">
+          <span class="preset-head">
+            <span class="de">⚠ Risiko (Ohne Stahl &amp; Box begraben)</span>
+            <span class="en">⚠ Risk (Unsupported &amp; Buried)</span>
+          </span>
+          <span class="preset-desc">
+            <span class="de">+5…165 mm · 10 cm Überhang frei hängend · 5.0 cm · Box begraben</span>
+            <span class="en">+5…165 mm · 10 cm unsupported · 5.0 cm · 230V box trapped</span>
           </span>
         </button>
       </div>
@@ -651,11 +525,11 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
             <span class="de">Aussenkante Rahmen</span>
             <span class="en">Frame Outer Edge</span>
           </label>
-          <span class="mono-pill" id="lbl-outer-y">-12 mm</span>
+          <span class="mono-pill" id="lbl-outer-y">0 mm</span>
         </div>
-        <input type="range" id="slider-outer" min="-15" max="10" step="1" value="-12">
+        <input type="range" id="slider-outer" min="-15" max="10" step="1" value="0">
         <div class="range-scale">
-          <span>-15 mm (Säule)</span>
+          <span>-15 (Säule)</span>
           <span>0 (Metall)</span>
           <span>+10 mm</span>
         </div>
@@ -669,15 +543,15 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
 
       <div class="toggles">
         <label class="toggle-row">
-          <input type="checkbox" id="chk-metal" checked>
+          <input type="checkbox" id="chk-metal">
           <span>
             <span class="toggle-main">
-              <span class="de">Altmetall Wintergarten entfernt</span>
-              <span class="en">Wintergarten Metal Strip Removed</span>
+              <span class="de">1.5 cm Altmetall entfernt</span>
+              <span class="en">1.5 cm Old Metal Removed</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">Gibt ~15 mm nach aussen bis Fliesen/Sturz frei</span>
-              <span class="en">Reclaims ~15 mm outward to tiles / ceiling drop</span>
+              <span class="de">Gewinnt bis +1.5 cm nach aussen (6.5–7.0 cm frei)</span>
+              <span class="en">Reclaims up to 1.5 cm outward (6.5–7.0 cm slot)</span>
             </span>
           </span>
         </label>
@@ -686,12 +560,12 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
           <input type="checkbox" id="chk-steel" checked>
           <span>
             <span class="toggle-main">
-              <span class="de">Flachstahl-Auflage (6–8 mm)</span>
-              <span class="en">Steel Support Plate (6–8 mm)</span>
+              <span class="de">Flachstahl-Auflage (~75 cm × 6–8 mm)</span>
+              <span class="en">Steel Support Plate (~75 cm × 6–8 mm)</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">Verschraubt auf 0…80 mm, stützt 130 kg Rolle ohne Bodenkontakt</span>
-              <span class="en">Bolted on 0…80 mm sill; carries 130 kg roller clear of cables</span>
+              <span class="de">Liegt auf 6.5 cm Beton + beiden Enden der 65 cm Box</span>
+              <span class="en">Rests on 6.5 cm concrete + both ends of 65 cm trench</span>
             </span>
           </span>
         </label>
@@ -700,12 +574,12 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
           <input type="checkbox" id="chk-box-moved" checked>
           <span>
             <span class="toggle-main">
-              <span class="de">230V-Strombox nach vorn versetzt</span>
-              <span class="en">230V Distribution Box Moved Forward</span>
+              <span class="de">230V-Strombox rechts vom Strich versetzt</span>
+              <span class="en">230V Box Shifted Right of Line</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">50 mm breite Box in vordere Öffnung verschoben</span>
-              <span class="en">50 mm wide box shifted into front accessible strip</span>
+              <span class="de">50 mm Box liegt in vorderer Restöffnung unter Deckel</span>
+              <span class="en">50 mm box sits inside open front slot under lid</span>
             </span>
           </span>
         </label>
@@ -714,12 +588,12 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
           <input type="checkbox" id="chk-grate" checked>
           <span>
             <span class="toggle-main">
-              <span class="de">Abnehmbares Schlitzgitter (Vorn)</span>
-              <span class="en">Cut Removable Front Grate</span>
+              <span class="de">Beweglicher Deckel (rechts vom Strich)</span>
+              <span class="en">Removable Front Cover (Right of Line)</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">Verbleibender Schacht offen zugänglich &amp; belüftet</span>
-              <span class="en">Keeps remaining slot removable for air &amp; service</span>
+              <span class="de">Zugang für Strom + beide blauen Ø 75 mm Lüftungsrohre</span>
+              <span class="en">Access to power + both Ø 75 mm blue air ducts</span>
             </span>
           </span>
         </label>
@@ -732,8 +606,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
               <span class="en">Show Electrical &amp; 2000 Plan Layers</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">Blaues Rohr (⚡), E-Ecke, 15/12/15 Wand, Bodenrohre</span>
-              <span class="en">Blue conduit (⚡), corner feed E, 15/12/15 wall, ducts</span>
+              <span class="de">Ø 75 mm Rohre, blaues E-Rohr (⚡), 15/12/15 Wand, Bodenrohre</span>
+              <span class="en">Ø 75 mm ducts, blue ⚡ conduit, 15/12/15 wall, conduits</span>
             </span>
           </span>
         </label>
@@ -746,89 +620,86 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
               <span class="en">Show Loads &amp; Floor Heating Zones</span>
             </span>
             <span class="toggle-sub">
-              <span class="de">260 kg Schiebetür, E-Matte aussen, Randzone innen</span>
-              <span class="en">260 kg sliding leaf, outer electric mat, inner loop</span>
+              <span class="de">130 kg Rolle, E-Matte aussen (5 cm), Randzone innen</span>
+              <span class="en">130 kg roller, outer electric mat (5 cm), inner pipe</span>
             </span>
           </span>
         </label>
       </div>
     </aside>
 
-    <!-- Right Interactive Views -->
     <div class="viewer-card">
       <div class="tab-bar">
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" data-tab="section">
-            <span class="de">1. Schnitt B-B (Rechts)</span>
-            <span class="en">1. Cross-Section (Right)</span>
+            <span class="de">1. Schnitt B-B · Massstab 1:1</span>
+            <span class="en">1. Cross-Section · 1:1 Scale</span>
           </button>
           <button type="button" class="tab-btn" data-tab="plan">
-            <span class="de">2. Grundriss &amp; Ecken</span>
-            <span class="en">2. Top-Down Plan &amp; Corners</span>
+            <span class="de">2. Grundriss 1:1 &amp; Ecken</span>
+            <span class="en">2. 1:1 Plan &amp; Corners</span>
           </button>
           <button type="button" class="tab-btn" data-tab="three">
             <span class="de">3. Interaktives 3D-Modell</span>
             <span class="en">3. Interactive 3D View</span>
           </button>
         </div>
-        <div class="tab-meta">0 = Massband-Innenkante Metall · +2.80 = Fertigboden</div>
+        <div class="tab-meta">1:1 Isometrische CAD-Zeichnung · 0 = Innenkante Altmetall</div>
       </div>
 
-      <!-- Tab 1: Dynamic Cross Section -->
       <div class="tab-pane active" id="pane-section">
         <div class="svg-wrap">
-          <svg id="svg-section" viewBox="0 0 920 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right trench cross section"></svg>
+          <svg id="svg-section" viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1:1 CAD Cross section"></svg>
         </div>
         <div class="legend-row">
-          <span class="leg-item"><span class="swatch" style="background:#94A3B8"></span>26 cm Stahlbeton (+2.70)</span>
-          <span class="leg-item"><span class="swatch" style="background:#D6CFC2"></span>10 cm Unterlagsboden / Dämmung</span>
-          <span class="leg-item"><span class="swatch" style="background:#262626"></span>Aldura Slide 160 mm (Fest aussen / Schieber innen)</span>
-          <span class="leg-item"><span class="swatch" style="background:#2D4A3E"></span>Flachstahl-Auflage (6–8 mm)</span>
-          <span class="leg-item"><span class="swatch" style="background:#EA580C"></span>230V Strombox &amp; orange Leitung</span>
-          <span class="leg-item"><span class="swatch" style="background:#1D4ED8"></span>Bodenleitungen / E-Heizrohr</span>
+          <span class="leg-item"><span class="swatch" style="background:#CBD5E1"></span>26 cm Stahlbeton (+2.70)</span>
+          <span class="leg-item"><span class="swatch" style="background:#D6D0C4"></span>6.5 cm Betonfüllung / Unterlagsboden</span>
+          <span class="leg-item"><span class="swatch" style="background:#27272A"></span>Aldura Slide 160 mm (1:1 Profil + 3-fach Glas)</span>
+          <span class="leg-item"><span class="swatch" style="background:#2D4A3E"></span>Flachstahl (~75 cm)</span>
+          <span class="leg-item"><span class="swatch" style="background:#EA580C"></span>230V Box (50 mm)</span>
+          <span class="leg-item"><span class="swatch" style="background:#0284C7"></span>Ø 75 mm Lüftungsrohr</span>
+          <span class="leg-item"><span class="swatch" style="background:#DC2626"></span>Rote Linie / 130 kg Last</span>
         </div>
       </div>
 
-      <!-- Tab 2: Top-Down Plan & Corner Details -->
       <div class="tab-pane" id="pane-plan">
         <div class="plan-stack">
           <div class="svg-wrap">
             <div class="subcard-head">
-              <span class="de">Gesamtübersicht Öffnung 4'758 mm (Blick Wohnzimmer → Wintergarten oben)</span>
-              <span class="en">Full Opening 4,758 mm (Looking Living Room → Wintergarten Top)</span>
+              <span class="de">Gesamtöffnung 4'758 mm · Links 15×65 cm Box · Rechts 65×15 cm Box</span>
+              <span class="en">Full Opening 4,758 mm · Left 15×65 cm Box · Right 65×15 cm Box</span>
               <span class="mono-pill" id="plan-dim-badge">Fest links · Schieber rechts</span>
             </div>
-            <svg id="svg-plan-full" viewBox="0 0 920 220" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="svg-plan-full" viewBox="0 0 960 210" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
 
           <div class="plan-grid">
             <div class="svg-wrap">
               <div class="subcard-head">
-                <span class="de">Detail LINKS · Bestehende Säule &amp; Lüftungsschacht</span>
-                <span class="en">LEFT Detail · Existing Column &amp; Air Vent Box</span>
+                <span class="de">LINKS (1:1) · Säule &amp; 15 × 65 cm Lüftungsschacht</span>
+                <span class="en">LEFT (1:1) · Column &amp; 15 × 65 cm Vent Trench</span>
               </div>
-              <svg id="svg-plan-left" viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg"></svg>
+              <svg id="svg-plan-left" viewBox="0 0 520 500" xmlns="http://www.w3.org/2000/svg"></svg>
             </div>
             <div class="svg-wrap">
               <div class="subcard-head">
-                <span class="de">Detail RECHTS · 15/12/15 Wand, BD Strom/TV/Lüftung</span>
-                <span class="en">RIGHT Detail · 15/12/15 Wall, Power/TV/Vent Trench</span>
+                <span class="de">RECHTS (1:1) · 65 × 15 cm Box, 2× Ø 75 Rohre &amp; 230V</span>
+                <span class="en">RIGHT (1:1) · 65 × 15 cm Box, 2× Ø 75 Ducts &amp; 230V</span>
               </div>
-              <svg id="svg-plan-right" viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg"></svg>
+              <svg id="svg-plan-right" viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg"></svg>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 3: Interactive 3D -->
       <div class="tab-pane" id="pane-three">
         <div class="cam-bar">
           <button type="button" class="cam-btn active" data-cam="right">
-            <span class="de">Rechter Schacht (Detail)</span>
-            <span class="en">Right Trench (Detail)</span>
+            <span class="de">Rechte 65×15 Box</span>
+            <span class="en">Right 65×15 Box</span>
           </button>
           <button type="button" class="cam-btn" data-cam="cutaway">
-            <span class="de">Schnitt durch Bodenaufbau</span>
+            <span class="de">Schnitt Bodenaufbau</span>
             <span class="en">Floor Slab Cutaway</span>
           </button>
           <button type="button" class="cam-btn" data-cam="overview">
@@ -836,8 +707,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
             <span class="en">Full 4.76 m Overview</span>
           </button>
           <button type="button" class="cam-btn" data-cam="left">
-            <span class="de">Linke Säule &amp; Lüftung</span>
-            <span class="en">Left Column &amp; Vent</span>
+            <span class="de">Linke 15×65 Box</span>
+            <span class="en">Left 15×65 Box</span>
           </button>
           <button type="button" class="cam-btn" data-cam="side">
             <span class="de">Profil-Ansicht</span>
@@ -846,8 +717,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
         </div>
         <div id="three-stage">
           <div id="three-fallback">
-            <span class="de">3D-Ansicht wird geladen… (benötigt Internetzugang für Three.js; Tab 1 &amp; 2 funktionieren jederzeit offline)</span>
-            <span class="en">Loading 3D scene… (requires internet for Three.js; Tabs 1 &amp; 2 always work offline)</span>
+            <span class="de">3D-Ansicht wird geladen… (benötigt Internetzugang; Tab 1 &amp; 2 funktionieren jederzeit offline)</span>
+            <span class="en">Loading 3D scene… (requires internet; Tabs 1 &amp; 2 always work offline)</span>
           </div>
           <div class="three-hud">
             <span class="de">Ziehen = Drehen · Zwei Finger / Rechtsklick = Verschieben · Scroll / Pinch = Zoom</span>
@@ -858,66 +729,65 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     </div>
   </section>
 
-  <!-- On-Site Checklist & Verified Blueprint Specs -->
   <section class="checklist-grid">
     <div class="card">
       <h2>
-        <span class="de">Checkliste vor Ort (vor dem Verkleben)</span>
-        <span class="en">On-Site Checklist (Before Gluing Frame)</span>
+        <span class="de">Pragmatischer Ablauf vor Ort (vor dem Verkleben)</span>
+        <span class="en">Pragmatic On-Site Checklist (Before Gluing)</span>
       </h2>
       <ul class="spec-list">
         <li>
-          <span class="de"><strong>1. Altmetall &amp; Endstücke sauber trennen:</strong> Das vertikale Blech auf der Wintergartenseite (-15…0 mm) und die Eckreste rechts/links komplett entfernen – nicht nach oben hebeln (E-Heizung aussen).</span>
-          <span class="en"><strong>1. Cleanly cut outer metal &amp; end stubs:</strong> Remove the vertical Wintergarten riser sheet (-15…0 mm) plus both corner stubs cleanly without prying upward under outer tiles.</span>
+          <span class="de"><strong>1. Zugang rechts testen (5.5 cm vs. 5.0 cm Box):</strong> Wenn das 1.5 cm Altmetall bleibt und der Rahmen bei 0…160 mm sitzt, bleiben <strong>5.5 cm</strong> frei. Kurz prüfen, ob sich die 50 mm Strombox rechts von der roten Linie problemlos herausheben lässt – falls ja, Altmetall sauber dranlassen (nur Endstücke bündig kürzen).</span>
+          <span class="en"><strong>1. Test 5.5 cm slot vs. 50 mm power box:</strong> Keeping the 1.5 cm metal puts the frame at 0…160 mm, leaving <strong>5.5 cm</strong> open. Test tonight that the 50 mm box lifts cleanly out past 160 mm — if yes, leave the long strip alone and trim only the end stubs.</span>
         </li>
         <li>
-          <span class="de"><strong>2. Stahlauflage rechts einbauen:</strong> Durchgehenden Flachstahl (6–8 mm) auf dem 0…80 mm Mörtelbett verankern – stützt das 130 kg Rollenlager auf der inneren Spur, ohne den dünnen Box-Boden (-55 mm) oder das Abdeckgitter zu belasten.</span>
-          <span class="en"><strong>2. Rigid steel support on right trench:</strong> Anchor continuous 6–8 mm flat steel onto the 0…80 mm mortar sill to support the 130 kg sliding roller clear of the flimsy -55 mm box bottom and removable grate.</span>
+          <span class="de"><strong>2. Stabile Stahlauflage über die 65 cm Box:</strong> Eine ~75 cm lange Stahlplatte / Winkel (6–8 mm) liegt auf den <strong>6.5 cm Beton</strong> sowie beiden festen Enden der 65×15 cm Box – trägt das ~130 kg Rollenlager völlig frei über den blauen Lüftungsrohren.</span>
+          <span class="en"><strong>2. Bridge the 65 cm right box in steel:</strong> Anchor a ~75 cm flat steel plate/angle (6–8 mm) across the <strong>6.5 cm concrete sill</strong> and both solid trench ends so the ~130 kg sliding roller never floats or presses on the grate.</span>
         </li>
         <li>
-          <span class="de"><strong>3. 230V-Strombox nach vorn versetzen:</strong> Vor dem Aufsetzen des Rahmens die 50 mm breite Strombox losschrauben und in den vorderen zugänglichen Bereich schieben – Kabel hat genügend Spiel.</span>
-          <span class="en"><strong>3. Shift 230V box forward before setting frame:</strong> Unbolt the 50 mm power distribution block and move it to the open front strip while full access exists.</span>
+          <span class="de"><strong>3. 230V-Strombox rechts von der Linie befestigen:</strong> Vor dem Verkleben die schwarze 50 mm Strombox losschrauben und ca. 6 cm nach rechts in den frei bleibenden Streifen schieben.</span>
+          <span class="en"><strong>3. Shift 230V box right of the red line:</strong> Unbolt the 50 mm black power block and move it ~6 cm forward into the uncovered strip before the frame is set down.</span>
         </li>
         <li>
-          <span class="de"><strong>4. Leitungssucher an rechter Wand einsetzen:</strong> Die 42 cm Wand ist 15 cm Mauerwerk / 12 cm Dämmung / 15 cm Mauerwerk. An der Wintergarten-Ecke läuft Speisung E + blaues Heizrohr; zudem versteckte Dose hinter Gipswand bei H = 1'025 mm / Abstand 1'180 mm.</span>
-          <span class="en"><strong>4. Scan right wall with cable detector:</strong> Wall is 15 cm masonry / 12 cm insulation / 15 cm masonry. Corner carries outdoor power E + blue heating conduit; hidden wall box at H = 1,025 mm / 1,180 mm from edge.</span>
+          <span class="de"><strong>4. Leitungssucher an rechter 15/12/15 Wand:</strong> Vor dem Setzen der Betonschrauben scannen – an der Aussenecke liegt Speisung E + blaues E-Heizrohr, hinter Gipswand versteckte Dose bei H = 1'025 mm / Abstand 1'180 mm.</span>
+          <span class="en"><strong>4. Scan right 15/12/15 wall before drilling:</strong> Corner carries outdoor feed E + blue heating conduit; hidden wall box at H = 1,025 mm / 1,180 mm from wall edge.</span>
         </li>
       </ul>
     </div>
 
     <div class="card">
       <h2>
-        <span class="de">Verifizierte Mass- &amp; Plandaten (2000 &amp; 2026)</span>
-        <span class="en">Verified Structural &amp; Order Specs (2000 &amp; 2026)</span>
+        <span class="de">Exakte Mass- &amp; Plandaten (verifiziert)</span>
+        <span class="en">Exact Verified Measurements &amp; Plan Specs</span>
       </h2>
       <table class="spec-table">
         <tr>
-          <td><span class="de">System / Rahmenmass (RAM)</span><span class="en">System / Frame Size (RAM)</span></td>
-          <td>Aldura Slide · 4'741 × 2'397 mm · T = 160 mm</td>
+          <td><span class="de">Öffnung / Schwelle aussen</span><span class="en">Opening / Outer Step Height</span></td>
+          <td>4'758 × 2'412 mm (-38 mm Sturz) · Aussen +5.0 cm</td>
         </tr>
         <tr>
-          <td><span class="de">Lichte Öffnung / Deckensturz</span><span class="en">Measured Opening / Ceiling Step</span></td>
-          <td>B 4'758 · H 2'412 mm (innen) / 2'374 mm (-38 mm aussen)</td>
+          <td><span class="de">Schichtaufbau Massband (Rechts)</span><span class="en">Measured Tape Buildup (Right)</span></td>
+          <td>1.5 cm Metall · 6.5 cm Beton · 15.0 cm Box = 23.0 cm</td>
         </tr>
         <tr>
-          <td><span class="de">Flügelgewicht (3-fach 6/14/6/14/6)</span><span class="en">Panel Weight (Triple Glazed)</span></td>
-          <td>Fest ~275 kg (aussen) · Schieber ~260 kg (innen, ~130 kg/Rolle)</td>
+          <td><span class="de">Bodenkanäle (Links / Rechts)</span><span class="en">Floor Boxes (Left / Right)</span></td>
+          <td>Links 15 × 65 cm · Rechts 65 × 15 cm · Tiefe 5.5 cm</td>
+        </tr>
+        <tr>
+          <td><span class="de">Rahmen Aldura Slide (RAM)</span><span class="en">Frame Aldura Slide (RAM)</span></td>
+          <td>4'741 × 2'397 mm · T = 160 mm (+5 mm Dichtung aussen)</td>
+        </tr>
+        <tr>
+          <td><span class="de">Flügelgewicht (6/14/6/14/6)</span><span class="en">Panel Weights (Triple Glazed)</span></td>
+          <td>Fest ~275 kg (aussen) · Schieber ~260 kg (~130 kg/Rolle)</td>
         </tr>
         <tr>
           <td><span class="de">Bodenaufbau Wohnen (Plan 2000)</span><span class="en">Inner Floor Stack (2000 Plan)</span></td>
-          <td>OK.F.B. +2.80 · OK.R.B. +2.70 (10 cm) · 26 cm Beton</td>
+          <td>+2.80 OK.F.B. · +2.70 OK.R.B. (-10 cm) · 26 cm Beton</td>
         </tr>
         <tr>
-          <td><span class="de">Schacht / Hohlraum unter Box</span><span class="en">Trench Depth / Sub-Box Void</span></td>
-          <td>Box ~55 mm tief · ~45 mm Dämmung + Bodenrohre bis Beton</td>
-        </tr>
-        <tr>
-          <td><span class="de">Rechte Wand (Plan 2000)</span><span class="en">Right Wall Construction (2000)</span></td>
-          <td>420 mm total: 150 mm Stein + 120 mm Dämmung + 150 mm Stein</td>
-        </tr>
-        <tr>
-          <td><span class="de">Bodenheizung / E-Heizung</span><span class="en">Floor Heating Zones</span></td>
-          <td>Aussen: Matte ab 5 cm (⚡ links/rechts) · Innen: Randzone ~8–12 cm</td>
+          <td><span class="de">Rechte Wand / Heizungen</span><span class="en">Right Wall / Floor Heating</span></td>
+          <td>150/120/150 mm · Aussen ab 5 cm · Innen ~8–12 cm</td>
         </tr>
       </table>
     </div>
@@ -929,33 +799,35 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
 (function () {
   "use strict";
 
-  // Verified dimensions in mm
+  // Exact verified geometry in mm (origin Y=0 at inner face of 1.5 cm leftover metal)
   const GEOM = {
     openW: 4758,
-    wallThick: 420,      // 150 + 120 insulation + 150
     wallInnerMasonry: 150,
     wallInsulation: 120,
+    wallOuterMasonry: 150,
     frameDepth: 160,
     frameSealOuter: 5,
-    wgTileY: -15,        // outer tiles & column face on tape scale
-    mortarStartY: 0,     // inner face of leftover metal on tape scale
-    mortarEndY: 80,      // back wall of black floor trenches
-    trenchEndY: 215,     // front rim of right parallel trench (living room side)
-    trenchDepthZ: -55,   // clear inside depth of black trench boxes
-    slabTopZ: -100,      // OK.R.B. +2.70 relative to OK.F.B. +2.80
-    slabBottomZ: -360,   // 260 mm reinforced concrete slab
-    wgFloorZ: 65,        // Wintergarten raised tile height (+6-7 cm)
+    wgTileY: -15,        // Wintergarten tile edge & 5.0 cm step riser (-15 mm)
+    mortarStartY: 0,     // Inner face of leftover 1.5 cm metal
+    mortarEndY: 65,      // 6.5 cm Beton filling ends at right/left box back wall
+    trenchWidthY: 150,   // 15.0 cm depth of right box (W=650 x D=150)
+    trenchEndY: 215,     // Front rim of right box (15 + 65 + 150 = 230 mm from WG tiles)
+    leftBoxW: 150,       // Left box W=150 x D=650 (X: 0..150)
+    leftBoxD: 650,       // Left box depth (Y: 65..715)
+    rightBoxW: 650,      // Right box length (X: 4108..4758)
+    trenchDepthZ: -55,   // ~5.5 cm box depth
+    slabTopZ: -100,      // OK.R.B. +2.70 (-10 cm from OK.F.B. +2.80)
+    slabBottomZ: -360,   // 26 cm concrete slab
+    wgFloorZ: 50,        // Verified outer floor height: +5.0 cm (+50 mm)
     ceilInnerZ: 2412,
     ceilOuterZ: 2374,
-    frameH: 2397,
-    boxWidthY: 50,
-    rightTrenchLen: 1300
+    boxWidthY: 50
   };
 
   const state = {
     lang: "de",
-    outerY: -12,
-    metalRemoved: true,
+    outerY: 0,
+    metalRemoved: false,
     steelSupport: true,
     boxMoved: true,
     grateCut: true,
@@ -964,7 +836,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     activeTab: "section"
   };
 
-  // Expose state to 3D module
   window.ThresholdState = state;
   window.ThresholdGeom = GEOM;
   window.ThresholdListeners = [];
@@ -974,66 +845,175 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
   function computeMetrics() {
     const outerY = state.outerY;
     const innerY = outerY + GEOM.frameDepth;
+    const onBeton = Math.max(0, GEOM.mortarEndY - Math.max(0, outerY));
     const overhang = Math.max(0, innerY - GEOM.mortarEndY);
     const remaining = GEOM.trenchEndY - innerY;
-    const boxPosY = state.boxMoved ? (GEOM.trenchEndY - GEOM.boxWidthY - 5) : (GEOM.mortarEndY + 5);
-    const boxBuried = !state.boxMoved && innerY > (GEOM.mortarEndY + 15);
+    // Inside 65..215 right box: if moved -> front (215 - 50 - 3 = 162..212), else back (70..120)
+    const boxPosY = state.boxMoved ? (GEOM.trenchEndY - GEOM.boxWidthY - 3) : (GEOM.mortarEndY + 6);
+    const boxBuried = !state.boxMoved && innerY > (GEOM.mortarEndY + 20);
     const boxCanLift = remaining >= 52;
-    return { outerY, innerY, overhang, remaining, boxPosY, boxBuried, boxCanLift };
+    return { outerY, innerY, onBeton, overhang, remaining, boxPosY, boxBuried, boxCanLift };
   }
 
   function svgEl(tag, attrs, textContent) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
     if (attrs) {
-      for (const [k, v] of Object.entries(attrs)) {
-        el.setAttribute(k, String(v));
-      }
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
     }
     if (textContent !== undefined) el.textContent = textContent;
     return el;
+  }
+
+  function addCadDefs(svg, prefix) {
+    const defs = svgEl("defs");
+
+    const addArr = (id, col, rev) => {
+      const m = svgEl("marker", { id, markerWidth: 7, markerHeight: 7, refX: rev ? 1 : 6, refY: 3.5, orient: "auto" });
+      m.appendChild(svgEl("polygon", { points: rev ? "7,0 0,3.5 7,7" : "0,0 7,3.5 0,7", fill: col }));
+      defs.appendChild(m);
+    };
+    addArr(prefix + "-red", "#B91C1C", false);
+
+    // 50 mm light CAD grid pattern (will be scaled cleanly if desired)
+    const pBeton = svgEl("pattern", { id: prefix + "-beton", width: 10, height: 10, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+    pBeton.appendChild(svgEl("rect", { width: 10, height: 10, fill: "#D4DCE6" }));
+    pBeton.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 10, stroke: "#94A3B8", "stroke-width": 1.4 }));
+    defs.appendChild(pBeton);
+
+    const pScreed = svgEl("pattern", { id: prefix + "-screed", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)" });
+    pScreed.appendChild(svgEl("rect", { width: 8, height: 8, fill: "#EAE5DA" }));
+    pScreed.appendChild(svgEl("circle", { cx: 2, cy: 2, r: 0.7, fill: "#A8A29E" }));
+    pScreed.appendChild(svgEl("circle", { cx: 6, cy: 6, r: 0.7, fill: "#A8A29E" }));
+    defs.appendChild(pScreed);
+
+    const pInsul = svgEl("pattern", { id: prefix + "-insul", width: 10, height: 8, patternUnits: "userSpaceOnUse" });
+    pInsul.appendChild(svgEl("rect", { width: 10, height: 8, fill: "#F3EFE4" }));
+    pInsul.appendChild(svgEl("path", { d: "M0,4 Q2.5,0.5 5,4 T10,4", fill: "none", stroke: "#B8AD99", "stroke-width": 1 }));
+    defs.appendChild(pInsul);
+
+    const pGlass = svgEl("pattern", { id: prefix + "-glass", width: 8, height: 8, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+    pGlass.appendChild(svgEl("rect", { width: 8, height: 8, fill: "#E0F2FE" }));
+    pGlass.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#7DD3FC", "stroke-width": 1 }));
+    defs.appendChild(pGlass);
+
+    svg.appendChild(defs);
+  }
+
+  function cadText(svg, x, y, txt, opts = {}) {
+    const t = svgEl("text", {
+      x, y,
+      "font-family": opts.mono ? "JetBrains Mono, monospace" : "Inter, sans-serif",
+      "font-size": opts.size || 10.5,
+      "font-weight": opts.bold ? "700" : "500",
+      fill: opts.fill || "#1C1A18",
+      "text-anchor": opts.anchor || "start"
+    }, txt);
+    svg.appendChild(t);
+    return t;
+  }
+
+  // Swiss architectural 45-degree tick dimension chain
+  function cadDimH(svg, x1, x2, y, label, col = "#334155") {
+    const g = svgEl("g");
+    g.appendChild(svgEl("line", { x1, y1: y, x2, y2: y, stroke: col, "stroke-width": 1.1 }));
+    // Ticks
+    [x1, x2].forEach((x) => {
+      g.appendChild(svgEl("line", { x1: x - 3.5, y1: y + 3.5, x2: x + 3.5, y2: y - 3.5, stroke: col, "stroke-width": 1.4 }));
+    });
+    const t = svgEl("text", {
+      x: (x1 + x2) / 2, y: y - 4.5,
+      "font-family": "JetBrains Mono, monospace",
+      "font-size": 9.8,
+      "font-weight": "700",
+      fill: col,
+      "text-anchor": "middle"
+    }, label);
+    g.appendChild(t);
+    svg.appendChild(g);
+  }
+
+  function cadDimV(svg, x, y1, y2, label, col = "#334155", side = "right") {
+    const g = svgEl("g");
+    g.appendChild(svgEl("line", { x1: x, y1, x2: x, y2, stroke: col, "stroke-width": 1.1 }));
+    [y1, y2].forEach((y) => {
+      g.appendChild(svgEl("line", { x1: x - 3.5, y1: y + 3.5, x2: x + 3.5, y2: y - 3.5, stroke: col, "stroke-width": 1.4 }));
+    });
+    const tx = side === "right" ? x + 6 : x - 6;
+    const t = svgEl("text", {
+      x: tx, y: (y1 + y2) / 2 + 3.5,
+      "font-family": "JetBrains Mono, monospace",
+      "font-size": 9.5,
+      "font-weight": "700",
+      fill: col,
+      "text-anchor": side === "right" ? "start" : "end"
+    }, label);
+    g.appendChild(t);
+    svg.appendChild(g);
+  }
+
+  function cadLeader(svg, tx, ty, elbowX, labelX, labelY, lines, col = "#334155", align = "start") {
+    const g = svgEl("g");
+    g.appendChild(svgEl("circle", { cx: tx, cy: ty, r: 2.3, fill: col }));
+    g.appendChild(svgEl("polyline", {
+      points: `${tx},${ty} ${elbowX},${labelY} ${labelX},${labelY}`,
+      fill: "none", stroke: col, "stroke-width": 1
+    }));
+    lines.forEach((line, idx) => {
+      const txPos = align === "start" ? labelX + 4 : labelX - 4;
+      g.appendChild(svgEl("text", {
+        x: txPos,
+        y: labelY + 3 + idx * 12,
+        "font-family": idx === 1 ? "JetBrains Mono, monospace" : "Inter, sans-serif",
+        "font-size": idx === 0 ? 10 : 9.2,
+        "font-weight": idx === 0 ? "700" : "500",
+        fill: col,
+        "text-anchor": align
+      }, line));
+    });
+    svg.appendChild(g);
   }
 
   function renderKPIs(m) {
     const isDe = state.lang === "de";
     $("lbl-outer-y").textContent = (m.outerY > 0 ? "+" : "") + m.outerY + " mm";
     $("val-frame-span").textContent = m.outerY + " … " + m.innerY + " mm";
-    $("sub-frame-span").textContent = state.metalRemoved
-      ? (isDe ? "Altmetall entfernt · bündig zur Säule" : "Metal removed · pushed toward column")
-      : (isDe ? "Altmetall blockiert bei ≥ 0 mm" : "Blocked by leftover metal at ≥ 0 mm");
+    $("sub-frame-span").textContent = isDe
+      ? `${m.onBeton} mm auf Beton · ${m.overhang} mm über 65×15 Box`
+      : `${m.onBeton} mm on concrete · ${m.overhang} mm over 65×15 box`;
 
     $("val-overhang").textContent = m.overhang + " mm";
     $("sub-overhang").textContent = isDe
-      ? "Überlappt 80…215 mm Kanal um " + (m.overhang / 10).toFixed(1) + " cm"
-      : "Overlaps 80…215 mm trench by " + (m.overhang / 10).toFixed(1) + " cm";
+      ? `Überlappt 65…215 mm Kanal (${(m.overhang / 10).toFixed(1)} cm)`
+      : `Overlaps 65…215 mm box (${(m.overhang / 10).toFixed(1)} cm)`;
 
     $("val-opening").textContent = m.remaining + " mm (" + (m.remaining / 10).toFixed(1) + " cm)";
     const kpiOpen = $("kpi-opening");
     kpiOpen.classList.remove("ok", "warn", "danger");
-    if (m.remaining >= 60 && m.boxCanLift && !m.boxBuried) {
+    if (m.remaining >= 60 && !m.boxBuried) {
       kpiOpen.classList.add("ok");
       $("sub-opening").textContent = isDe
-        ? "✓ 50 mm Strombox gut heraushebbar"
-        : "✓ 50 mm power box lifts out cleanly";
-    } else if (m.remaining >= 50 && !m.boxBuried) {
+        ? "✓ 50 mm Box & beide Ø 75 Rohre gut zugänglich"
+        : "✓ 50 mm box & both Ø 75 ducts easily reachable";
+    } else if (m.remaining >= 53 && !m.boxBuried) {
       kpiOpen.classList.add("warn");
       $("sub-opening").textContent = isDe
-        ? "Knapp für 50 mm Box — präzise setzen!"
-        : "Tight for 50 mm box — needs exact fit";
+        ? "Knapp (55 mm ≥ 50 mm Box) — vor Einbau testen!"
+        : "Tight (55 mm vs 50 mm box) — test lift clearance!";
     } else {
       kpiOpen.classList.add("danger");
       $("sub-opening").textContent = m.boxBuried
         ? (isDe ? "⚠ 230V-Box unter Rahmen begraben!" : "⚠ 230V box trapped under frame!")
-        : (isDe ? "⚠ Zu schmal (< 50 mm) für Strombox!" : "⚠ Too narrow (< 50 mm) to lift box!");
+        : (isDe ? "⚠ Zu eng (< 52 mm) für 50 mm Box!" : "⚠ Too narrow (< 52 mm) to lift 50 mm box!");
     }
 
     const kpiLoad = $("kpi-load");
     kpiLoad.classList.remove("ok", "warn", "danger");
     if (state.steelSupport) {
       kpiLoad.classList.add("ok");
-      $("val-load").textContent = isDe ? "Stahlplatte (8 mm)" : "Steel Plate (8 mm)";
+      $("val-load").textContent = isDe ? "Stahlplatte (~75 cm)" : "Steel Plate (~75 cm)";
       $("sub-load").textContent = isDe
-        ? "Verankert auf 0…80 mm Mörtel · frei über Box"
-        : "Anchored on 0…80 mm sill · clears cables";
+        ? "Trägt ~130 kg Rolle auf 6.5 cm Beton + Enden"
+        : "Carries ~130 kg roller on 6.5 cm concrete + ends";
     } else {
       kpiLoad.classList.add("danger");
       $("val-load").textContent = isDe ? "Ungestützt!" : "Unsupported!";
@@ -1042,477 +1022,452 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
         : "⚠ ~130 kg roller cantilevers / loads grate";
     }
 
-    // Slider note
     const note = $("slider-note");
     if (!state.metalRemoved) {
       note.className = "hint-box warn-hint";
       note.textContent = isDe
-        ? "Altmetall noch dran: Rahmen beginnt erst bei ≥ 0 mm → wenig Platz vorne."
-        : "Metal kept: frame starts ≥ 0 mm, leaving minimal front clearance.";
-    } else if (m.outerY <= -10) {
-      note.className = "hint-box";
-      note.textContent = isDe
-        ? "Optimal genutzt: Dichtung sitzt am -15 mm Rücksprung, ~6.5–7 cm bleiben offen."
-        : "Optimal fit: seal meets -15 mm step riser, keeping ~6.5–7 cm clear.";
+        ? "Pragmatisch (Altmetall bleibt): 0…160 mm ergibt 5.5 cm Restöffnung. Reicht knapp, falls 50 mm Box herauspasst."
+        : "Metal kept: 0…160 mm leaves 5.5 cm open. Works if 50 mm power box slides out cleanly.";
     } else {
       note.className = "hint-box";
       note.textContent = isDe
-        ? "Metall entfernt: Schiebe den Regler nach links, um vorne Platz zu gewinnen."
-        : "Metal removed: slide left toward -15 mm to reclaim front clearance.";
+        ? "Altmetall entfernt: bis -15 mm verschiebbar → 6.5–7.0 cm komfortabler Zugang."
+        : "Metal removed: slides outward to -15 mm → comfortable 6.5–7.0 cm access.";
     }
 
-    // Highlight preset buttons
-    const isRisk = !state.metalRemoved && !state.steelSupport && !state.boxMoved && state.outerY >= 0;
-    const isFix = state.metalRemoved && state.steelSupport && state.boxMoved && state.outerY <= -10;
+    const isPrag = !state.metalRemoved && state.steelSupport && state.boxMoved && state.outerY === 0;
+    const isMax = state.metalRemoved && state.steelSupport && state.boxMoved && state.outerY <= -10;
+    const isRisk = !state.metalRemoved && !state.steelSupport && !state.boxMoved && state.outerY >= 5;
+    $("btn-preset-pragmatic").classList.toggle("active", isPrag);
+    $("btn-preset-max").classList.toggle("active", isMax);
     $("btn-preset-risk").classList.toggle("active", isRisk);
-    $("btn-preset-fix").classList.toggle("active", isFix);
   }
 
   function renderCrossSection(m) {
     const svg = $("svg-section");
     svg.innerHTML = "";
+    addCadDefs(svg, "sec");
     const isDe = state.lang === "de";
 
-    // Mapping: Y_tape (-160 .. +330) -> X_px, Z (-380 .. +185) -> Y_px
-    // Plus compact ceiling callout box at top-left so 38mm drop is clearly visible!
-    const yMin = -155, yMax = 325;
-    const zMin = -375, zMax = 165;
-    const px = (yt) => 40 + ((yt - yMin) / (yMax - yMin)) * 840;
-    const pz = (z) => 36 + ((zMax - z) / (zMax - zMin)) * 440;
-    const wPx = (dy) => (dy / (yMax - yMin)) * 840;
-    const hPx = (dz) => (dz / (zMax - zMin)) * 440;
+    // STRICT 1:1 ISOTROPIC CAD SCALE: 1.05 px per mm on BOTH axes!
+    // Horizontal Y_tape: -165 mm .. +330 mm (495 mm -> 519.75 px), placed x = 205..725
+    // Leaves 205 px left margin + 275 px right margin (elevation ticks @ x=734 + callouts @ x=805..995)
+    const S = 1.05;
+    const y0 = -165;
+    const zTop = 195;
+    const px = (yt) => 205 + (yt - y0) * S;
+    const pz = (z) => 70 + (zTop - z) * S;
+    const dPx = (mm) => mm * S;
 
-    // Defs (hatch patterns & arrow markers)
-    const defs = svgEl("defs");
-    const addMarker = (id, color, rev) => {
-      const mk = svgEl("marker", { id, markerWidth: 7, markerHeight: 7, refX: rev ? 1 : 6, refY: 3.5, orient: "auto" });
-      mk.appendChild(svgEl("polygon", {
-        points: rev ? "7,0 0,3.5 7,7" : "0,0 7,3.5 0,7",
-        fill: color
-      }));
-      defs.appendChild(mk);
-    };
-    addMarker("arr-dark", "#1C1A18", false);
-    addMarker("arr-dark-rev", "#1C1A18", true);
-    addMarker("arr-red", "#B91C1C", false);
-    addMarker("arr-green", "#166534", false);
-    addMarker("arr-green-rev", "#166534", true);
+    const leftWallX = px(y0);
+    const rightWallX = px(330);
 
-    const pBeton = svgEl("pattern", { id: "pat-beton", width: 12, height: 12, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
-    pBeton.appendChild(svgEl("rect", { width: 12, height: 12, fill: "#CBD5E1" }));
-    pBeton.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 12, stroke: "#94A3B8", "stroke-width": 2 }));
-    defs.appendChild(pBeton);
+    // Subtle 50 mm CAD reference grid inside drawing zone
+    const gridG = svgEl("g", { opacity: 0.35 });
+    for (let gy = -150; gy <= 300; gy += 50) {
+      gridG.appendChild(svgEl("line", { x1: px(gy), y1: pz(185), x2: px(gy), y2: pz(-360), stroke: "#E2DDD2", "stroke-width": 0.7 }));
+    }
+    for (let gz = -350; gz <= 150; gz += 50) {
+      gridG.appendChild(svgEl("line", { x1: leftWallX, y1: pz(gz), x2: rightWallX, y2: pz(gz), stroke: "#E2DDD2", "stroke-width": 0.7 }));
+    }
+    svg.appendChild(gridG);
 
-    const pInsul = svgEl("pattern", { id: "pat-insul", width: 10, height: 10, patternUnits: "userSpaceOnUse" });
-    pInsul.appendChild(svgEl("rect", { width: 10, height: 10, fill: "#EDE7D9" }));
-    pInsul.appendChild(svgEl("path", { d: "M0,5 Q2.5,1 5,5 T10,5", fill: "none", stroke: "#B8AD99", "stroke-width": 1.1 }));
-    defs.appendChild(pInsul);
-    svg.appendChild(defs);
+    // Zone titles at very top
+    cadText(svg, px(-90), 20, isDe ? "WINTERGARTEN (+5.0 cm)" : "WINTERGARTEN (+5.0 cm)", { anchor: "middle", bold: true, size: 10.5, fill: "#475569" });
+    cadText(svg, px(110), 20, isDe ? "SCHWELLE & RECHTE 65×15 BOX" : "THRESHOLD & RIGHT 65×15 BOX", { anchor: "middle", bold: true, size: 10.5 });
+    cadText(svg, px(275), 20, isDe ? "WOHNZIMMER (±0.0)" : "LIVING ROOM (±0.0)", { anchor: "middle", bold: true, size: 10.5, fill: "#475569" });
 
-    // Zone labels at top
-    const addTxt = (x, y, txt, opts = {}) => {
-      const t = svgEl("text", Object.assign({
-        x, y,
-        "font-family": opts.mono ? "JetBrains Mono, monospace" : "Inter, sans-serif",
-        "font-size": opts.size || 11,
-        "font-weight": opts.bold ? "700" : "500",
-        fill: opts.fill || "#1C1A18",
-        "text-anchor": opts.anchor || "start"
-      }, opts.extra || {}), txt);
-      svg.appendChild(t);
-      return t;
-    };
+    // Top Swiss 45-degree CAD Dimension Chains (Stacked neatly in top margin, zero collision)
+    cadDimH(svg, px(-15), px(0), 42, "15", "#64748B");
+    cadDimH(svg, px(0), px(65), 42, "65 Beton", "#44403C");
+    cadDimH(svg, px(65), px(215), 42, "150 Schacht (65×15 cm)", "#1E293B");
 
-    addTxt(px(-85), 22, isDe ? "AUSSEN · WINTERGARTEN (+6.5 cm höher)" : "OUTSIDE · WINTERGARTEN (+6.5 cm step)", { bold: true, anchor: "middle", fill: "#475569", size: 11.5 });
-    addTxt(px(120), 22, isDe ? "SCHWELLE & BODENKANAL RECHTS" : "THRESHOLD & RIGHT TRENCH", { bold: true, anchor: "middle", fill: "#1C1A18", size: 11.5 });
-    addTxt(px(275), 22, isDe ? "WOHNZIMMER (0.0 = +2.80)" : "LIVING ROOM (0.0 = +2.80)", { bold: true, anchor: "middle", fill: "#475569", size: 11.5 });
-
-    // Vertical guide line at 0 mm & -15 mm
-    svg.appendChild(svgEl("line", { x1: px(0), y1: 30, x2: px(0), y2: pz(-120), stroke: "#94A3B8", "stroke-dasharray": "4 3", "stroke-width": 1 }));
-    svg.appendChild(svgEl("line", { x1: px(-15), y1: 30, x2: px(-15), y2: pz(70), stroke: "#64748B", "stroke-dasharray": "3 3", "stroke-width": 1 }));
-
-    // 1. Concrete Structural Slab (-100 to -360, across whole width)
+    // 1. Structural Concrete Slab (-100..-360 = 260 mm)
     svg.appendChild(svgEl("rect", {
-      x: px(yMin), y: pz(-100), width: wPx(yMax - yMin), height: hPx(260),
-      fill: "url(#pat-beton)", stroke: "#64748B", "stroke-width": 1.2
+      x: leftWallX, y: pz(-100), width: dPx(495), height: dPx(260),
+      fill: "url(#sec-beton)", stroke: "#64748B", "stroke-width": 1.3
     }));
-    addTxt(px(85), pz(-225), isDe ? "26 cm STAHLBETONDECKE (OK.R.B. +2.70 m)" : "26 cm REINFORCED CONCRETE SLAB (OK.R.B. +2.70 m)", { bold: true, anchor: "middle", fill: "#1E293B", size: 12, mono: true });
+    cadText(svg, px(85), pz(-230), isDe ? "260 mm STAHLBETONDECKE (OK.R.B. +2.70 m)" : "260 mm REINFORCED CONCRETE SLAB (+2.70 m)", {
+      anchor: "middle", bold: true, mono: true, size: 11.5, fill: "#1E293B"
+    });
 
-    // Elevation ticks on right edge
-    addTxt(px(322), pz(0) - 4, "±0 cm (OK.F.B. +2.80)", { anchor: "end", size: 10, mono: true, fill: "#475569" });
-    addTxt(px(322), pz(-100) + 12, "-10 cm (OK.R.B. +2.70)", { anchor: "end", size: 10, mono: true, fill: "#334155" });
-    addTxt(px(322), pz(-360) + 12, "-36 cm", { anchor: "end", size: 10, mono: true, fill: "#334155" });
+    // Elevation dimension chain outside slab right edge (x=734..785, strictly clear of callouts at x=808!)
+    cadDimV(svg, px(338), pz(50), pz(0), "+50", "#475569");
+    cadDimV(svg, px(338), pz(0), pz(-55), "55", "#1E293B");
+    cadDimV(svg, px(338), pz(0), pz(-100), "100", "#57534E");
+    cadDimV(svg, px(338), pz(-100), pz(-360), "260 Beton", "#334155");
 
-    // 2. Insulation & Sub-Screed Layer (-100 to 0)
-    // Outer Wintergarten buildup (below y = -15, up to +65)
+    // 2. Outer Wintergarten Slab (+50 mm above 0!)
     svg.appendChild(svgEl("rect", {
-      x: px(yMin), y: pz(53), width: wPx(-15 - yMin), height: hPx(153),
-      fill: "#E5E0D5", stroke: "#9C9283", "stroke-width": 1
-    }));
-    // Outer Wintergarten Tile (+53 to +65)
-    svg.appendChild(svgEl("rect", {
-      x: px(yMin), y: pz(65), width: wPx(-15 - yMin), height: hPx(12),
-      fill: "#6B7280", stroke: "#374151", "stroke-width": 1
-    }));
-    addTxt(px(-85), pz(72), "+6.5 cm", { anchor: "middle", size: 10, bold: true, mono: true, fill: "#374151" });
-
-    // Mortar sill channel (0 to 80 mm, z -100 to 0)
-    svg.appendChild(svgEl("rect", {
-      x: px(-15), y: pz(0), width: wPx(15), height: hPx(100),
-      fill: "#E2DCD0", stroke: "#A8A29E", "stroke-width": 0.8
+      x: leftWallX, y: pz(38), width: dPx(150), height: dPx(138),
+      fill: "url(#sec-screed)", stroke: "#9C9283", "stroke-width": 1
     }));
     svg.appendChild(svgEl("rect", {
-      x: px(0), y: pz(0), width: wPx(80), height: hPx(100),
-      fill: "#C7C2B8", stroke: "#78716C", "stroke-width": 1
+      x: leftWallX, y: pz(50), width: dPx(150), height: dPx(12),
+      fill: "#6B7280", stroke: "#374151", "stroke-width": 1.1
     }));
-    addTxt(px(40), pz(-44), isDe ? "Mörtel-" : "Mortar", { anchor: "middle", size: 10, bold: true, fill: "#44403C" });
-    addTxt(px(40), pz(-58), isDe ? "Bett" : "Sill", { anchor: "middle", size: 10, bold: true, fill: "#44403C" });
 
-    // Living room screed + tiles (215 to yMax)
+    // 3. Gap & Mortar Channel (-15..0 & 0..65)
     svg.appendChild(svgEl("rect", {
-      x: px(215), y: pz(-12), width: wPx(yMax - 215), height: hPx(88),
-      fill: "#DDD6C7", stroke: "#9C9283", "stroke-width": 1
+      x: px(-15), y: pz(0), width: dPx(15), height: dPx(100),
+      fill: "#E7E2D8", stroke: "#A8A29E", "stroke-width": 0.9
     }));
     svg.appendChild(svgEl("rect", {
-      x: px(215), y: pz(0), width: wPx(yMax - 215), height: hPx(12),
-      fill: "#3F3F46", stroke: "#18181B", "stroke-width": 1
+      x: px(0), y: pz(0), width: dPx(65), height: dPx(100),
+      fill: "#C7C2B8", stroke: "#57534E", "stroke-width": 1.2
     }));
-    addTxt(px(270), pz(-48), isDe ? "Unterlagsboden (10 cm)" : "Screed (10 cm)", { anchor: "middle", size: 10, fill: "#57534E" });
 
-    // Under-trench void & insulation (80 to 215, -55 to -100)
+    // 4. Inner Living Room Screed & Porcelain Tiles (215..330)
     svg.appendChild(svgEl("rect", {
-      x: px(80), y: pz(-55), width: wPx(135), height: hPx(45),
-      fill: "url(#pat-insul)", stroke: "#9C9283", "stroke-width": 1
+      x: px(215), y: pz(-12), width: dPx(115), height: dPx(88),
+      fill: "url(#sec-screed)", stroke: "#9C9283", "stroke-width": 1
     }));
-    addTxt(px(147.5), pz(-84), isDe ? "Dämmung + Bodenrohre (~4.5 cm)" : "Insulation + Floor Conduits (~4.5 cm)", { anchor: "middle", size: 9.5, fill: "#57534E" });
+    svg.appendChild(svgEl("rect", {
+      x: px(215), y: pz(0), width: dPx(115), height: dPx(12),
+      fill: "#3F3F46", stroke: "#18181B", "stroke-width": 1.1
+    }));
 
-    // Black Steel Floor Trench Liner (80 to 215, z 0 to -55)
+    // 5. Sub-Trench Void & Insulation (65..215, -55..-100)
     svg.appendChild(svgEl("rect", {
-      x: px(80), y: pz(0), width: wPx(135), height: hPx(55),
-      fill: "#F8FAFC", stroke: "#1E293B", "stroke-width": 1.6
+      x: px(65), y: pz(-55), width: dPx(150), height: dPx(45),
+      fill: "url(#sec-insul)", stroke: "#9C9283", "stroke-width": 1
     }));
-    // Inner trench dark metal walls highlight
+
+    // 6. Black Floor Box Liner (65..215, 0..-55)
+    svg.appendChild(svgEl("rect", {
+      x: px(65), y: pz(0), width: dPx(150), height: dPx(55),
+      fill: "#FFFFFF", stroke: "#1E293B", "stroke-width": 1.5
+    }));
     svg.appendChild(svgEl("polyline", {
-      points: `${px(80)},${pz(0)} ${px(80)},${pz(-55)} ${px(215)},${pz(-55)} ${px(215)},${pz(0)}`,
-      fill: "none", stroke: "#1E293B", "stroke-width": 3.5
+      points: `${px(65)},${pz(0)} ${px(65)},${pz(-55)} ${px(215)},${pz(-55)} ${px(215)},${pz(0)}`,
+      fill: "none", stroke: "#1E293B", "stroke-width": 3.2
     }));
-    addTxt(px(80), pz(-68), "80", { anchor: "middle", size: 9.5, mono: true, fill: "#475569" });
-    addTxt(px(215), pz(-68), "215 mm", { anchor: "middle", size: 9.5, mono: true, fill: "#475569" });
 
-    // Electrical & heating overlays
+    // 7. Electrical / Ducts / Heating Overlays
     if (state.showElec) {
-      // Floor conduits inside -55..-100 void
-      svg.appendChild(svgEl("circle", { cx: px(110), cy: pz(-75), r: 5.5, fill: "#1D4ED8", stroke: "#FFFFFF", "stroke-width": 1.2 }));
-      svg.appendChild(svgEl("circle", { cx: px(128), cy: pz(-75), r: 5.5, fill: "#EA580C", stroke: "#FFFFFF", "stroke-width": 1.2 }));
-      // Wintergarten electric heating mat starting at y = -65 (50 mm past -15 edge)
+      // Two blue floor pipes / sub-box floor conduits in -55..-100 void
+      svg.appendChild(svgEl("circle", { cx: px(96), cy: pz(-77), r: dPx(5.5), fill: "#1D4ED8", stroke: "#FFF", "stroke-width": 1 }));
+      svg.appendChild(svgEl("circle", { cx: px(114), cy: pz(-77), r: dPx(5.5), fill: "#EA580C", stroke: "#FFF", "stroke-width": 1 }));
+      // Blue Ø 75 mm duct stub under left half of box (representative slice)
       svg.appendChild(svgEl("rect", {
-        x: px(-145), y: pz(50), width: wPx(80), height: hPx(4),
-        fill: "#16A34A", rx: 1
+        x: px(108), y: pz(-55), width: dPx(75), height: dPx(45),
+        fill: "#0284C7", "fill-opacity": 0.22, stroke: "#0284C7", "stroke-width": 1.4, "stroke-dasharray": "4 2"
       }));
-      addTxt(px(-105), pz(40), isDe ? "E-Bodenheizung (ab 5 cm)" : "Electric Mat (from 5 cm)", { anchor: "middle", size: 9.5, bold: true, fill: "#15803D" });
-      // Blue cold lead at corner -15..-65
-      svg.appendChild(svgEl("circle", { cx: px(-24), cy: pz(42), r: 5, fill: "#2563EB", stroke: "#FFFFFF", "stroke-width": 1.2 }));
-      addTxt(px(-30), pz(28), "⚡", { anchor: "middle", size: 11, fill: "#1D4ED8" });
+      // Wintergarten Electric Mat (from 50 mm past outer edge)
+      svg.appendChild(svgEl("rect", { x: leftWallX, y: pz(36), width: dPx(100), height: dPx(4), fill: "#16A34A", rx: 1 }));
+      // Blue E-heating conduit at outer right corner
+      svg.appendChild(svgEl("circle", { cx: px(-22), cy: pz(30), r: dPx(4.8), fill: "#2563EB", stroke: "#FFF", "stroke-width": 1 }));
     }
 
     if (state.showLoads) {
-      // Living room hydronic heating Randzone pipes
-      [295, 345].forEach((py) => {
-        if (py <= yMax - 10) {
-          svg.appendChild(svgEl("circle", { cx: px(py), cy: pz(-65), r: 6.5, fill: "#DC2626", "fill-opacity": 0.85, stroke: "#FFFFFF", "stroke-width": 1.2 }));
-        }
-      });
-      addTxt(px(295), pz(-84), isDe ? "FBH Randzone (~8–12 cm)" : "Hydronic Pipe (~8–12 cm)", { anchor: "middle", size: 9.5, fill: "#B91C1C" });
+      // Inner Living Room FBH Randzone (~8–12 cm past trench rim: ~300 mm)
+      svg.appendChild(svgEl("circle", { cx: px(295), cy: pz(-66), r: dPx(7), fill: "#DC2626", "fill-opacity": 0.85, stroke: "#FFF", "stroke-width": 1 }));
     }
 
-    // Leftover metal strip on Wintergarten riser (-15 to 0, z 0 to +68)
+    // 8. Leftover 1.5 cm Metal Strip (-15..0, 0..+52 mm)
     if (!state.metalRemoved) {
       svg.appendChild(svgEl("path", {
-        d: `M ${px(-2)} ${pz(67)} L ${px(0)} ${pz(67)} L ${px(0)} ${pz(-15)}`,
-        fill: "none", stroke: "#475569", "stroke-width": 5
+        d: `M ${px(-2)} ${pz(52)} L ${px(0)} ${pz(52)} L ${px(0)} ${pz(-15)}`,
+        fill: "none", stroke: "#475569", "stroke-width": 4.2
       }));
       svg.appendChild(svgEl("rect", {
-        x: px(-15), y: pz(65), width: wPx(13), height: hPx(65),
-        fill: "#94A3B8", "fill-opacity": 0.45, stroke: "#64748B", "stroke-dasharray": "2 2"
+        x: px(-15), y: pz(50), width: dPx(13), height: dPx(50),
+        fill: "#94A3B8", "fill-opacity": 0.35, stroke: "#64748B", "stroke-dasharray": "2 2"
       }));
-      addTxt(px(-8), pz(82), isDe ? "Altmetall (~15 mm)" : "Old metal (~15 mm)", { anchor: "middle", size: 9.5, bold: true, fill: "#B91C1C" });
-    } else {
-      addTxt(px(-8), pz(78), isDe ? "Altmetall entf." : "Metal cut", { anchor: "middle", size: 9, fill: "#166534" });
     }
 
-    // 230V Black Distribution Box inside right trench (50 mm wide, ~32 mm tall)
-    const boxY = m.boxPosY;
+    // 9. Black 230V Box (50 x 32 mm) inside trench + orange cable
     svg.appendChild(svgEl("rect", {
-      x: px(boxY), y: pz(-20), width: wPx(GEOM.boxWidthY), height: hPx(32),
-      fill: "#18181B", stroke: m.boxBuried ? "#EF4444" : "#F97316", "stroke-width": 1.8, rx: 2
+      x: px(m.boxPosY), y: pz(-18), width: dPx(GEOM.boxWidthY), height: dPx(32),
+      fill: "#18181B", stroke: m.boxBuried ? "#DC2626" : "#EA580C", "stroke-width": 1.8, rx: 2
     }));
-    addTxt(px(boxY + 25), pz(-38), "230V (50 mm)", { anchor: "middle", size: 9.5, bold: true, fill: "#FFFFFF", mono: true });
-    // Orange cable loop
     svg.appendChild(svgEl("path", {
-      d: `M ${px(boxY + GEOM.boxWidthY)} ${pz(-36)} Q ${px(Math.min(210, boxY + 65))} ${pz(-36)} ${px(195)} ${pz(-48)}`,
-      fill: "none", stroke: "#EA580C", "stroke-width": 3, "stroke-linecap": "round"
+      d: `M ${px(m.boxPosY + GEOM.boxWidthY)} ${pz(-34)} Q ${px(Math.min(212, m.boxPosY + 62))} ${pz(-34)} ${px(200)} ${pz(-48)}`,
+      fill: "none", stroke: "#EA580C", "stroke-width": 2.4, "stroke-linecap": "round"
     }));
 
-    // Optional Steel Support Plate (Flachstahl 8 mm, sits on 0..80 mortar and extends out to m.innerY)
-    const frameLiftZ = state.steelSupport ? 6 : 0; // fits inside 15 mm height budget (2412 - 2397)
+    // 10. Steel Support Plate (6-8 mm Flachstahl anchored on 0..65 Beton extending to m.innerY)
+    const baseZ = state.steelSupport ? 6 : 0;
     if (state.steelSupport) {
-      const plateStart = Math.min(0, m.outerY + 2);
-      const plateEnd = Math.max(80, m.innerY);
+      const pStart = Math.min(0, m.outerY);
+      const pEnd = Math.max(65, m.innerY);
       svg.appendChild(svgEl("rect", {
-        x: px(plateStart), y: pz(6), width: wPx(plateEnd - plateStart), height: hPx(6),
+        x: px(pStart), y: pz(6), width: dPx(pEnd - pStart), height: dPx(6),
         fill: "#2D4A3E", stroke: "#142820", "stroke-width": 1.2
       }));
-      // Concrete anchors on 0..80 mm solid sill
-      [22, 58].forEach((ax) => {
-        svg.appendChild(svgEl("rect", { x: px(ax - 2), y: pz(8), width: 4, height: hPx(38), fill: "#334155" }));
-      });
-      addTxt(px(plateStart + (plateEnd - plateStart) * 0.65), pz(14), isDe ? "Flachstahl 6–8 mm (verankert)" : "Steel Plate 6–8 mm (anchored)", { anchor: "middle", size: 9.5, bold: true, fill: "#2D4A3E" });
-    }
-
-    // Aldura Slide 160 mm Bottom Threshold Frame (outerY .. innerY)
-    const fy0 = px(m.outerY);
-    const fyW = wPx(GEOM.frameDepth);
-    const baseZ = frameLiftZ;
-    // Outer fixed sill profile (0..80 of frame)
-    svg.appendChild(svgEl("rect", {
-      x: fy0, y: pz(baseZ + 62), width: fyW, height: hPx(62),
-      fill: "#27272A", stroke: "#09090B", "stroke-width": 1.4
-    }));
-    // Outer 5 mm seal
-    svg.appendChild(svgEl("rect", {
-      x: px(m.outerY - GEOM.frameSealOuter), y: pz(baseZ + 52), width: wPx(GEOM.frameSealOuter), height: hPx(50),
-      fill: "#71717A", "fill-opacity": 0.75
-    }));
-    // Highlight dual track rails: outer Fest vs inner Schieber
-    svg.appendChild(svgEl("rect", {
-      x: fy0 + wPx(16), y: pz(baseZ + 112), width: wPx(46), height: hPx(50),
-      fill: "#93C5FD", "fill-opacity": 0.45, stroke: "#1E293B", "stroke-width": 1.2
-    }));
-    addTxt(px(m.outerY + 39), pz(baseZ + 84), "FEST", { anchor: "middle", size: 9.5, bold: true, fill: "#0F172A" });
-
-    svg.appendChild(svgEl("rect", {
-      x: fy0 + wPx(94), y: pz(baseZ + 115), width: wPx(52), height: hPx(53),
-      fill: "#60A5FA", "fill-opacity": 0.55, stroke: "#09090B", "stroke-width": 1.3
-    }));
-    addTxt(px(m.outerY + 120), pz(baseZ + 86), "SCHIEBER", { anchor: "middle", size: 9, bold: true, fill: "#0F172A" });
-
-    // Roller load arrow (130 kg)
-    if (state.showLoads) {
-      const rx = px(m.outerY + 120);
-      svg.appendChild(svgEl("line", {
-        x1: rx, y1: pz(baseZ + 148), x2: rx, y2: pz(baseZ + 118),
-        stroke: "#B91C1C", "stroke-width": 2.4, "marker-end": "url(#arr-red)"
-      }));
-      addTxt(rx + 6, pz(baseZ + 142), isDe ? "~130 kg Rolle (über Kanal!)" : "~130 kg roller (over trench!)", {
-        size: 10.5, bold: true, fill: "#B91C1C"
+      // Concrete anchors in 0..65 Beton
+      [18, 46].forEach((ax) => {
+        svg.appendChild(svgEl("rect", { x: px(ax - 2), y: pz(7), width: dPx(4), height: dPx(34), fill: "#334155" }));
       });
     }
 
-    // Removable Front Grate over remaining opening
-    if (state.grateCut && m.remaining > 18) {
-      const gx = px(m.innerY + 3);
-      const gw = wPx(m.remaining - 6);
+    // 11. True Stepped Aldura Slide 160 mm CAD Sill + 3-Pane Glass Profile
+    const fX = px(m.outerY);
+    // Outer raised sill section (0..78 mm of frame: 60 mm high)
+    svg.appendChild(svgEl("rect", {
+      x: fX, y: pz(baseZ + 60), width: dPx(78), height: dPx(60),
+      fill: "#27272A", stroke: "#09090B", "stroke-width": 1.3
+    }));
+    // Thermal break polyamide inserts inside outer sill
+    svg.appendChild(svgEl("rect", { x: fX + dPx(22), y: pz(baseZ + 52), width: dPx(24), height: dPx(10), fill: "#64748B" }));
+    // Inner sliding track section (78..160 mm of frame: 44 mm rail base + roller track)
+    svg.appendChild(svgEl("rect", {
+      x: fX + dPx(78), y: pz(baseZ + 44), width: dPx(82), height: dPx(44),
+      fill: "#27272A", stroke: "#09090B", "stroke-width": 1.3
+    }));
+    // Outer 5 mm EPDM seal
+    svg.appendChild(svgEl("rect", {
+      x: px(m.outerY - 5), y: pz(baseZ + 48), width: dPx(5), height: dPx(40),
+      fill: "#71717A"
+    }));
+    // Fest glass frame & 3-pane 6/14/6/14/6 glazing going upward
+    svg.appendChild(svgEl("rect", {
+      x: fX + dPx(14), y: pz(baseZ + 185), width: dPx(46), height: dPx(125),
+      fill: "url(#sec-glass)", stroke: "#1E293B", "stroke-width": 1.1
+    }));
+    [18, 34, 50].forEach((gx) => {
+      svg.appendChild(svgEl("rect", { x: fX + dPx(gx), y: pz(baseZ + 185), width: dPx(6), height: dPx(125), fill: "#38BDF8", "fill-opacity": 0.45 }));
+    });
+    // Sliding sash bottom rail + roller wheel + 3-pane glazing
+    svg.appendChild(svgEl("rect", {
+      x: fX + dPx(92), y: pz(baseZ + 102), width: dPx(54), height: dPx(46),
+      fill: "#3F3F46", stroke: "#09090B", "stroke-width": 1.1
+    }));
+    svg.appendChild(svgEl("circle", { cx: fX + dPx(119), cy: pz(baseZ + 50), r: dPx(7.5), fill: "#CBD5E1", stroke: "#09090B", "stroke-width": 1.2 }));
+    svg.appendChild(svgEl("rect", {
+      x: fX + dPx(96), y: pz(baseZ + 185), width: dPx(46), height: dPx(83),
+      fill: "url(#sec-glass)", stroke: "#0F172A", "stroke-width": 1.1
+    }));
+    [100, 116, 132].forEach((gx) => {
+      svg.appendChild(svgEl("rect", { x: fX + dPx(gx), y: pz(baseZ + 185), width: dPx(6), height: dPx(83), fill: "#0284C7", "fill-opacity": 0.45 }));
+    });
+
+    // Red Line Reference (mark at frame inner edge ~160 mm)
+    svg.appendChild(svgEl("line", {
+      x1: px(m.innerY), y1: pz(baseZ + 115), x2: px(m.innerY), y2: pz(-65),
+      stroke: "#DC2626", "stroke-width": 1.8, "stroke-dasharray": "5 3"
+    }));
+
+    // Removable front cover grate
+    if (state.grateCut && m.remaining > 15) {
       svg.appendChild(svgEl("rect", {
-        x: gx, y: pz(0), width: gw, height: hPx(8),
+        x: px(m.innerY + 2), y: pz(0), width: dPx(m.remaining - 4), height: dPx(7),
         fill: "#475569", stroke: "#0F172A", "stroke-width": 1, "stroke-dasharray": "3 2"
       }));
-      addTxt(gx + gw / 2, pz(16), isDe ? "Abnehmbarer Deckel" : "Removable lid", { anchor: "middle", size: 9, fill: "#334155" });
     }
 
-    // Live Dimension Line for Remaining Open Slot (m.innerY .. 215)
-    const dimZ = pz(34);
-    if (m.remaining > 15) {
-      const x1 = px(m.innerY), x2 = px(215);
-      const col = m.remaining >= 60 ? "#166534" : (m.remaining >= 50 ? "#B45309" : "#B91C1C");
+    // Downward 130 kg Roller Load Arrow (aligned over roller center)
+    if (state.showLoads) {
+      const rx = fX + dPx(119);
       svg.appendChild(svgEl("line", {
-        x1: x1 + 2, y1: dimZ, x2: x2 - 2, y2: dimZ,
-        stroke: col, "stroke-width": 2,
-        "marker-start": "url(#arr-dark-rev)", "marker-end": "url(#arr-dark)"
+        x1: rx, y1: pz(baseZ + 178), x2: rx, y2: pz(baseZ + 112),
+        stroke: "#B91C1C", "stroke-width": 2.4, "marker-end": "url(#sec-red)"
       }));
-      addTxt((x1 + x2) / 2, dimZ - 7, m.remaining + " mm", { anchor: "middle", size: 11.5, bold: true, mono: true, fill: col });
     }
 
-    // Live Dimension Line for Frame 160 mm
-    const fDimZ = pz(125);
-    svg.appendChild(svgEl("line", {
-      x1: fy0 + 2, y1: fDimZ, x2: fy0 + fyW - 2, y2: fDimZ,
-      stroke: "#1C1A18", "stroke-width": 1.6,
-      "marker-start": "url(#arr-dark-rev)", "marker-end": "url(#arr-dark)"
-    }));
-    addTxt(fy0 + fyW / 2, fDimZ - 6, `160 mm (${m.outerY}…${m.innerY})`, { anchor: "middle", size: 10.5, bold: true, mono: true });
+    // Dynamic CAD Dimension Chains inside clean bottom-floor-above bands (never hitting labels!)
+    cadDimH(svg, px(m.outerY), px(m.innerY), pz(195), `160 Rahmen (${m.outerY}…${m.innerY})`, "#1C1A18");
+    if (m.remaining > 12) {
+      const remCol = m.remaining >= 60 ? "#166534" : (m.remaining >= 53 ? "#B45309" : "#B91C1C");
+      cadDimH(svg, px(m.innerY), px(215), pz(28), `${m.remaining} mm`, remCol);
+    }
 
-    // Overhead Ceiling Drop Inset Diagram (Top-Left corner)
-    const bx = 52, by = 42, bw = 205, bh = 104;
-    svg.appendChild(svgEl("rect", { x: bx, y: by, width: bw, height: bh, fill: "#FFFFFF", "fill-opacity": 0.94, stroke: "#CBD5E1", rx: 6 }));
-    addTxt(bx + 10, by + 16, isDe ? "Oben: Deckensturz (-38 mm)" : "Top: Ceiling Step (-38 mm)", { bold: true, size: 10, fill: "#334155" });
-    // Inner ceiling 2412, outer ceiling 2374 step
-    svg.appendChild(svgEl("path", {
-      d: `M ${bx + 12} ${by + 58} L ${bx + 100} ${by + 58} L ${bx + 100} ${by + 30} L ${bx + 190} ${by + 30}`,
-      fill: "none", stroke: "#475569", "stroke-width": 2.5
-    }));
-    svg.appendChild(svgEl("rect", { x: bx + 12, y: by + 26, width: 88, height: 32, fill: "#CBD5E1", "fill-opacity": 0.5 }));
-    // Frame head inside opening
-    const headOffset = ((m.outerY + 15) / 25) * 20;
-    svg.appendChild(svgEl("rect", {
-      x: bx + 102 + headOffset, y: by + 40, width: 64, height: 48,
-      fill: "#27272A", "fill-opacity": 0.85, stroke: "#09090B"
-    }));
-    addTxt(bx + 54, by + 74, "2'374 mm", { anchor: "middle", size: 9, mono: true, fill: "#475569" });
-    addTxt(bx + 150, by + 23, "2'412 mm", { anchor: "middle", size: 9, mono: true, fill: "#475569" });
-    addTxt(bx + 102, by + 97, isDe ? "Stopp bei ca. -15 mm" : "Stops near -15 mm", { anchor: "middle", size: 9, fill: "#B45309", bold: true });
+    // CLEAN OUTSIDE MARGIN ELBOW CALLOUTS (LEFT: x=0..195, RIGHT: x=805..995 — ZERO OVERLAP!)
+    cadLeader(svg, px(-115), pz(36), 192, 184, pz(155),
+      [isDe ? "E-Bodenheizung aussen" : "Outer Electric Heating", isDe ? "Matte ab 50 mm · Rohr ⚡" : "Mat from 50 mm · ⚡"], "#15803D", "end");
+    cadLeader(svg, px(m.outerY), pz(baseZ + 54), 192, 184, pz(95),
+      [!state.metalRemoved ? (isDe ? "Altmetall 15 mm bleibt" : "15 mm old metal kept") : (isDe ? "Altmetall entfernt" : "Old metal removed"),
+       `${m.onBeton} mm ${isDe ? "auf Beton" : "on concrete"}`], !state.metalRemoved ? "#B45309" : "#166534", "end");
+    cadLeader(svg, px(32), pz(-35), 192, 184, pz(-32),
+      [isDe ? "65 mm Betonbett" : "65 mm Concrete Sill", isDe ? "Solide Auflage 0…65" : "Solid bearing 0…65"], "#44403C", "end");
+    cadLeader(svg, px(102), pz(-77), 192, 184, pz(-125),
+      [isDe ? "Hohlraum (-55…-100)" : "Sub-Box Void (-55…-100)", isDe ? "~45 mm Dämm. + Rohre" : "~45 mm insul. + ducts"], "#1D4ED8", "end");
+
+    // Right margin callouts (strictly right of vertical elevation labels at x=734..790)
+    if (state.showLoads) {
+      cadLeader(svg, fX + dPx(119), pz(baseZ + 145), 795, 808, pz(145),
+        [isDe ? "Schiebetür ~260 kg" : "Sliding Leaf ~260 kg", isDe ? "~130 kg je Laufwagen" : "~130 kg per roller"], "#B91C1C", "start");
+    }
+    cadLeader(svg, px(m.innerY + m.remaining / 2), pz(4), 795, 808, pz(82),
+      [isDe ? `Restöffnung: ${m.remaining} mm` : `Open Slot: ${m.remaining} mm`,
+       m.boxBuried ? (isDe ? "⚠ Strombox begraben!" : "⚠ Power box buried!") : (isDe ? "Deckel beweglich" : "Removable lid")],
+      m.boxBuried ? "#B91C1C" : "#1E293B", "start");
+    cadLeader(svg, px(m.boxPosY + 40), pz(-34), 795, 808, pz(-18),
+      [isDe ? "230V Box (50 mm)" : "230V Box (50 mm)", state.boxMoved ? (isDe ? "Nach vorn geschoben" : "Moved forward") : (isDe ? "⚠ Hinten unter Tür!" : "⚠ Back under frame!")],
+      m.boxBuried ? "#B91C1C" : "#EA580C", "start");
+    if (state.steelSupport) {
+      cadLeader(svg, px(m.innerY - 12), pz(3), 795, 808, pz(-115),
+        [isDe ? "Flachstahl (~75 cm)" : "Steel Plate (~75 cm)", isDe ? "6–8 mm · auf Beton" : "6–8 mm · on concrete"], "#2D4A3E", "start");
+    }
+    if (state.showLoads) {
+      cadLeader(svg, px(295), pz(-66), 795, 808, pz(-185),
+        [isDe ? "FBH Randzone (~8–12 cm)" : "Hydronic Pipe (~8–12 cm)", isDe ? "Nicht tief schneiden" : "Do not cut deep"], "#B91C1C", "start");
+    }
   }
 
   function renderPlanViews(m) {
     const isDe = state.lang === "de";
 
-    // 1. Full overview SVG (X: -120..5220, Y_tape: -160..+420)
+    // 1. Full overview banner SVG (X: -120..5220, Y: -160..+780 -> shows full 65 cm left box!)
     const full = $("svg-plan-full");
     full.innerHTML = "";
-    const fx = (x) => 30 + ((x + 120) / 5340) * 860;
-    const fy = (y) => 22 + ((y + 160) / 560) * 180;
-    const fw = (dx) => (dx / 5340) * 860;
-    const fh = (dy) => (dy / 560) * 180;
+    addCadDefs(full, "pf");
+    const fx = (x) => 28 + ((x + 120) / 5340) * 904;
+    const fy = (y) => 24 + ((y + 160) / 940) * 165;
+    const fw = (dx) => (dx / 5340) * 904;
+    const fh = (dy) => (dy / 940) * 165;
 
-    // Background Wintergarten & Living Room
-    full.appendChild(svgEl("rect", { x: fx(-120), y: fy(-160), width: fw(5340), height: fh(145), fill: "#ECE8DF" }));
-    full.appendChild(svgEl("rect", { x: fx(-120), y: fy(-15), width: fw(5340), height: fh(415), fill: "#F7F5F0" }));
-
-    // Left column (bestehende Säule) + Right wall (420 mm)
+    full.appendChild(svgEl("rect", { x: fx(-120), y: fy(-160), width: fw(5340), height: fh(145), fill: "#EAE5DA" }));
+    full.appendChild(svgEl("rect", { x: fx(-120), y: fy(-15), width: fw(5340), height: fh(795), fill: "#F8F6F1" }));
     full.appendChild(svgEl("rect", { x: fx(-90), y: fy(-15), width: fw(90), height: fh(165), fill: "#52525B" }));
-    full.appendChild(svgEl("rect", { x: fx(4758), y: fy(-160), width: fw(420), height: fh(560), fill: "#E5E7EB", stroke: "#4B5563" }));
-    // Right wall inner insulation stripe
-    full.appendChild(svgEl("rect", { x: fx(4908), y: fy(-160), width: fw(120), height: fh(560), fill: "#FEF3C7", stroke: "#D97706", "stroke-dasharray": "3 2" }));
+    full.appendChild(svgEl("rect", { x: fx(4758), y: fy(-160), width: fw(420), height: fh(940), fill: "#E2E8F0", stroke: "#475569" }));
+    full.appendChild(svgEl("rect", { x: fx(4908), y: fy(-160), width: fw(120), height: fh(940), fill: "#FEF3C7", stroke: "#D97706", "stroke-dasharray": "3 2" }));
+    // Left 15x65 box & Right 65x15 box
+    full.appendChild(svgEl("rect", { x: fx(0), y: fy(65), width: fw(150), height: fh(650), fill: "#18181B" }));
+    full.appendChild(svgEl("rect", { x: fx(4108), y: fy(65), width: fw(650), height: fh(150), fill: "#18181B" }));
+    // Frame overlay
+    full.appendChild(svgEl("rect", { x: fx(6), y: fy(m.outerY), width: fw(4742), height: fh(160), fill: "#27272A", "fill-opacity": 0.45, stroke: "#09090B", "stroke-width": 1.4 }));
+    cadText(full, fx(1180), fy(m.outerY + 55), "FEST (~275 kg)", { anchor: "middle", bold: true, size: 9.5 });
+    cadText(full, fx(3550), fy(m.outerY + 125), "SCHIEBER (~260 kg)", { anchor: "middle", bold: true, size: 9.5 });
+    cadText(full, fx(220), fy(520), isDe ? "Links 15×65 cm" : "Left 15×65 cm", { size: 9, fill: "#475569", mono: true });
+    cadText(full, fx(4430), fy(295), isDe ? "Rechts 65×15 cm" : "Right 65×15 cm", { anchor: "middle", size: 9, fill: "#475569", mono: true });
+    cadDimH(full, fx(0), fx(4758), 16, "4'758 mm Öffnung", "#1C1A18");
 
-    // Left trench & Right trench
-    full.appendChild(svgEl("rect", { x: fx(0), y: fy(80), width: fw(180), height: fh(310), fill: "#18181B", stroke: "#0F172A" }));
-    full.appendChild(svgEl("rect", { x: fx(3458), y: fy(80), width: fw(1300), height: fh(135), fill: "#18181B", stroke: "#0F172A" }));
-
-    // 230V box inside right trench
-    full.appendChild(svgEl("rect", { x: fx(4480), y: fy(m.boxPosY), width: fw(220), height: fh(50), fill: "#EA580C", stroke: "#FFF", "stroke-width": 0.8 }));
-
-    // Door frame overlay (X = 6..4748, Y = outerY..innerY)
-    full.appendChild(svgEl("rect", {
-      x: fx(6), y: fy(m.outerY), width: fw(4742), height: fh(160),
-      fill: "#27272A", "fill-opacity": 0.45, stroke: "#111827", "stroke-width": 1.6
-    }));
-    // Highlight Fest (left) and Schieber (right)
-    full.appendChild(svgEl("rect", { x: fx(20), y: fy(m.outerY + 16), width: fw(2350), height: fh(50), fill: "#93C5FD", "fill-opacity": 0.6 }));
-    full.appendChild(svgEl("rect", { x: fx(2380), y: fy(m.outerY + 94), width: fw(2355), height: fh(52), fill: "#60A5FA", "fill-opacity": 0.7 }));
-
-    const addP = (el, x, y, txt, o = {}) => {
-      el.appendChild(svgEl("text", Object.assign({
-        x, y, "font-family": o.mono ? "JetBrains Mono, monospace" : "Inter, sans-serif",
-        "font-size": o.size || 10, "font-weight": o.bold ? "700" : "500",
-        fill: o.fill || "#1C1A18", "text-anchor": o.anchor || "start"
-      }), txt));
-    };
-    addP(full, fx(1180), fy(m.outerY + 48), "FEST (~275 kg)", { anchor: "middle", bold: true, size: 10 });
-    addP(full, fx(3550), fy(m.outerY + 128), "SCHIEBER (~260 kg)", { anchor: "middle", bold: true, size: 10 });
-    addP(full, fx(4100), fy(200), isDe ? "Rechter Bodenkanal (1.3 m)" : "Right Trench (1.3 m)", { anchor: "middle", size: 9.5, fill: "#475569" });
-    addP(full, fx(4968), fy(260), "15/12/15", { anchor: "middle", size: 9, mono: true, bold: true });
-    addP(full, fx(2380), fy(-125), isDe ? "WINTERGARTEN (+6.5 cm höher)" : "WINTERGARTEN (+6.5 cm step)", { anchor: "middle", bold: true, size: 10, fill: "#475569" });
-
-    // Helper for corner detail SVGs
-    function renderCorner(svgId, xMin, xMax) {
-      const c = $(svgId);
+    // 2. Left Corner Plan (STRICT 1:1 CAD SCALE: 0.36 px/mm)
+    (function renderLeft() {
+      const c = $("svg-plan-left");
       c.innerHTML = "";
-      const yMin = -130, yMax = 370;
-      const cx = (x) => 24 + ((x - xMin) / (xMax - xMin)) * 392;
-      const cy = (y) => 22 + ((y - yMin) / (yMax - yMin)) * 296;
-      const cw = (dx) => (dx / (xMax - xMin)) * 392;
-      const ch = (dy) => (dy / (yMax - yMin)) * 296;
+      addCadDefs(c, "pl");
+      const S = 0.37;
+      // X: -220..520 (740 mm -> 274 px), Y: -150..760 (910 mm -> 337 px)
+      const cx = (x) => 118 + (x + 220) * S;
+      const cy = (y) => 66 + (y + 150) * S;
+      const d = (mm) => mm * S;
 
-      // Floor regions
-      c.appendChild(svgEl("rect", { x: cx(xMin), y: cy(yMin), width: cw(xMax - xMin), height: ch(115), fill: "#ECE8DF" }));
-      c.appendChild(svgEl("rect", { x: cx(xMin), y: cy(-15), width: cw(xMax - xMin), height: ch(385), fill: "#F5F2EB" }));
-      // Mortar strip 0..80
-      const mX1 = Math.max(xMin, 0), mX2 = Math.min(xMax, 4758);
-      c.appendChild(svgEl("rect", { x: cx(mX1), y: cy(0), width: cw(mX2 - mX1), height: ch(80), fill: "#D6D1C7", stroke: "#A8A29E" }));
-
+      // Surfaces
+      c.appendChild(svgEl("rect", { x: cx(-220), y: cy(-150), width: d(740), height: d(135), fill: "#EAE5DA" }));
+      c.appendChild(svgEl("rect", { x: cx(-220), y: cy(-15), width: d(740), height: d(775), fill: "#F7F5F0" }));
+      // 6.5 cm Beton strip
+      c.appendChild(svgEl("rect", { x: cx(0), y: cy(0), width: d(520), height: d(65), fill: "#C7C2B8", stroke: "#78716C" }));
       if (!state.metalRemoved) {
-        c.appendChild(svgEl("rect", { x: cx(mX1), y: cy(-15), width: cw(mX2 - mX1), height: ch(15), fill: "#94A3B8", stroke: "#475569" }));
-        addP(c, cx((mX1 + mX2) / 2), cy(-4), isDe ? "Altmetall" : "Metal", { anchor: "middle", size: 9, bold: true });
+        c.appendChild(svgEl("rect", { x: cx(0), y: cy(-15), width: d(520), height: d(15), fill: "#94A3B8", stroke: "#475569" }));
+      }
+      // Bronze column (-90..0, -15..150) + side glass
+      c.appendChild(svgEl("rect", { x: cx(-90), y: cy(-15), width: d(90), height: d(165), fill: "#52525B", stroke: "#18181B" }));
+      c.appendChild(svgEl("rect", { x: cx(-220), y: cy(30), width: d(130), height: d(55), fill: "#BAE6FD", stroke: "#475569" }));
+
+      // 15 x 65 cm Perpendicular Trench (X: 0..150, Y: 65..715)
+      c.appendChild(svgEl("rect", { x: cx(0), y: cy(65), width: d(150), height: d(650), fill: "#1E293B", stroke: "#0F172A", "stroke-width": 1.5 }));
+      // Perforated vent area & cables inside 15x65 box
+      c.appendChild(svgEl("rect", { x: cx(14), y: cy(85), width: d(122), height: d(240), fill: "#334155", stroke: "#64748B", "stroke-dasharray": "3 2" }));
+      c.appendChild(svgEl("ellipse", { cx: cx(75), cy: cy(490), rx: d(42), ry: d(85), fill: "none", stroke: "#FACC15", "stroke-width": 2 }));
+
+      if (state.showElec) {
+        c.appendChild(svgEl("rect", { x: cx(50), y: cy(-135), width: d(440), height: d(70), fill: "#BBF7D0", stroke: "#16A34A" }));
+      }
+      if (state.steelSupport) {
+        c.appendChild(svgEl("rect", { x: cx(6), y: cy(0), width: d(144), height: d(Math.max(65, m.innerY)), fill: "#2D4A3E", "fill-opacity": 0.25, stroke: "#2D4A3E", "stroke-dasharray": "3 2" }));
+      }
+      // Frame overlay
+      c.appendChild(svgEl("rect", { x: cx(6), y: cy(m.outerY), width: d(514), height: d(160), fill: "#1E293B", "fill-opacity": 0.35, stroke: "#09090B", "stroke-width": 1.6 }));
+      // Red reference line
+      c.appendChild(svgEl("line", { x1: cx(0), y1: cy(m.innerY), x2: cx(210), y2: cy(m.innerY), stroke: "#DC2626", "stroke-width": 1.6, "stroke-dasharray": "4 2" }));
+
+      // Clean 1:1 CAD dimension chains strictly outside slab/wall boundaries
+      cadDimH(c, cx(0), cx(150), 42, "150 mm", "#1E293B");
+      cadDimV(c, 96, cy(65), cy(715), "650", "#1E293B", "left");
+      cadDimV(c, cx(175), cy(m.innerY), cy(715), `${715 - m.innerY} mm`, "#166534", "right");
+
+      // Clean margin elbow labels outside floor edge (x > cx(520) = 392)
+      cadLeader(c, cx(75), cy(200), 398, 406, cy(235), [isDe ? "Lüftung (Zuluft)" : "Air Vent Box", isDe ? "Senkrecht" : "Perpendicular"], "#1E293B", "start");
+      cadLeader(c, cx(75), cy(500), 398, 406, cy(500), [isDe ? "Kabelschlaufe" : "Cable Coils", isDe ? "Voll zugänglich" : "Fully reachable"], "#B45309", "start");
+      cadLeader(c, cx(-45), cy(60), 96, 88, cy(40), [isDe ? "Bronze-Säule" : "Bronze Col.", "6 mm Luft"], "#475569", "end");
+    })();
+
+    // 3. Right Corner Plan (STRICT 1:1 CAD SCALE: 0.30 px/mm)
+    (function renderRight() {
+      const c = $("svg-plan-right");
+      c.innerHTML = "";
+      addCadDefs(c, "pr");
+      const S = 0.31;
+      // X: 3960..5200 (1240 mm -> 384 px), Y: -170..380 (550 mm -> 170 px)
+      const cx = (x) => 82 + (x - 3960) * S;
+      const cy = (y) => 95 + (y + 170) * S;
+      const d = (mm) => mm * S;
+
+      // Surfaces
+      c.appendChild(svgEl("rect", { x: cx(3960), y: cy(-170), width: d(800), height: d(155), fill: "#EAE5DA" }));
+      c.appendChild(svgEl("rect", { x: cx(3960), y: cy(-15), width: d(800), height: d(395), fill: "#F7F5F0" }));
+      // 6.5 cm Beton channel
+      c.appendChild(svgEl("rect", { x: cx(3960), y: cy(0), width: d(798), height: d(65), fill: "#C7C2B8", stroke: "#78716C" }));
+      if (!state.metalRemoved) {
+        c.appendChild(svgEl("rect", { x: cx(3960), y: cy(-15), width: d(798), height: d(15), fill: "#94A3B8", stroke: "#475569" }));
       }
 
-      if (svgId === "svg-plan-left") {
-        // Bronze column (-95..0) + Left glazing wall
-        c.appendChild(svgEl("rect", { x: cx(-95), y: cy(-15), width: cw(95), height: ch(165), fill: "#52525B", stroke: "#27272A" }));
-        c.appendChild(svgEl("rect", { x: cx(-250), y: cy(20), width: cw(155), height: ch(60), fill: "#CBD5E1", stroke: "#475569" }));
-        addP(c, cx(-48), cy(72), isDe ? "Säule" : "Col.", { anchor: "middle", fill: "#FFF", size: 9.5, bold: true });
-        // Perpendicular air vent trench (X 0..180, Y 80..360)
-        c.appendChild(svgEl("rect", { x: cx(0), y: cy(80), width: cw(180), height: ch(270), fill: "#18181B", stroke: "#0F172A" }));
-        c.appendChild(svgEl("rect", { x: cx(15), y: cy(90), width: cw(150), height: ch(150), fill: "#27272A", stroke: "#64748B", "stroke-dasharray": "3 2" }));
-        addP(c, cx(90), cy(185), isDe ? "Lüftung" : "Air Vent", { anchor: "middle", fill: "#E2E8F0", size: 9.5, bold: true });
-        addP(c, cx(90), cy(300), isDe ? "Kabel" : "Cables", { anchor: "middle", fill: "#FACC15", size: 9 });
-        if (state.showElec) {
-          c.appendChild(svgEl("rect", { x: cx(50), y: cy(-115), width: cw(400), height: ch(50), fill: "#BBF7D0", stroke: "#16A34A" }));
-          addP(c, cx(240), cy(-85), isDe ? "E-Heizung (5 cm ab Kante)" : "Elec. Mat (5 cm from edge)", { anchor: "middle", size: 9, fill: "#166534", bold: true });
-        }
-        // Frame overlay (X 6..500, Y outerY..innerY)
-        if (state.steelSupport) {
-          c.appendChild(svgEl("rect", { x: cx(6), y: cy(0), width: cw(174), height: ch(Math.max(80, m.innerY)), fill: "#2D4A3E", "fill-opacity": 0.25, stroke: "#2D4A3E", "stroke-dasharray": "3 2" }));
-        }
-        c.appendChild(svgEl("rect", {
-          x: cx(6), y: cy(m.outerY), width: cw(500), height: ch(160),
-          fill: "#1E293B", "fill-opacity": 0.35, stroke: "#0F172A", "stroke-width": 1.8
-        }));
-        addP(c, cx(260), cy(m.outerY + 46), "FEST (160 mm Rahmen)", { anchor: "middle", size: 10, bold: true });
-        addP(c, cx(90), cy(362), isDe ? "Bleibt ~18 cm breit zugänglich" : "Stays ~18 cm wide open", { anchor: "middle", size: 9.5, fill: "#166534", bold: true });
-      } else {
-        // Right stub wall (4758..5178): 150 masonry / 120 insulation / 150 masonry
-        c.appendChild(svgEl("rect", { x: cx(4758), y: cy(-130), width: cw(150), height: ch(500), fill: "#E5E7EB", stroke: "#4B5563" }));
-        c.appendChild(svgEl("rect", { x: cx(4908), y: cy(-130), width: cw(120), height: ch(500), fill: "#FEF3C7", stroke: "#D97706", "stroke-dasharray": "3 2" }));
-        c.appendChild(svgEl("rect", { x: cx(5028), y: cy(-130), width: cw(150), height: ch(500), fill: "#E5E7EB", stroke: "#4B5563" }));
-        addP(c, cx(4833), cy(335), "15 cm", { anchor: "middle", size: 8.5, mono: true });
-        addP(c, cx(4968), cy(335), "12 Dämm.", { anchor: "middle", size: 8.5, fill: "#B45309", mono: true });
-        addP(c, cx(5103), cy(335), "15 cm", { anchor: "middle", size: 8.5, mono: true });
-        // 20 mm outer reveal step
-        c.appendChild(svgEl("rect", { x: cx(4738), y: cy(-130), width: cw(20), height: ch(115), fill: "#D1D5DB", stroke: "#4B5563" }));
+      // Right 420 mm wall (150 masonry / 120 insulation / 150 masonry)
+      c.appendChild(svgEl("rect", { x: cx(4758), y: cy(-170), width: d(150), height: d(550), fill: "#E2E8F0", stroke: "#475569" }));
+      c.appendChild(svgEl("rect", { x: cx(4908), y: cy(-170), width: d(120), height: d(550), fill: "#FEF3C7", stroke: "#D97706", "stroke-dasharray": "3 2" }));
+      c.appendChild(svgEl("rect", { x: cx(5028), y: cy(-170), width: d(150), height: d(550), fill: "#E2E8F0", stroke: "#475569" }));
+      c.appendChild(svgEl("rect", { x: cx(4738), y: cy(-170), width: d(20), height: d(155), fill: "#CBD5E1", stroke: "#475569" }));
 
-        // Parallel trench (4150..4758, Y 80..215)
-        c.appendChild(svgEl("rect", { x: cx(4150), y: cy(80), width: cw(608), height: ch(135), fill: "#18181B", stroke: "#0F172A" }));
-        // TV/Coax box
-        c.appendChild(svgEl("rect", { x: cx(4220), y: cy(90), width: cw(160), height: ch(50), fill: "#334155", stroke: "#94A3B8" }));
-        addP(c, cx(4300), cy(120), "TV/R", { anchor: "middle", fill: "#E2E8F0", size: 8.5, mono: true });
-        // 230V box
-        c.appendChild(svgEl("rect", { x: cx(4460), y: cy(m.boxPosY), width: cw(220), height: ch(50), fill: "#EA580C", stroke: "#FFFFFF", "stroke-width": 1.2 }));
-        addP(c, cx(4570), cy(m.boxPosY + 29), "230V BOX", { anchor: "middle", fill: "#FFF", size: 8.5, bold: true, mono: true });
+      // 65 x 15 cm Right Floor Trench (X: 4108..4758, Y: 65..215)
+      c.appendChild(svgEl("rect", { x: cx(4108), y: cy(65), width: d(650), height: d(150), fill: "#18181B", stroke: "#09090B", "stroke-width": 1.6 }));
 
-        if (state.showElec) {
-          // Blue conduit + yellow corner E feed
-          c.appendChild(svgEl("circle", { cx: cx(4732), cy: cy(-10), r: 6, fill: "#2563EB", stroke: "#FFF", "stroke-width": 1.2 }));
-          addP(c, cx(4708), cy(-26), "⚡ E-Rohr", { anchor: "end", size: 9, bold: true, fill: "#1D4ED8" });
-          // Betonschraube anchor zone
-          c.appendChild(svgEl("circle", { cx: cx(4758), cy: cy(m.outerY + 80), r: 5, fill: "#B91C1C" }));
-          addP(c, cx(4774), cy(m.outerY + 84), isDe ? "Bohrung (Scan!)" : "Screw (Scan!)", { size: 8.5, bold: true, fill: "#B91C1C" });
-          // Wall 3x socket
-          c.appendChild(svgEl("rect", { x: cx(4758), y: cy(290), width: cw(22), height: ch(65), fill: "#FFFFFF", stroke: "#18181B" }));
-          addP(c, cx(4790), cy(325), "3× 230V", { size: 8.5, mono: true });
-        }
+      // INSIDE 65x15 TRENCH: Exact Two Blue Ø 75 mm Pipes (true circles in 1:1 scale!) + TV cables + 230V Box
+      [4175, 4310].forEach((pxPipe) => {
+        c.appendChild(svgEl("circle", { cx: cx(pxPipe), cy: cy(142), r: d(37.5), fill: "#0369A1", stroke: "#7DD3FC", "stroke-width": 1.6 }));
+        c.appendChild(svgEl("circle", { cx: cx(pxPipe), cy: cy(142), r: d(28), fill: "#0C4A6E" }));
+      });
+      // Coax/TV cables in middle
+      c.appendChild(svgEl("ellipse", { cx: cx(4435), cy: cy(145), rx: d(35), ry: d(22), fill: "none", stroke: "#E2E8F0", "stroke-width": 1.6 }));
+      // Black 230V Box (210 x 50 mm on wall end: X=4525..4735)
+      c.appendChild(svgEl("rect", { x: cx(4525), y: cy(m.boxPosY), width: d(210), height: d(50), fill: "#EA580C", stroke: "#FFF", "stroke-width": 1.2, rx: 2 }));
+      // Orange cable to wall
+      c.appendChild(svgEl("path", {
+        d: `M ${cx(4735)} ${cy(m.boxPosY + 25)} Q ${cx(4752)} ${cy(m.boxPosY + 10)} ${cx(4745)} ${cy(68)}`,
+        fill: "none", stroke: "#F97316", "stroke-width": 2.2
+      }));
 
-        // Steel support overlay
-        if (state.steelSupport) {
-          c.appendChild(svgEl("rect", { x: cx(4150), y: cy(0), width: cw(608), height: ch(Math.max(80, m.innerY)), fill: "#2D4A3E", "fill-opacity": 0.25, stroke: "#2D4A3E", "stroke-dasharray": "3 2" }));
-        }
-        // Frame overlay (X 4150..4748, Y outerY..innerY)
-        c.appendChild(svgEl("rect", {
-          x: cx(4150), y: cy(m.outerY), width: cw(598), height: ch(160),
-          fill: "#1E293B", "fill-opacity": 0.35, stroke: "#0F172A", "stroke-width": 1.8
-        }));
-        // Roller dot
-        if (state.showLoads) {
-          c.appendChild(svgEl("circle", { cx: cx(4500), cy: cy(m.outerY + 125), r: 7, fill: "#B91C1C", stroke: "#FFF", "stroke-width": 1.4 }));
-          addP(c, cx(4485), cy(m.outerY + 129), "130 kg", { anchor: "end", size: 9, bold: true, fill: "#B91C1C", mono: true });
-        }
-        addP(c, cx(4450), cy(242), `${isDe ? "Restöffnung" : "Remaining"}: ${m.remaining} mm`, {
-          anchor: "middle", size: 10, bold: true, mono: true,
-          fill: m.remaining >= 60 ? "#166534" : (m.remaining >= 50 ? "#B45309" : "#B91C1C")
-        });
+      // Electrical hazards overlay
+      if (state.showElec) {
+        c.appendChild(svgEl("circle", { cx: cx(4732), cy: cy(-10), r: d(12), fill: "#2563EB", stroke: "#FFF", "stroke-width": 1.2 }));
+        c.appendChild(svgEl("circle", { cx: cx(4758), cy: cy(m.outerY + 80), r: d(10), fill: "#B91C1C", stroke: "#FFF", "stroke-width": 1 }));
+        c.appendChild(svgEl("rect", { x: cx(4758), y: cy(295), width: d(24), height: d(65), fill: "#FFF", stroke: "#18181B" }));
       }
-    }
 
-    renderCorner("svg-plan-left", -260, 520);
-    renderCorner("svg-plan-right", 4130, 5220);
+      // Steel Support Plate (~75 cm bridging across 65 cm box!)
+      if (state.steelSupport) {
+        c.appendChild(svgEl("rect", {
+          x: cx(4030), y: cy(0), width: d(728), height: d(Math.max(65, m.innerY)),
+          fill: "#2D4A3E", "fill-opacity": 0.28, stroke: "#2D4A3E", "stroke-width": 1.4, "stroke-dasharray": "4 2"
+        }));
+      }
+      // Door Frame overlay (X: 3960..4748, Y: outerY..innerY)
+      c.appendChild(svgEl("rect", { x: cx(3960), y: cy(m.outerY), width: d(788), height: d(160), fill: "#1E293B", "fill-opacity": 0.34, stroke: "#09090B", "stroke-width": 1.6 }));
+      // Dashed red reference line at frame inner edge
+      c.appendChild(svgEl("line", { x1: cx(4090), y1: cy(m.innerY), x2: cx(4770), y2: cy(m.innerY), stroke: "#DC2626", "stroke-width": 1.9, "stroke-dasharray": "5 3" }));
+
+      if (state.showLoads) {
+        c.appendChild(svgEl("circle", { cx: cx(4495), cy: cy(m.outerY + 122), r: d(14), fill: "#B91C1C", stroke: "#FFF", "stroke-width": 1.4 }));
+      }
+
+      // Clean Top/Side/Bottom CAD Dimension Chains (two stacked top tiers + two left margin tiers)
+      cadDimH(c, cx(4108), cx(4758), 24, "650 mm (Rechts Box)", "#1E293B");
+      cadDimH(c, cx(4758), cx(5178), 24, "420 Wand", "#475569");
+      cadDimH(c, cx(4758), cx(4908), 64, "150", "#475569");
+      cadDimH(c, cx(4908), cx(5028), 64, "120", "#B45309");
+      cadDimH(c, cx(5028), cx(5178), 64, "150", "#475569");
+
+      cadDimV(c, 68, cy(0), cy(65), "65", "#44403C", "left");
+      cadDimV(c, 68, cy(65), cy(215), "150", "#1E293B", "left");
+      const remCol = m.remaining >= 60 ? "#166534" : (m.remaining >= 53 ? "#B45309" : "#B91C1C");
+      cadDimV(c, 34, cy(m.innerY), cy(215), `${m.remaining}`, remCol, "left");
+
+      // Clean bottom margin callouts (all below y = 270, zero edge clipping)
+      cadLeader(c, cx(4240), cy(155), 220, 210, 315, [isDe ? "2× Ø 75 Lüftungsrohre" : "2× Ø 75 Air Ducts", isDe ? "Halb offen vor Strich" : "Half open in front"], "#0369A1", "end");
+      cadLeader(c, cx(4630), cy(m.boxPosY + 25), 310, 300, 370, [isDe ? "230V Box (50 mm)" : "230V Box (50 mm)", m.boxBuried ? (isDe ? "⚠ Hinter Strich!" : "⚠ Behind line!") : (isDe ? "Rechts vom Strich" : "Right of line")], m.boxBuried ? "#B91C1C" : "#EA580C", "end");
+      cadLeader(c, cx(4758), cy(m.outerY + 80), 372, 382, 315, [isDe ? "Scan! + E-Ecke (⚡)" : "Scan! + Corner E / ⚡", isDe ? "Wand 15/12/15 cm" : "Wall 15/12/15 cm"], "#B91C1C", "start");
+    })();
   }
 
   function updateAll() {
@@ -1523,7 +1478,6 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     for (const fn of window.ThresholdListeners) fn(m);
   }
 
-  // Event Wiring
   $("slider-outer").addEventListener("input", (e) => {
     const val = parseInt(e.target.value, 10);
     state.outerY = val;
@@ -1537,11 +1491,11 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
   $("chk-metal").addEventListener("change", (e) => {
     state.metalRemoved = e.target.checked;
     if (!state.metalRemoved && state.outerY < 0) {
-      state.outerY = 5;
-      $("slider-outer").value = 5;
+      state.outerY = 0;
+      $("slider-outer").value = 0;
     } else if (state.metalRemoved && state.outerY >= 0) {
-      state.outerY = -12;
-      $("slider-outer").value = -12;
+      state.outerY = -10;
+      $("slider-outer").value = -10;
     }
     updateAll();
   });
@@ -1552,35 +1506,24 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
   $("chk-elec").addEventListener("change", (e) => { state.showElec = e.target.checked; updateAll(); });
   $("chk-loads").addEventListener("change", (e) => { state.showLoads = e.target.checked; updateAll(); });
 
-  $("btn-preset-risk").addEventListener("click", () => {
-    state.outerY = 5;
-    state.metalRemoved = false;
-    state.steelSupport = false;
-    state.boxMoved = false;
-    state.grateCut = false;
-    $("slider-outer").value = 5;
-    $("chk-metal").checked = false;
-    $("chk-steel").checked = false;
-    $("chk-box-moved").checked = false;
-    $("chk-grate").checked = false;
+  function applyPreset(p) {
+    state.outerY = p.outerY;
+    state.metalRemoved = p.metal;
+    state.steelSupport = p.steel;
+    state.boxMoved = p.box;
+    state.grateCut = p.grate;
+    $("slider-outer").value = p.outerY;
+    $("chk-metal").checked = p.metal;
+    $("chk-steel").checked = p.steel;
+    $("chk-box-moved").checked = p.box;
+    $("chk-grate").checked = p.grate;
     updateAll();
-  });
+  }
 
-  $("btn-preset-fix").addEventListener("click", () => {
-    state.outerY = -12;
-    state.metalRemoved = true;
-    state.steelSupport = true;
-    state.boxMoved = true;
-    state.grateCut = true;
-    $("slider-outer").value = -12;
-    $("chk-metal").checked = true;
-    $("chk-steel").checked = true;
-    $("chk-box-moved").checked = true;
-    $("chk-grate").checked = true;
-    updateAll();
-  });
+  $("btn-preset-pragmatic").addEventListener("click", () => applyPreset({ outerY: 0, metal: false, steel: true, box: true, grate: true }));
+  $("btn-preset-max").addEventListener("click", () => applyPreset({ outerY: -10, metal: true, steel: true, box: true, grate: true }));
+  $("btn-preset-risk").addEventListener("click", () => applyPreset({ outerY: 5, metal: false, steel: false, box: false, grate: false }));
 
-  // Language switcher
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.lang = btn.dataset.setLang;
@@ -1590,15 +1533,12 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
     });
   });
 
-  // Tab switcher
   document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeTab = btn.dataset.tab;
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "pane-" + state.activeTab));
-      if (state.activeTab === "three" && window.onThreshold3DVisible) {
-        window.onThreshold3DVisible();
-      }
+      if (state.activeTab === "three" && window.onThreshold3DVisible) window.onThreshold3DVisible();
     });
   });
 
@@ -1609,8 +1549,8 @@ title: "Wintergarten Threshold — 2D/3D Technical Schematic"
       const fb = document.getElementById("three-fallback");
       if (fb) {
         fb.textContent = state.lang === "de"
-          ? "3D-Modul (Three.js CDN) konnte nicht geladen werden — bitte über sunmeet.ca oder lokal mit Internet öffnen. Tab 1 & 2 funktionieren komplett offline."
-          : "3D module (Three.js CDN) could not load — open via sunmeet.ca or with internet access. Tabs 1 & 2 work completely offline.";
+          ? "3D-Modul (Three.js CDN) konnte nicht geladen werden — Tab 1 & 2 funktionieren komplett offline."
+          : "3D module (Three.js CDN) could not load — Tabs 1 & 2 work completely offline.";
       }
     }
   }, 5000);
@@ -1625,10 +1565,10 @@ const stage = document.getElementById("three-stage");
 const fallback = document.getElementById("three-fallback");
 
 try {
-  // Coordinate system in Three.js (Scale: 1 unit = 1 meter, Origin at center of opening X=2.379, floor Z=0):
-  // ThreeX = X_mm / 1000 - 2.379  (Left col negative, Right wall positive)
-  // ThreeY = Z_mm / 1000          (Up)
-  // ThreeZ = Y_tape_mm / 1000     (Negative = Wintergarten outside, Positive = Living Room inside)
+  // Exact 1:1 meters: 1 unit = 1 m
+  // ThreeX: (X_mm - 2379) / 1000   (Left col < -2.379, Right wall > +2.379)
+  // ThreeY: Z_mm / 1000             (Vertical, 0 = OK.F.B. +2.80 m)
+  // ThreeZ: Y_tape_mm / 1000        (Wintergarten < 0, Living room > 0)
   const S = 0.001;
   const cx = (xmm) => (xmm - 2379) * S;
   const cy = (zmm) => zmm * S;
@@ -1651,8 +1591,7 @@ try {
   controls.dampingFactor = 0.08;
   controls.maxPolarAngle = Math.PI * 0.62;
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.74));
   const dirLight = new THREE.DirectionalLight(0xfffdf8, 1.15);
   dirLight.position.set(2.5, 5.5, 4.0);
   dirLight.castShadow = true;
@@ -1676,140 +1615,131 @@ try {
     mesh.castShadow = opts.castShadow ?? true;
     mesh.receiveShadow = opts.receiveShadow ?? true;
     if (opts.edges) {
-      const ed = new THREE.LineSegments(
+      mesh.add(new THREE.LineSegments(
         new THREE.EdgesGeometry(geo),
         new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.45 })
-      );
-      mesh.add(ed);
+      ));
     }
     scene.add(mesh);
     return mesh;
   }
 
-  // 1. Structural Concrete Slab (26 cm: Z = -360..-100) across whole scene
+  // 1. Structural Concrete Slab (26 cm: Z = -360..-100)
   addBox(5.6, 0.26, 1.8, 0x94A3B8, 0, cy(-230), 0.15, { edges: true, roughness: 0.9 });
 
-  // 2. Mortar Bed (X 0..4758, Y 0..80, Z -100..0)
-  addBox(4.758, 0.10, 0.08, 0xBDB8AE, cx(2379), cy(-50), cz(40), { edges: true, roughness: 0.95 });
+  // 2. 6.5 cm Concrete/Mortar Bed (X 0..4758, Y 0..65, Z -100..0)
+  addBox(4.758, 0.10, 0.065, 0xBDB8AE, cx(2379), cy(-50), cz(32.5), { edges: true, roughness: 0.95 });
 
-  // 3. Wintergarten Raised Floor Slab & Tile Step (Z -100..+65, Y -600..-15)
-  addBox(4.95, 0.165, 0.585, 0xD6D1C7, cx(2379), cy(-17.5), cz(-307.5), { roughness: 0.85 });
-  addBox(4.95, 0.014, 0.585, 0x6B7280, cx(2379), cy(58), cz(-307.5), { edges: true, roughness: 0.55 });
+  // 3. Wintergarten Raised Floor Slab & Tile (+5.0 cm: Z -100..+50, Y -600..-15)
+  addBox(4.95, 0.138, 0.585, 0xD6D1C7, cx(2379), cy(-31), cz(-307.5), { roughness: 0.85 });
+  addBox(4.95, 0.012, 0.585, 0x6B7280, cx(2379), cy(44), cz(-307.5), { edges: true, roughness: 0.55 });
 
-  // 4. Living Room Tiles & Screed (Z -100..0)
-  // Center section between trenches (X 180..3458, Y 80..950)
-  addBox(3.278, 0.088, 0.87, 0xD8D2C5, cx(1819), cy(-56), cz(515));
-  addBox(3.278, 0.012, 0.87, 0x3F3F46, cx(1819), cy(-6), cz(515), { edges: true });
-  // Front of right trench (X 3458..4758, Y 215..950)
-  addBox(1.30, 0.088, 0.735, 0xD8D2C5, cx(4108), cy(-56), cz(582.5));
-  addBox(1.30, 0.012, 0.735, 0x3F3F46, cx(4108), cy(-6), cz(582.5), { edges: true });
+  // 4. Living Room Screed & Porcelain Tiles (Z -100..0)
+  // Center section between Left (0..150) & Right (4108..4758) boxes
+  addBox(3.958, 0.088, 0.885, 0xD8D2C5, cx(2129), cy(-56), cz(507.5));
+  addBox(3.958, 0.012, 0.885, 0x3F3F46, cx(2129), cy(-6), cz(507.5), { edges: true });
+  // Front of right 65x15 box (X 4108..4758, Y 215..950)
+  addBox(0.65, 0.088, 0.735, 0xD8D2C5, cx(4433), cy(-56), cz(582.5));
+  addBox(0.65, 0.012, 0.735, 0x3F3F46, cx(4433), cy(-6), cz(582.5), { edges: true });
   // Outer band left of left trench
   addBox(0.28, 0.10, 0.96, 0x3F3F46, cx(-140), cy(-50), cz(470));
+  // Front of left 15x65 box (X 0..150, Y 715..950)
+  addBox(0.15, 0.10, 0.235, 0x3F3F46, cx(75), cy(-50), cz(832.5), { edges: true });
 
-  // 5. Sub-trench insulation layer (Z -100..-55 under right trench)
-  addBox(1.30, 0.045, 0.135, 0xE7DFCE, cx(4108), cy(-77.5), cz(147.5), { edges: true });
+  // 5. Sub-trench insulation void (Z -100..-55 under right 65x15 box)
+  addBox(0.65, 0.045, 0.15, 0xE7DFCE, cx(4433), cy(-77.5), cz(140), { edges: true });
 
-  // Black floor trench walls & thin sheet metal floor (Right parallel trench: X 3458..4758, Y 80..215, Z -55..0)
-  addBox(1.30, 0.004, 0.135, 0x1E293B, cx(4108), cy(-55), cz(147.5), { metalness: 0.5 });
-  addBox(1.30, 0.055, 0.004, 0x1E293B, cx(4108), cy(-27.5), cz(81), { metalness: 0.5 });
-  addBox(1.30, 0.055, 0.004, 0x1E293B, cx(4108), cy(-27.5), cz(214), { metalness: 0.5 });
-  // Right air vent perforated box (far left of right trench) & TV coax block
-  addBox(0.50, 0.04, 0.11, 0x18181B, cx(3760), cy(-33), cz(147.5), { edges: true, metalness: 0.4 });
-  addBox(0.16, 0.032, 0.05, 0x334155, cx(4280), cy(-35), cz(115), { edges: true });
+  // Right 65x15 cm Black Floor Box walls + bottom (X 4108..4758, Y 65..215, Z -55..0)
+  addBox(0.65, 0.004, 0.15, 0x1E293B, cx(4433), cy(-55), cz(140), { metalness: 0.5 });
+  addBox(0.65, 0.055, 0.004, 0x1E293B, cx(4433), cy(-27.5), cz(66), { metalness: 0.5 });
+  addBox(0.65, 0.055, 0.004, 0x1E293B, cx(4433), cy(-27.5), cz(214), { metalness: 0.5 });
+  addBox(0.004, 0.055, 0.15, 0x1E293B, cx(4109), cy(-27.5), cz(140), { metalness: 0.5 });
 
-  // Left perpendicular trench (X 0..180, Y 80..950)
-  addBox(0.18, 0.004, 0.87, 0x1E293B, cx(90), cy(-55), cz(515), { metalness: 0.5 });
-  addBox(0.15, 0.04, 0.25, 0x18181B, cx(90), cy(-33), cz(220), { edges: true, metalness: 0.4 });
+  // Two Blue Ø 75 mm Vertical Ventilation Pipes inside Right 65x15 Box!
+  const pipeMat = new THREE.MeshStandardMaterial({ color: 0x0284C7, roughness: 0.45 });
+  [4175, 4310].forEach((pxPipe) => {
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.0375, 0.0375, 0.045, 20), pipeMat);
+    p.position.set(cx(pxPipe), cy(-32.5), cz(142));
+    scene.add(p);
+  });
 
-  // 6. Left Bronze Column (bestehende Säule) & Right White Wall (15/12/15 cm = 420 mm)
+  // Left 15x65 cm Black Floor Box (X 0..150, Y 65..715, Z -55..0)
+  addBox(0.15, 0.004, 0.65, 0x1E293B, cx(75), cy(-55), cz(390), { metalness: 0.5 });
+  addBox(0.13, 0.04, 0.24, 0x18181B, cx(75), cy(-33), cz(210), { edges: true, metalness: 0.4 });
+
+  // 6. Left Bronze Column & Right White Wall (150/120/150 mm = 420 mm)
   addBox(0.09, 2.42, 0.165, 0x52525B, cx(-45), cy(1210), cz(67.5), { metalness: 0.65, roughness: 0.35, edges: true });
-  // Right wall inner masonry + insulation + outer masonry (cutaway height 1.35 m for clear visibility)
   addBox(0.15, 1.35, 1.25, 0xF1F5F9, cx(4758 + 75), cy(675), cz(125), { edges: true, opacity: 0.88 });
   addBox(0.12, 1.35, 1.25, 0xFDE68A, cx(4758 + 210), cy(675), cz(125), { edges: true, opacity: 0.85 });
   addBox(0.15, 1.35, 1.25, 0xE2E8F0, cx(4758 + 345), cy(675), cz(125), { edges: true, opacity: 0.85 });
-  // Right wall reveal step (20 mm)
   addBox(0.02, 1.35, 0.35, 0xE2E8F0, cx(4748), cy(675), cz(-190), { edges: true, opacity: 0.8 });
-
-  // Ceiling step lintel bar at Z = 2374..2454 above opening
   addBox(4.95, 0.08, 0.35, 0xCBD5E1, cx(2379), cy(2414), cz(-190), { opacity: 0.35, edges: true });
 
-  // 7. Dynamic Components (updated by UI sliders/toggles)
-  // Leftover metal strip on Wintergarten riser (-15..0, Z 0..66)
-  const metalStripMesh = addBox(4.758, 0.068, 0.008, 0x94A3B8, cx(2379), cy(34), cz(-4), { metalness: 0.65, edges: true });
+  // 7. Dynamic Components
+  const metalStripMesh = addBox(4.758, 0.052, 0.008, 0x94A3B8, cx(2379), cy(26), cz(-4), { metalness: 0.65, edges: true });
+  // 75 cm Steel Support Plate resting across 65 cm right box + ends
+  const steelPlateMesh = addBox(0.74, 0.007, 0.16, 0x2D4A3E, cx(4388), cy(3.5), cz(80), { metalness: 0.55, roughness: 0.35, edges: true });
+  // 230V Black/Orange Distribution Box (210 x 50 x 32 mm)
+  const powerBoxMesh = addBox(0.21, 0.032, 0.05, 0xEA580C, cx(4630), cy(-34), cz(185), { edges: true, roughness: 0.4 });
+  // Removable front grate strip
+  const grateMesh = addBox(0.64, 0.007, 0.055, 0x475569, cx(4433), cy(-3.5), cz(185), { metalness: 0.5, edges: true });
+  // Red Reference Line Strip at frame inner edge
+  const redLineMesh = addBox(0.70, 0.003, 0.004, 0xDC2626, cx(4433), cy(1.5), cz(160), { castShadow: false });
 
-  // Steel support plate (6 mm thick on right trench, Z = 0..6, Y = 0..innerY)
-  const steelPlateMesh = addBox(1.30, 0.007, 0.16, 0x2D4A3E, cx(4108), cy(3.5), cz(80), { metalness: 0.55, roughness: 0.35, edges: true });
-
-  // 230V Black Distribution Box + orange loop
-  const powerBoxMesh = addBox(0.22, 0.032, 0.05, 0xEA580C, cx(4570), cy(-34), cz(185), { edges: true, roughness: 0.4 });
-
-  // Cut removable front grate strip
-  const grateMesh = addBox(1.28, 0.008, 0.055, 0x475569, cx(4108), cy(-3), cz(185), { metalness: 0.5, edges: true });
-
-  // Electrical overlay group (blue conduit + corner wire + sub-floor conduits + inner FBH)
+  // Electrical overlay group
   const elecGroup = new THREE.Group();
   scene.add(elecGroup);
-  const addToGroup = (grp, w, h, d, color, x, y, z, o = {}) => {
-    const m = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshStandardMaterial({ color, roughness: 0.4, emissive: o.emissive ?? 0x000000 })
-    );
+  const conduitMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.012, 0.012, 0.15, 12),
+    new THREE.MeshStandardMaterial({ color: 0x2563EB })
+  );
+  conduitMesh.rotation.z = Math.PI / 2;
+  conduitMesh.position.set(cx(4740), cy(40), cz(-12));
+  elecGroup.add(conduitMesh);
+  // Outer E-heating mat & sub-floor conduits
+  const addGrpBox = (grp, w, h, d, color, x, y, z) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.4 }));
     m.position.set(x, y, z);
     grp.add(m);
-    return m;
   };
-  // Blue corrugated conduit cylinder at right corner
-  const conduitGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.16, 12);
-  const conduitMesh = new THREE.Mesh(conduitGeo, new THREE.MeshStandardMaterial({ color: 0x2563EB }));
-  conduitMesh.rotation.z = Math.PI / 2;
-  conduitMesh.position.set(cx(4740), cy(45), cz(-15));
-  elecGroup.add(conduitMesh);
-  // Floor heating mat green plane outside
-  addToGroup(elecGroup, 4.4, 0.004, 0.25, 0x16A34A, cx(2379), cy(52), cz(-190));
-  // Sub-box floor conduits in -55..-100 void
-  addToGroup(elecGroup, 1.30, 0.014, 0.014, 0x1D4ED8, cx(4108), cy(-76), cz(115));
-  addToGroup(elecGroup, 1.30, 0.014, 0.014, 0xEA580C, cx(4108), cy(-76), cz(135));
+  addGrpBox(elecGroup, 4.4, 0.004, 0.25, 0x16A34A, cx(2379), cy(38), cz(-190));
+  addGrpBox(elecGroup, 0.65, 0.012, 0.012, 0x1D4ED8, cx(4433), cy(-76), cz(100));
+  addGrpBox(elecGroup, 0.65, 0.012, 0.012, 0xEA580C, cx(4433), cy(-76), cz(120));
 
   // Loads & inner hydronic heating group
   const loadsGroup = new THREE.Group();
   scene.add(loadsGroup);
-  addToGroup(loadsGroup, 1.30, 0.016, 0.016, 0xDC2626, cx(4108), cy(-65), cz(300));
-  // Roller downward arrow cone + shaft at X=4500
+  addGrpBox(loadsGroup, 0.65, 0.015, 0.015, 0xDC2626, cx(4433), cy(-65), cz(300));
   const arrowGroup = new THREE.Group();
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 10), new THREE.MeshStandardMaterial({ color: 0xDC2626 }));
   shaft.position.y = 0.24;
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.055, 12), new THREE.MeshStandardMaterial({ color: 0xDC2626 }));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.055, 12), new THREE.MeshStandardMaterial({ color: 0xDC2626 }));
   tip.rotation.x = Math.PI;
   tip.position.y = 0.11;
   arrowGroup.add(shaft, tip);
-  arrowGroup.position.set(cx(4500), 0.05, cz(60));
+  arrowGroup.position.set(cx(4495), cy(50), cz(122));
   loadsGroup.add(arrowGroup);
 
-  // Aldura Slide 160 mm Door Frame Group (moves with outerY & steelSupport!)
+  // Aldura Slide 160 mm Door Frame Group
   const doorGroup = new THREE.Group();
   scene.add(doorGroup);
-  // Bottom track sill (4.742 m x 0.062 m x 0.160 m)
-  const sillMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(4.742, 0.062, 0.160),
-    new THREE.MeshStandardMaterial({ color: 0x27272A, metalness: 0.45, roughness: 0.4 })
-  );
-  sillMesh.position.set(0, 0.031, 0.080);
-  sillMesh.castShadow = true;
-  // Side jambs + top rail (transparent glass panels so floor stays visible!)
   const jambMat = new THREE.MeshStandardMaterial({ color: 0x27272A, metalness: 0.45, roughness: 0.4 });
+  const sillOuter = new THREE.Mesh(new THREE.BoxGeometry(4.742, 0.060, 0.078), jambMat);
+  sillOuter.position.set(0, 0.030, 0.039);
+  const sillInner = new THREE.Mesh(new THREE.BoxGeometry(4.742, 0.044, 0.082), jambMat);
+  sillInner.position.set(0, 0.022, 0.119);
   const leftJamb = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.33, 0.160), jambMat);
   leftJamb.position.set(-2.338, 1.22, 0.080);
   const rightJamb = new THREE.Mesh(new THREE.BoxGeometry(0.065, 2.33, 0.160), jambMat);
   rightJamb.position.set(2.338, 1.22, 0.080);
   const topRail = new THREE.Mesh(new THREE.BoxGeometry(4.742, 0.075, 0.160), jambMat);
   topRail.position.set(0, 2.359, 0.080);
-  // Fixed glass panel (outer track: z = 0.040) & Sliding glass panel (inner track: z = 0.120)
   const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xBAE6FD, transparent: true, opacity: 0.28, roughness: 0.1 });
   const glassFest = new THREE.Mesh(new THREE.BoxGeometry(2.31, 2.24, 0.044), glassMat);
   glassFest.position.set(-1.17, 1.18, 0.040);
   const glassSlide = new THREE.Mesh(new THREE.BoxGeometry(2.22, 2.24, 0.044), glassMat);
   glassSlide.position.set(1.14, 1.18, 0.120);
-  doorGroup.add(sillMesh, leftJamb, rightJamb, topRail, glassFest, glassSlide);
+  doorGroup.add(sillOuter, sillInner, leftJamb, rightJamb, topRail, glassFest, glassSlide);
 
   function sync3D(m) {
     const st = window.ThresholdState;
@@ -1819,26 +1749,24 @@ try {
 
     const frameLift = st.steelSupport ? 0.006 : 0;
     doorGroup.position.set(0, frameLift, cz(m.outerY));
-    arrowGroup.position.z = cz(m.outerY + 125);
+    arrowGroup.position.z = cz(m.outerY + 122);
+    redLineMesh.position.z = cz(m.innerY);
 
-    // Update steel support plate length to span 0 .. innerY
     steelPlateMesh.visible = st.steelSupport;
     if (st.steelSupport) {
-      const startY = Math.min(0, m.outerY + 2);
-      const endY = Math.max(80, m.innerY);
+      const startY = Math.min(0, m.outerY);
+      const endY = Math.max(65, m.innerY);
       const depth = (endY - startY) * S;
       steelPlateMesh.scale.z = depth / 0.16;
       steelPlateMesh.position.z = cz(startY + (endY - startY) / 2);
     }
 
-    // Update 230V Box position
     powerBoxMesh.position.z = cz(m.boxPosY + 25);
 
-    // Update cut removable front grate width
-    const showGrate = st.grateCut && m.remaining > 18;
+    const showGrate = st.grateCut && m.remaining > 15;
     grateMesh.visible = showGrate;
     if (showGrate) {
-      const gw = Math.max(12, m.remaining - 6) * S;
+      const gw = Math.max(10, m.remaining - 4) * S;
       grateMesh.scale.z = gw / 0.055;
       grateMesh.position.z = cz(m.innerY + m.remaining / 2);
     }
@@ -1848,17 +1776,16 @@ try {
   sync3D({
     outerY: window.ThresholdState.outerY,
     innerY: window.ThresholdState.outerY + 160,
-    boxPosY: window.ThresholdState.boxMoved ? 160 : 85,
+    boxPosY: window.ThresholdState.boxMoved ? 162 : 71,
     remaining: 215 - (window.ThresholdState.outerY + 160)
   });
 
-  // Camera Presets
   const CAM_PRESETS = {
-    right:    { pos: [2.45, 0.52, 0.72], target: [2.05, -0.02, 0.09] },
-    cutaway:  { pos: [1.35, 0.02, 0.62], target: [2.02, -0.10, 0.08] },
-    overview: { pos: [0.00, 1.55, 3.30], target: [0.00, 0.65, 0.05] },
-    left:     { pos: [-2.15, 0.55, 0.78], target: [-2.28, 0.00, 0.14] },
-    side:     { pos: [1.20, 0.16, 0.09], target: [2.05, 0.02, 0.09] }
+    right:    { pos: [2.38, 0.56, 0.65], target: [2.05, 0.00, 0.10] },
+    cutaway:  { pos: [1.45, 0.06, 0.58], target: [2.02, -0.08, 0.09] },
+    overview: { pos: [0.00, 1.50, 3.25], target: [0.00, 0.65, 0.05] },
+    left:     { pos: [-2.12, 0.62, 0.85], target: [-2.30, 0.00, 0.25] },
+    side:     { pos: [1.18, 0.15, 0.10], target: [2.05, 0.02, 0.10] }
   };
 
   function setCamera(name) {
@@ -1879,11 +1806,7 @@ try {
     renderer.setSize(w, h);
   }
 
-  window.onThreshold3DVisible = () => {
-    requestAnimationFrame(() => {
-      resize3D();
-    });
-  };
+  window.onThreshold3DVisible = () => requestAnimationFrame(resize3D);
   window.addEventListener("resize", () => {
     if (window.ThresholdState.activeTab === "three") resize3D();
   });
