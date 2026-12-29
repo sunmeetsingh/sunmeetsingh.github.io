@@ -28,12 +28,13 @@ living_room:
   - { id: k2_plant_light,  model: k2_plant_light,  type: fixture, label: "Soltech Grove ↑",   w: 12,  d: 46,  x: -30, y: 278, height_cm: 3, elevation_cm: 235, status: planned, render_2d: false }
   - { id: plant_p1_pothos, model: plant_pothos,    type: accent,  label: "P1 Pothos",         w: 18,  d: 18,  x: -33, y: 276, height_cm: 28, elevation_cm: 190, status: purchased, render_2d: false }
   - { id: plant_p2_pothos, model: plant_pothos,    type: accent,  label: "P2 Pothos",         w: 18,  d: 18,  x: -33, y: 310, height_cm: 26, elevation_cm: 190, status: purchased, render_2d: false }
-  - { id: tv_stand,        model: tv_easel,        type: fixture, label: "TV (Eiffel)",       w: 36,  d: 115, x: 4,   y: 290, height_cm: 138, elevation_cm: 0, status: purchased }
-  - { id: santiago_table,  model: santiago_table,  type: table,   label: "Santiago",          w: 68,  d: 125, x: 265, y: 232, height_cm: 39, elevation_cm: 0, status: purchased }
-  - { id: wassily_1,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 315, y: 82,  rotation: 20,  height_cm: 73, elevation_cm: 0, status: purchased }
-  - { id: thonet_b9,       model: thonet_b9,       type: table,   label: "Thonet B9",         w: 45,  d: 65,  x: 246, y: 84,  height_cm: 50.5, elevation_cm: 0, status: purchased }
-  - { id: wassily_2,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 145, y: 98,  rotation: -22, height_cm: 73, elevation_cm: 0, status: purchased }
-  - { id: floor_lamp,      model: floor_lamp,      type: accent,  label: "Lamp",              w: 36,  d: 36,  x: 428, y: 112, height_cm: 185, elevation_cm: 0, status: considering }
+  - { id: tv_stand,        model: tv_easel,        type: fixture, label: "TV + Soundbar",     w: 42,  d: 150, x: 4,   y: 274, height_cm: 158, elevation_cm: 0, status: purchased }
+  - { id: tv_subwoofer,    model: subwoofer,       type: fixture, label: "Sub",               w: 24,  d: 38,  x: 2,   y: 438, height_cm: 38,  elevation_cm: 0, status: purchased }
+  - { id: santiago_table,  model: santiago_table,  type: table,   label: "Santiago",          w: 68,  d: 125, x: 265, y: 232, height_cm: 39,  elevation_cm: 0, status: purchased }
+  - { id: wassily_1,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 276, y: 120, rotation: -32, height_cm: 73, elevation_cm: 0, status: purchased }
+  - { id: thonet_b9,       model: thonet_b9,       type: table,   label: "Thonet B9",         w: 65,  d: 45,  x: 370, y: 118, height_cm: 50.5, elevation_cm: 0, status: purchased }
+  - { id: wassily_2,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 196, y: 165, rotation: -32, height_cm: 73, elevation_cm: 0, status: purchased }
+  - { id: floor_lamp,      model: floor_lamp,      type: accent,  label: "Lamp",              w: 36,  d: 36,  x: 428, y: 62,  height_cm: 185, elevation_cm: 0, status: considering }
   - { id: living_rug,      model: rug,             type: accent,  label: "Wool Rug 300×400",  w: 300, d: 400, x: 155, y: 78,  height_cm: 1, elevation_cm: 0, status: planned, render_2d: false }
 
 wintergarten:

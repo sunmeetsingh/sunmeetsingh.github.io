@@ -359,6 +359,14 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       <div class="preset-grid" id="preset-grid"></div>
     </div>
 
+    <div>
+      <div class="hud-sec-label">View State</div>
+      <div class="seg" id="view-state-seg">
+        <button type="button" id="btn-full-vision" class="active">Full Vision</button>
+        <button type="button" id="btn-actual-today">Actual Today</button>
+      </div>
+    </div>
+
     <div class="slider-row">
       <div class="slider-head">
         <span>Aldura Slide</span>
@@ -368,6 +376,18 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     </div>
 
     <div>
+      <div class="hud-sec-label">Planned / Unbought</div>
+      <div class="toggle-list">
+        <label class="toggle-item"><span>Wool Rugs (300×400 / 220×300)</span><input type="checkbox" id="chk-rugs" checked></label>
+        <label class="toggle-item"><span>Soltech Grove (K2 Light)</span><input type="checkbox" id="chk-grove" checked></label>
+        <label class="toggle-item"><span>Living Floor Lamp</span><input type="checkbox" id="chk-lamp" checked></label>
+        <label class="toggle-item"><span>Wintergarten Slim Oak</span><input type="checkbox" id="chk-wg-upgrade" checked></label>
+        <label class="toggle-item"><span>Bar &amp; Coffee Console</span><input type="checkbox" id="chk-bar" checked></label>
+        <label class="toggle-item"><span>Planned Office &amp; Bedrooms</span><input type="checkbox" id="chk-unbought-rooms" checked></label>
+      </div>
+    </div>
+
+    <div id="dining-base-block">
       <div class="hud-sec-label">Dining Table Base</div>
       <div class="seg" id="dining-base-seg">
         <button type="button" data-base="black" class="active">Open Black</button>
@@ -376,12 +396,11 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     </div>
 
     <div>
-      <div class="hud-sec-label">Scene Layers</div>
+      <div class="hud-sec-label">Scene &amp; Shell</div>
       <div class="toggle-list">
         <label class="toggle-item"><span>242 cm Ceiling Slab</span><input type="checkbox" id="chk-ceiling"></label>
-        <label class="toggle-item"><span>Wool Rugs (300×400 / 220×300)</span><input type="checkbox" id="chk-rugs" checked></label>
-        <label class="toggle-item"><span>Warm Accent Lights</span><input type="checkbox" id="chk-lights" checked></label>
         <label class="toggle-item"><span>Sheer Greige Curtains</span><input type="checkbox" id="chk-curtains" checked></label>
+        <label class="toggle-item"><span>Warm Accent Lights</span><input type="checkbox" id="chk-lights" checked></label>
       </div>
     </div>
   </aside>
@@ -546,6 +565,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     const rugMeshes = [];
     const curtainMeshes = [];
     const accentLights = [];
+    const livingLampGroups = [];
+    const wgUpgradeGroups = [];
+    const barGroups = [];
+    const plannedRoomGroups = [];
+    let groveGroup = null;
+    let ikeaClampGroup = null;
+    let wgExistingGroup = new THREE.Group();
     let ceilingGroup = new THREE.Group();
     let slidingPanelGroup = null;
     let diningLegGroups = { black: [], chrome: [] };
@@ -859,6 +885,15 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       addBox(g, w - 0.02, t, t, 0, h - 0.03, -d/2 + 0.01, MAT.chrome);
       addBox(g, w - 0.02, t, t, 0, h - 0.03,  d/2 - 0.01, MAT.chrome);
       addBox(g, t, t, d - 0.02,  w/2 - 0.01, 0.01, 0, MAT.chrome);
+      // Small conical glass terrarium with cork lid & moss (Dec 2026 actual)
+      const terraGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.095, 0.24, 18), MAT.glass);
+      terraGlass.position.set(0.08, h + 0.12, -0.02); g.add(terraGlass);
+      const terraSoil = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.045, 16), MAT.walnut);
+      terraSoil.position.set(0.08, h + 0.022, -0.02); g.add(terraSoil);
+      const terraMoss = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), MAT.plant);
+      terraMoss.scale.set(1.1, 0.55, 1.0); terraMoss.position.set(0.08, h + 0.065, -0.02); g.add(terraMoss);
+      const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.041, 0.037, 0.032, 16), MAT.oak);
+      cork.position.set(0.08, h + 0.245, -0.02); g.add(cork);
     }
 
     function buildK2(g, item) {
@@ -900,20 +935,90 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       vase.position.set(0, walnut/100 + 0.108, b2Start + 0.62); g.add(vase);
       // Vinyl LP block on lower 90 cm shelf (40 cm)
       addBox(g, 0.30, 0.32, 0.38, 0, 0.40 + 0.17, b2Start + 0.26, MAT.appliance);
-      // No-drill 20x20 mm top aluminum rail + Soltech Grove bar
-      addBox(g, 0.02, 0.02, totalZ, 0, 2.35, 0, MAT.blackMetal);
-      const bar = addBox(g, 0.045, 0.025, 0.46, 0.02, 2.325, ttZ, MAT.blackMetal);
+      // No-drill 20x20 mm top aluminum rail + Soltech Grove bar (planned toggleable group)
+      groveGroup = new THREE.Group();
+      addBox(groveGroup, 0.02, 0.02, totalZ, 0, 2.35, 0, MAT.blackMetal);
+      addBox(groveGroup, 0.045, 0.025, 0.46, 0.02, 2.325, ttZ, MAT.blackMetal);
       const emit = new THREE.Mesh(
         new THREE.BoxGeometry(0.032, 0.008, 0.44),
         new THREE.MeshBasicMaterial({ color: 0xffe2a0 })
       );
       emit.position.set(0.02, 2.31, ttZ);
-      g.add(emit);
-      void bar;
+      groveGroup.add(emit);
       const groveLight = new THREE.PointLight(0xffdf9e, 1.5, 3.2, 2);
       groveLight.position.set(0.02, 2.26, ttZ);
-      g.add(groveLight);
+      groveGroup.add(groveLight);
       accentLights.push(groveLight);
+      g.add(groveGroup);
+
+      // Temporary black IKEA gooseneck clamp lamp (shown when Soltech Grove checkbox is OFF)
+      ikeaClampGroup = new THREE.Group();
+      const clampZ = zStart + u + bays[0]/100 + u/2;
+      addBox(ikeaClampGroup, 0.045, 0.06, 0.045, 0, 2.16, clampZ, MAT.blackMetal);
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.24, 8), MAT.blackMetal);
+      neck.position.set(0, 2.25, clampZ - 0.08); neck.rotation.x = 0.72; ikeaClampGroup.add(neck);
+      const head = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.024, 0.05, 12), MAT.blackMetal);
+      head.position.set(0, 2.28, clampZ - 0.17); head.rotation.x = 0.5; ikeaClampGroup.add(head);
+      const ikeaBulb = new THREE.Mesh(new THREE.SphereGeometry(0.016, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffe8b5 }));
+      ikeaBulb.position.set(0, 2.26, clampZ - 0.185); ikeaClampGroup.add(ikeaBulb);
+      const ikeaLight = new THREE.PointLight(0xffdfa0, 1.1, 2.4, 2);
+      ikeaLight.position.set(0, 2.22, clampZ - 0.20); ikeaClampGroup.add(ikeaLight);
+      accentLights.push(ikeaLight);
+      ikeaClampGroup.visible = false;
+      g.add(ikeaClampGroup);
+    }
+
+    function buildWintergartenExisting() {
+      // Actual current chunky dark wood dining table + 4 black/chrome chairs + white 3-spot track (Photos 1 & 5)
+      wgExistingGroup = new THREE.Group();
+      wgExistingGroup.visible = false;
+      const cx = 7.45 + 1.38 + 0.925;
+      const cz = 11.933 + 0.82 + 0.45;
+      const darkWood = new THREE.MeshStandardMaterial({ color: 0x5c3e2a, roughness: 0.58 });
+      const tg = new THREE.Group();
+      tg.position.set(cx, 0, cz);
+      // Thick top + apron + chunky square legs
+      addBox(tg, 1.85, 0.04, 0.90, 0, 0.74, 0, darkWood);
+      addBox(tg, 1.65, 0.07, 0.72, 0, 0.69, 0, darkWood);
+      for (const sx of [-0.82, 0.82]) {
+        for (const sz of [-0.36, 0.36]) {
+          addBox(tg, 0.085, 0.72, 0.085, sx, 0.36, sz, darkWood);
+        }
+      }
+      wgExistingGroup.add(tg);
+      tagPickable(tg, {
+        room: 'WINTERGARTEN',
+        title: 'Current Dining Table (Existing)',
+        dims: '185 × 90 × 76 cm · dark chunky wood',
+        status: 'ACTUAL TODAY',
+        badge: 'b-purchased'
+      });
+      // 4 existing black moulded chairs on slim chrome legs
+      const chairPos = [
+        [cx - 0.38, cz - 0.58, false], [cx + 0.38, cz - 0.58, false],
+        [cx - 0.38, cz + 0.58, true],  [cx + 0.38, cz + 0.58, true],
+      ];
+      for (const [qx, qz, faceNorth] of chairPos) {
+        const cg = new THREE.Group();
+        cg.position.set(qx, 0, qz);
+        addBox(cg, 0.44, 0.03, 0.42, 0, 0.45, 0, MAT.leather);
+        addBox(cg, 0.44, 0.32, 0.03, 0, 0.64, faceNorth ? 0.19 : -0.19, MAT.leather);
+        for (const sx of [-0.19, 0.19]) {
+          for (const sz of [-0.18, 0.18]) {
+            addBox(cg, 0.016, 0.45, 0.016, sx, 0.225, sz, MAT.chrome);
+          }
+        }
+        wgExistingGroup.add(cg);
+      }
+      // White ceiling 3-spot track light (visible in Photos 1 & 5)
+      addBox(wgExistingGroup, 0.62, 0.04, 0.08, cx, 2.35, cz - 0.08, MAT.cabinetWhite, false);
+      for (const ox of [-0.22, 0, 0.22]) {
+        const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.09, 10), MAT.cabinetWhite);
+        sp.position.set(cx + ox, 2.29, cz - 0.08);
+        sp.rotation.z = ox * 1.4;
+        wgExistingGroup.add(sp);
+      }
+      scene.add(wgExistingGroup);
     }
 
     function buildFurniture(layout, furniture) {
@@ -957,6 +1062,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             ped.scale.set(1, 1, 1.55); ped.position.y = (ih - 0.025) / 2; ped.castShadow = true; g.add(ped);
             const top = new THREE.Mesh(new THREE.CylinderGeometry(iw / 2, iw / 2, 0.028, 32), MAT.ceramic);
             top.scale.set(1, 1, id / iw); top.position.y = ih - 0.014; top.castShadow = true; top.receiveShadow = true; g.add(top);
+            // Slim black cordless table lamp + coffee-table book (Dec 2026 actual)
+            addBox(g, 0.20, 0.022, 0.26, -0.08, ih + 0.011, 0.16, MAT.taupe);
+            addBox(g, 0.08, 0.01, 0.08, 0.06, ih + 0.005, -0.08, MAT.blackMetal);
+            const lStem = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.25, 8), MAT.blackMetal);
+            lStem.position.set(0.06, ih + 0.13, -0.08); g.add(lStem);
+            const lShade = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.056, 0.085, 14), MAT.blackMetal);
+            lShade.position.set(0.06, ih + 0.265, -0.08); g.add(lShade);
           } else if (model === 'wassily' || item.id === 'wassily_1' || item.id === 'wassily_2') {
             buildWassily(g);
           } else if (model === 'thonet_b9') {
@@ -964,11 +1076,24 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           } else if (model === 'k2' || model === 'k2_shelves') {
             buildK2(g, item);
           } else if (model === 'tv_easel' || model === 'tv_stand') {
-            // FITUEYES Eiffel tripod + slim matte screen facing +X
-            addBox(g, 0.035, 1.18, 0.035, 0, 0.59, -0.26, MAT.blackMetal);
-            addBox(g, 0.035, 1.18, 0.035, 0, 0.59,  0.26, MAT.blackMetal);
-            addBox(g, 0.30, 0.025, 0.62, 0, 0.34, 0, MAT.oak);
-            addBox(g, 0.04, 0.72, id + 0.08, 0.08, 0.98, 0, MAT.leather);
+            // Real FITUEYES central wood-slatted column stand + soundbar shelf + large OLED screen (Photos 7 & 8)
+            addBox(g, 0.42, 0.025, 0.72, 0, 0.0125, 0, MAT.blackMetal);
+            addBox(g, 0.12, 1.05, 0.24, -0.05, 0.54, 0, MAT.blackMetal);
+            // Vertical light-oak slatted panel on front (+X) of central column
+            for (let s = -0.095; s <= 0.095; s += 0.038) {
+              addBox(g, 0.018, 0.54, 0.024, 0.015, 0.29, s, MAT.oak);
+            }
+            // Soundbar shelf + soundbar facing east (+X)
+            addBox(g, 0.18, 0.018, 0.56, 0.09, 0.52, 0, MAT.blackMetal);
+            addBox(g, 0.11, 0.065, 0.94, 0.12, 0.56, 0, MAT.appliance);
+            // Large slim OLED TV screen (bottom 68 cm, top 158 cm)
+            addBox(g, 0.035, 0.90, id, 0.06, 1.13, 0, MAT.leather);
+          } else if (model === 'subwoofer') {
+            addBox(g, iw, ih, id, 0, ih / 2, 0, MAT.leather);
+            const drv = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.01, 18), MAT.appliance);
+            drv.rotation.z = Math.PI / 2;
+            drv.position.set(iw / 2 + 0.002, ih * 0.48, 0);
+            g.add(drv);
           } else if (model === 'floor_lamp') {
             const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 1.55, 10), MAT.chrome);
             st.position.y = 0.775; g.add(st);
@@ -978,6 +1103,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             globe.position.y = 1.66; g.add(globe);
             const fl = new THREE.PointLight(0xffdfb0, 1.4, 5, 2);
             fl.position.y = 1.66; g.add(fl); accentLights.push(fl);
+            livingLampGroups.push(g);
           } else if (model === 'dining_table') {
             const topH = (item.top_thickness_cm || 2.1) / 100;
             addBox(g, iw, topH, id, 0, ih - topH/2, 0, MAT.oak);
@@ -1054,6 +1180,19 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             addBox(g, iw, ih, id, 0, ih/2, 0, item.type === 'storage' ? MAT.taupe : MAT.wall);
           }
 
+          // Register unbought/planned toggle groups cleanly
+          if (model === 'dining_table' || model === 'dining_chair' || model === 'linear_pendant' || model === 'pendant') {
+            wgUpgradeGroups.push(g);
+          } else if (model === 'wine_cooler' || model === 'bar_console' || model === 'bar_upper') {
+            barGroups.push(g);
+          } else if (
+            (roomKey === 'home_office' || roomKey === 'master_bedroom' || roomKey === 'guest_bedroom') &&
+            item.status !== 'purchased' &&
+            item.id !== 'wardrobe'
+          ) {
+            plannedRoomGroups.push(g);
+          }
+
           tagPickable(g, {
             room: roomKey.replace(/_/g, ' ').toUpperCase(),
             title: item.label || item.id.replace(/_/g, ' '),
@@ -1063,6 +1202,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           });
         }
       }
+      buildWintergartenExisting();
     }
 
     // Smooth camera lerp
@@ -1121,10 +1261,56 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       if (slidingPanelGroup) slidingPanelGroup.position.x = (v / 100) * 2.18;
     });
 
+    function applyToggleStates() {
+      const showRugs = document.getElementById('chk-rugs').checked;
+      const showGrove = document.getElementById('chk-grove').checked;
+      const showLamp = document.getElementById('chk-lamp').checked;
+      const showWgUpgrade = document.getElementById('chk-wg-upgrade').checked;
+      const showBar = document.getElementById('chk-bar').checked;
+      const showRooms = document.getElementById('chk-unbought-rooms').checked;
+      const showCurtains = document.getElementById('chk-curtains').checked;
+      const showLights = document.getElementById('chk-lights').checked;
+
+      rugMeshes.forEach(m => { m.visible = showRugs; });
+      if (groveGroup) groveGroup.visible = showGrove;
+      if (ikeaClampGroup) ikeaClampGroup.visible = !showGrove;
+      livingLampGroups.forEach(g => { g.visible = showLamp; });
+      wgUpgradeGroups.forEach(g => { g.visible = showWgUpgrade; });
+      wgExistingGroup.visible = !showWgUpgrade;
+      barGroups.forEach(g => { g.visible = showBar; });
+      plannedRoomGroups.forEach(g => { g.visible = showRooms; });
+      curtainMeshes.forEach(m => { m.visible = showCurtains; });
+      accentLights.forEach(l => { l.visible = showLights; });
+
+      const baseBlock = document.getElementById('dining-base-block');
+      if (baseBlock) {
+        baseBlock.style.opacity = showWgUpgrade ? '1' : '0.4';
+        baseBlock.style.pointerEvents = showWgUpgrade ? 'auto' : 'none';
+      }
+
+      const allOn = showRugs && showGrove && showLamp && showWgUpgrade && showBar && showRooms;
+      const allOff = !showRugs && !showGrove && !showLamp && !showWgUpgrade && !showBar && !showRooms;
+      document.getElementById('btn-full-vision').classList.toggle('active', allOn);
+      document.getElementById('btn-actual-today').classList.toggle('active', allOff);
+    }
+
+    ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms', 'chk-curtains', 'chk-lights'].forEach(id => {
+      document.getElementById(id).addEventListener('change', applyToggleStates);
+    });
     document.getElementById('chk-ceiling').addEventListener('change', e => { ceilingGroup.visible = e.target.checked; });
-    document.getElementById('chk-rugs').addEventListener('change', e => { rugMeshes.forEach(m => m.visible = e.target.checked); });
-    document.getElementById('chk-curtains').addEventListener('change', e => { curtainMeshes.forEach(m => m.visible = e.target.checked); });
-    document.getElementById('chk-lights').addEventListener('change', e => { accentLights.forEach(l => l.visible = e.target.checked); });
+
+    document.getElementById('btn-full-vision').addEventListener('click', () => {
+      ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms'].forEach(id => {
+        document.getElementById(id).checked = true;
+      });
+      applyToggleStates();
+    });
+    document.getElementById('btn-actual-today').addEventListener('click', () => {
+      ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms'].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      applyToggleStates();
+    });
 
     document.querySelectorAll('#dining-base-seg button').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1167,6 +1353,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       const H = ((layout.meta && layout.meta.ceiling_cm) || 242) / 100;
       buildShell(H);
       buildFurniture(layout, furniture);
+      applyToggleStates();
 
       const presets = [
         { id: 'dollhouse', label: 'Dollhouse', pos: [17.8, 12.2, 17.5], target: [7.6, 0.8, 8.8], fov: 44, ceiling: false },

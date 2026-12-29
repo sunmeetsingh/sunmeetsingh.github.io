@@ -51,11 +51,13 @@
 <rect x="136.2" y="103.0" width="31.5" height="363.0" fill="#EAE6DF" stroke="#ACA498" stroke-width="0.9" stroke-dasharray="3 2"/>
 <text x="152.0" y="448.0" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#7C756C" text-anchor="middle">Ø210</text>
 <text x="152.0" y="458.0" font-family="'JetBrains Mono', monospace" font-size="7" fill="#928B80" text-anchor="middle">col (back)</text>
-<g opacity="0.32">
-<rect x="344.5" y="278.5" width="172.5" height="93.0" rx="2" fill="#2A2B2E" stroke="#18181A" stroke-width="1.1" stroke-dasharray="4 3"/>
-<line x1="372.5" y1="371.5" x2="356.5" y2="466.0" stroke="#18181A" stroke-width="1.6" stroke-dasharray="4 2"/>
-<line x1="489.0" y1="371.5" x2="505.0" y2="466.0" stroke="#18181A" stroke-width="1.6" stroke-dasharray="4 2"/>
-<text x="430.8" y="296.5" font-family="'JetBrains Mono', monospace" font-size="8" fill="#FFFFFF" text-anchor="middle">FITUEYES TV (salon side)</text>
+<g opacity="0.34">
+<rect x="320.5" y="229.0" width="225.0" height="135.0" rx="2" fill="#2A2B2E" stroke="#18181A" stroke-width="1.1" stroke-dasharray="4 3"/>
+<rect x="363.2" y="373.0" width="139.5" height="9" rx="1" fill="#323437" stroke="#18181A" stroke-width="0.9" stroke-dasharray="3 2"/>
+<rect x="415.0" y="364.0" width="36" height="98.0" fill="#A68259" fill-opacity="0.45" stroke="#18181A" stroke-width="0.9" stroke-dasharray="3 2"/>
+<rect x="379.0" y="462.0" width="108" height="4" fill="#18181A"/>
+<rect x="566.5" y="409.0" width="57.0" height="57.0" rx="1.5" fill="#1F2022" stroke="#0F1012" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="433.0" y="247.0" font-family="'JetBrains Mono', monospace" font-size="7.8" fill="#FFFFFF" text-anchor="middle">OLED TV + Soundbar (salon side)</text>
 </g>
 <polygon points="331.2,119.5 392.2,119.5 414.0,179.4 309.5,179.4" fill="url(#warm-beam)"/>
 <rect x="301.0" y="103.0" width="4.5" height="363.0" fill="#1D1D1F" stroke="#0F0F10" stroke-width="0.6"/>

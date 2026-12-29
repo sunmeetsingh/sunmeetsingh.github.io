@@ -1138,8 +1138,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         <div class="canvas-card">
           <div class="controls-bar">
             <div class="seg-group" role="tablist" aria-label="Wassily chair layout options">
-              <button class="seg-btn active" data-layout="paired" type="button">Option A · Paired Salon Wing</button>
-              <button class="seg-btn" data-layout="flanking" type="button">Option B · L-Angle Open</button>
+              <button class="seg-btn active" data-layout="paired" type="button">Option A · Actual Setup</button>
+              <button class="seg-btn" data-layout="flanking" type="button">Option B · Alt Spread Wing</button>
             </div>
             <button class="toggle-pill" id="arco-toggle" type="button" aria-pressed="false">
               <span class="dot dot-ordered"></span>Arco Reference (Tight at 242 cm)
@@ -1151,7 +1151,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
           </div>
 
           <div class="canvas-note">
-            <span id="salon-layout-caption">Option A: Both Wassily chairs pair with the side table along the open kitchen side next to the sofa, leaving the wintergarten sliding threshold and TV corridor path completely clear.</span>
+            <span id="salon-layout-caption">Option A (Actual Setup): Thonet B9 sits beside the Salamanca north armrest &amp; balcony column; both Wassily chairs pair tightly at -32° facing the Santiago table, with the FITUEYES OLED TV + soundbar + subwoofer along K2.</span>
             <span style="font-family:var(--mono); font-size:0.68rem;">Click expand icon for full view</span>
           </div>
         </div>
@@ -1171,8 +1171,16 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
               <li><strong>2× Knoll Wassily (Breuer, 1925)</strong><span>Chrome steel · black leather</span></li>
               <li><strong>Thonet B9 Side Table (Breuer)</strong><span>Chrome steel · white top, 65×45 cm</span></li>
               <li><strong>Kriptonite K2 Shelving</strong><span>174×36×242 cm · 75+90 bays · 4 shelves w/ Walnut</span></li>
-              <li><strong>FITUEYES Eiffel TV Stand</strong><span>Matte black &amp; wood easel</span></li>
+              <li><strong>FITUEYES TV Stand + Soundbar</strong><span>Wood-slat column · OLED · subwoofer by pillar</span></li>
             </ul>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+              <div class="k2-photo-card" style="margin:0;" data-zoom-src="/design/photos/living_wassily_b9.jpg" data-zoom-title="Actual Salon — Wassily Pair &amp; Thonet B9 (Dec 2026)">
+                <img src="/design/photos/living_wassily_b9.jpg" alt="Parallel Knoll Wassily chairs beside Thonet B9 glass terrarium and Salamanca sofa" loading="lazy">
+              </div>
+              <div class="k2-photo-card" style="margin:0;" data-zoom-src="/design/photos/living_tv_k2.jpg" data-zoom-title="Actual Salon — FITUEYES TV, Soundbar &amp; K2 (Dec 2026)">
+                <img src="/design/photos/living_tv_k2.jpg" alt="FITUEYES wood-slatted TV column stand with OLED screen, soundbar, subwoofer, and Kriptonite K2 shelving" loading="lazy">
+              </div>
+            </div>
           </div>
 
           <div class="card">
@@ -2132,8 +2140,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         pad: 76
       });
       var label = salonState.mode === 'flanking'
-        ? 'Living Salon — Option B (L-Angle Open)'
-        : 'Living Salon — Option A (Paired Salon Wing)';
+        ? 'Living Salon — Option B (Alt Spread Wing)'
+        : 'Living Salon — Option A (Actual Setup)';
       bindExpand(salonCanvas, label);
     }
 
@@ -2147,8 +2155,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         btn.classList.add('active');
         if (capEl) {
           capEl.textContent = salonState.mode === 'flanking'
-            ? 'Option B: Second Wassily angles into the open room facing the sofa, keeping both the K2/TV corridor path and wintergarten slider completely clear.'
-            : 'Option A: Both Wassily chairs pair with the side table along the open kitchen side next to the sofa, leaving the wintergarten sliding threshold and TV corridor path completely clear.';
+            ? 'Option B: Wassily chairs spread wider around the B9 table with the second chair angled toward the sofa for comparison.'
+            : 'Option A (Actual Setup): Thonet B9 sits beside the Salamanca north armrest & balcony column; both Wassily chairs pair tightly at -32° facing the Santiago table, with the FITUEYES OLED TV + soundbar + subwoofer along K2.';
         }
         renderSalonInteractive();
       });
