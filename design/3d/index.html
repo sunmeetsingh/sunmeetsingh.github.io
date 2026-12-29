@@ -7,7 +7,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Zwyssigstrasse 11 — Interactive 3D Apartment Shell</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,6 +133,8 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       inset: 52px 0 0 0;
       width: 100%;
       height: calc(100vh - 52px);
+      height: calc(100dvh - 52px);
+      touch-action: none;
       background: var(--bg);
     }
 
@@ -315,17 +317,193 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       pointer-events: none;
     }
 
+    .insp-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .insp-close {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--ink-2);
+      font-size: 0.9rem;
+      line-height: 1;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sheet-backdrop,
+    .sheet-head,
+    .mobile-dock {
+      display: none;
+    }
+    .dock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--forest);
+      flex-shrink: 0;
+    }
+
     @media (max-width: 720px) {
-      .tag, .hint-bar { display: none; }
+      .topbar { padding: 0 12px; gap: 10px; }
+      .title-sub, .tag, .hint-bar, .hud-presets-sec { display: none; }
       .hud-left {
+        position: fixed;
         top: auto;
-        bottom: 12px;
-        left: 12px;
-        right: 12px;
-        width: auto;
-        max-height: 36vh;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 66dvh;
+        border-radius: 16px 16px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 8px 16px calc(18px + env(safe-area-inset-bottom));
+        z-index: 45;
+        transform: translateY(106%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      .inspector { top: 64px; bottom: auto; right: 12px; left: 12px; max-width: none; }
+      .hud-left.sheet-open { transform: translateY(0); }
+      .sheet-backdrop.sheet-open {
+        display: block;
+        position: fixed;
+        inset: 52px 0 0 0;
+        z-index: 42;
+        background: rgba(0, 0, 0, 0.34);
+      }
+      .sheet-head {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .sheet-grab {
+        width: 36px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border);
+        margin: 0 auto;
+      }
+      .sheet-head-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sheet-title {
+        font-family: var(--serif);
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .sheet-done {
+        border: 1px solid var(--border);
+        background: var(--surface-solid);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 4px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .mobile-dock {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 32;
+        pointer-events: none;
+      }
+      .mobile-presets {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 1px;
+        pointer-events: auto;
+      }
+      .mobile-presets::-webkit-scrollbar { display: none; }
+      .mobile-preset-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border-radius: 999px;
+        padding: 6px 11px;
+        font-family: var(--sans);
+        font-size: 0.72rem;
+        font-weight: 500;
+        background: var(--surface);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        color: var(--ink-2);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+        cursor: pointer;
+      }
+      .mobile-preset-pill.active {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .mobile-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        pointer-events: auto;
+      }
+      .dock-btn {
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 0.75rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+      }
+      .dock-btn-primary {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .inspector {
+        top: 60px;
+        bottom: auto;
+        left: 10px;
+        right: 10px;
+        min-width: 0;
+        max-width: none;
+        padding: 10px 12px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      .inspector.mobile-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .insp-close { display: inline-flex; }
     }
   </style>
 </head>
@@ -333,7 +511,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
   <header class="topbar">
     <div class="brand-group">
       <a href="/design/" class="back-link">← Monograph</a>
-      <span class="title">Zwyssigstrasse 11 — 3D Apartment Shell</span>
+      <span class="title">Zwyssigstrasse 11<span class="title-sub"> — 3D Apartment Shell</span></span>
       <span class="tag">1. OG · 242 cm Ceiling · YAML-Driven Three.js 0.170</span>
     </div>
     <button class="theme-btn" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
@@ -353,8 +531,18 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
   <div id="viewport"></div>
 
-  <aside class="hud-left" aria-label="3D viewer controls">
-    <div>
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+  <aside class="hud-left" id="hud-sheet" aria-label="3D viewer controls">
+    <div class="sheet-head">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <div class="sheet-head-row">
+        <span class="sheet-title">Scene Controls</span>
+        <button type="button" class="sheet-done" id="btn-sheet-close">Done</button>
+      </div>
+    </div>
+
+    <div class="hud-presets-sec">
       <div class="hud-sec-label">Camera Presets</div>
       <div class="preset-grid" id="preset-grid"></div>
     </div>
@@ -405,12 +593,28 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     </div>
   </aside>
 
+  <div class="mobile-dock" id="mobile-dock" aria-label="Mobile quick controls">
+    <div class="mobile-presets" id="mobile-preset-strip"></div>
+    <div class="mobile-bar">
+      <button type="button" class="dock-btn" id="btn-mobile-vision">
+        <span class="dock-dot" id="mobile-vision-dot"></span>
+        <span id="mobile-vision-label">Full Vision</span>
+      </button>
+      <button type="button" class="dock-btn dock-btn-primary" id="btn-mobile-sheet" aria-expanded="false">
+        <span id="mobile-controls-label">Controls</span>
+      </button>
+    </div>
+  </div>
+
   <div class="hint-bar">Drag to orbit · Scroll to zoom · Right-drag to pan · Click any piece to inspect</div>
 
   <div class="inspector" id="inspector">
     <div class="insp-kicker">
       <span id="insp-room">APARTMENT SHELL</span>
-      <span class="badge b-purchased" id="insp-badge">Interactive</span>
+      <span class="insp-right">
+        <span class="badge b-purchased" id="insp-badge">Interactive</span>
+        <button type="button" class="insp-close" id="insp-close" aria-label="Close inspector">×</button>
+      </span>
     </div>
     <div class="insp-title" id="insp-title">Click a piece to inspect</div>
     <div class="insp-meta" id="insp-meta">Powered directly by /design/layout.yml &amp; /design/furniture.yml</div>
@@ -434,7 +638,16 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     const getBgColor = () => root.getAttribute('data-theme') === 'dark' ? 0x121211 : 0xECE8E1;
     scene.background = new THREE.Color(getBgColor());
 
-    const camera = new THREE.PerspectiveCamera(45, viewport.clientWidth / (viewport.clientHeight || 600), 0.08, 60);
+    let currentBaseFov = 44;
+    function getEffectiveFov(baseFov) {
+      const aspect = viewport.clientWidth / (viewport.clientHeight || 600);
+      if (aspect < 0.85) return Math.min(72, baseFov + Math.round((0.85 - aspect) * 32));
+      return baseFov;
+    }
+
+    const camera = new THREE.PerspectiveCamera(44, viewport.clientWidth / (viewport.clientHeight || 600), 0.08, 60);
+    camera.fov = getEffectiveFov(currentBaseFov);
+    camera.updateProjectionMatrix();
     camera.position.set(17.5, 11.8, 17.2);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -2023,10 +2236,16 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     let camLerp = null;
     controls.addEventListener('start', () => { camLerp = null; });
 
-    function goToPreset(p, btn) {
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      camera.fov = p.fov || 45;
+    function goToPreset(p) {
+      document.querySelectorAll('.preset-btn, .mobile-preset-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.presetId === p.id);
+      });
+      const activePill = document.querySelector(`.mobile-preset-pill[data-preset-id="${p.id}"]`);
+      if (activePill && activePill.scrollIntoView) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      currentBaseFov = p.fov || 45;
+      camera.fov = getEffectiveFov(currentBaseFov);
       camera.updateProjectionMatrix();
       ceilingGroup.visible = !!p.ceiling;
       document.getElementById('chk-ceiling').checked = !!p.ceiling;
@@ -2037,6 +2256,10 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     }
 
     // Raycast click inspector
+    const inspectorEl = document.getElementById('inspector');
+    document.getElementById('insp-close').addEventListener('click', () => {
+      inspectorEl.classList.remove('mobile-open');
+    });
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let downPt = null;
@@ -2057,7 +2280,10 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           const b = document.getElementById('insp-badge');
           b.textContent = info.status;
           b.className = 'badge ' + info.badge;
+          inspectorEl.classList.add('mobile-open');
         }
+      } else {
+        inspectorEl.classList.remove('mobile-open');
       }
     });
 
@@ -2102,11 +2328,39 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         baseBlock.style.pointerEvents = showWgUpgrade ? 'auto' : 'none';
       }
 
-      const allOn = showRugs && showGrove && showLamp && showWgUpgrade && showBar && showRooms;
-      const allOff = !showRugs && !showGrove && !showLamp && !showWgUpgrade && !showBar && !showRooms;
+      const states = [showRugs, showGrove, showLamp, showWgUpgrade, showBar, showRooms];
+      const onCount = states.filter(Boolean).length;
+      const allOn = onCount === states.length;
+      const allOff = onCount === 0;
       document.getElementById('btn-full-vision').classList.toggle('active', allOn);
       document.getElementById('btn-actual-today').classList.toggle('active', allOff);
+
+      const mLabel = document.getElementById('mobile-vision-label');
+      const mDot = document.getElementById('mobile-vision-dot');
+      const mCtrl = document.getElementById('mobile-controls-label');
+      if (mLabel) mLabel.textContent = allOn ? 'Full Vision' : allOff ? 'Actual Today' : `Custom (${onCount}/6)`;
+      if (mDot) mDot.style.background = allOn ? 'var(--forest)' : allOff ? 'var(--ink-3)' : 'var(--brass)';
+      if (mCtrl) mCtrl.textContent = allOn ? 'Controls' : `Controls (${onCount}/6)`;
     }
+
+    const hudSheet = document.getElementById('hud-sheet');
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const btnMobileSheet = document.getElementById('btn-mobile-sheet');
+    function setSheetOpen(open) {
+      hudSheet.classList.toggle('sheet-open', open);
+      sheetBackdrop.classList.toggle('sheet-open', open);
+      btnMobileSheet.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btnMobileSheet.addEventListener('click', () => setSheetOpen(!hudSheet.classList.contains('sheet-open')));
+    document.getElementById('btn-sheet-close').addEventListener('click', () => setSheetOpen(false));
+    sheetBackdrop.addEventListener('click', () => setSheetOpen(false));
+
+    document.getElementById('btn-mobile-vision').addEventListener('click', () => {
+      const ids = ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms'];
+      const allOn = ids.every(id => document.getElementById(id).checked);
+      ids.forEach(id => { document.getElementById(id).checked = !allOn; });
+      applyToggleStates();
+    });
 
     ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms', 'chk-curtains', 'chk-lights'].forEach(id => {
       document.getElementById(id).addEventListener('change', applyToggleStates);
@@ -2138,6 +2392,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
     window.addEventListener('resize', () => {
       camera.aspect = viewport.clientWidth / (viewport.clientHeight || 600);
+      camera.fov = getEffectiveFov(currentBaseFov);
       camera.updateProjectionMatrix();
       renderer.setSize(viewport.clientWidth, viewport.clientHeight);
     });
@@ -2175,13 +2430,23 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         ...((layout.camera_angles || []).filter(a => a.id !== 'A8'))
       ];
       const grid = document.getElementById('preset-grid');
+      const mobileStrip = document.getElementById('mobile-preset-strip');
       presets.forEach((p, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'preset-btn' + (idx === 0 ? ' active' : '');
+        btn.dataset.presetId = p.id;
         btn.textContent = p.label;
-        btn.addEventListener('click', () => goToPreset(p, btn));
+        btn.addEventListener('click', () => goToPreset(p));
         grid.appendChild(btn);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'mobile-preset-pill' + (idx === 0 ? ' active' : '');
+        pill.dataset.presetId = p.id;
+        pill.textContent = p.label;
+        pill.addEventListener('click', () => goToPreset(p));
+        mobileStrip.appendChild(pill);
       });
       loadingEl.classList.add('hidden');
     } catch (err) {
