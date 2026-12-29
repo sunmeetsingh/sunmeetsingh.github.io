@@ -1026,9 +1026,9 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
       // Apartment main slab (minus stairwell cutout)
       const floorLeft = addBox(shell, 6.47, 0.14, 12.12, 0.93 + 6.47/2, -0.07, 0.93 + 12.12/2, MAT.floor, false, true);
-      const floorEast = addBox(shell, 4.82, 0.14, 7.82, 7.40 + 4.82/2, -0.07, 4.08 + 7.82/2, MAT.floor, false, true);
+      const floorEast = addBox(shell, 4.82, 0.14, 8.34, 7.40 + 4.82/2, -0.07, 3.56 + 8.34/2, MAT.floor, false, true);
       const floorWG = addBox(shell, 6.35, 0.14, 2.58, 7.45 + 6.35/2, -0.07, 11.85 + 2.58/2, MAT.floor, false, true);
-      const floorBalkon = addBox(shell, 1.58, 0.14, 7.72, 12.22 + 1.58/2, -0.09, 4.13 + 7.72/2, MAT.balkonFloor, false, true);
+      const floorBalkon = addBox(shell, 1.58, 0.14, 8.24, 12.22 + 1.58/2, -0.09, 3.61 + 8.24/2, MAT.balkonFloor, false, true);
       void floorLeft; void floorEast; void floorWG; void floorBalkon;
 
       // Exterior walls (0.20 m thick)
@@ -1039,33 +1039,33 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         { from: 11.17, to: 12.17, bottom: 0.90, top: 2.25, glass: true },
       ], MAT.wallExt);
       addWallWithOpenings(shell, true, 0.93, 0.93, 5.80, 0.20, H, [], MAT.wallExt);
-      addWallWithOpenings(shell, true, 2.38, 5.75, 7.40, 0.20, H, [], MAT.wallExt);
-      addWallWithOpenings(shell, false, 7.48, 2.38, 4.08, 0.16, H, [
-        { from: 3.00, to: 3.67, bottom: 0, top: 2.10, glass: false }
+      addWallWithOpenings(shell, true, 2.00, 5.75, 7.48, 0.20, H, [], MAT.wallExt);
+      addWallWithOpenings(shell, false, 7.48, 2.00, 3.61, 0.16, H, [
+        { from: 2.65, to: 3.32, bottom: 0, top: 2.10, glass: false }
       ], MAT.wallExt);
-      addWallWithOpenings(shell, true, 4.08, 7.40, 12.25, 0.20, H, [], MAT.concreteWall);
+      addWallWithOpenings(shell, true, 3.56, 7.40, 12.25, 0.10, H, [], MAT.concreteWall);
       addWallWithOpenings(shell, true, 13.133, 0.93, 7.45, 0.20, H, [], MAT.wallExt);
       // Wintergarten west solid plaster wall
       addWallWithOpenings(shell, false, 7.45, 11.85, 14.43, 0.16, H, [], MAT.wall);
 
-      // Intercom + 6-gang white Swiss switch panel on Entrée East wall nib (X=7.40, Z=3.84)
-      addBox(shell, 0.018, 0.15, 0.08, 7.39, 1.48, 3.84, MAT.cabinetWhite, false);
-      addBox(shell, 0.022, 0.13, 0.032, 7.382, 1.48, 3.84, MAT.stoolCream, false);
+      // Intercom + 6-gang white Swiss switch panel on Entrée East wall nib (X=7.40, Z=3.46)
+      addBox(shell, 0.018, 0.15, 0.08, 7.39, 1.48, 3.46, MAT.cabinetWhite, false);
+      addBox(shell, 0.022, 0.13, 0.032, 7.382, 1.48, 3.46, MAT.stoolCream, false);
       const chime = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.024, 16), MAT.cabinetWhite);
-      chime.rotation.z = Math.PI / 2; chime.position.set(7.388, 1.72, 3.84); shell.add(chime);
-      addBox(shell, 0.014, 0.14, 0.16, 7.392, 1.12, 3.84, MAT.cabinetWhite, false);
+      chime.rotation.z = Math.PI / 2; chime.position.set(7.388, 1.72, 3.46); shell.add(chime);
+      addBox(shell, 0.014, 0.14, 0.16, 7.392, 1.12, 3.46, MAT.cabinetWhite, false);
 
-      // Entrée black-and-white circular LED ring ceiling lamp (X=6.58, Z=3.18)
+      // Entrée black-and-white circular LED ring ceiling lamp (X=6.58, Z=2.95)
       const entStem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.18, 14), MAT.blackMetal);
-      entStem.position.set(6.58, 2.33, 3.18); shell.add(entStem);
+      entStem.position.set(6.58, 2.33, 2.95); shell.add(entStem);
       const entRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 12, 32), MAT.ledWarm);
-      entRing.rotation.x = Math.PI / 2; entRing.position.set(6.58, 2.24, 3.18); shell.add(entRing);
+      entRing.rotation.x = Math.PI / 2; entRing.position.set(6.58, 2.24, 2.95); shell.add(entRing);
       const entLight = new THREE.PointLight(0xfff1d6, 0.95, 4.5, 2);
-      entLight.position.set(6.58, 2.12, 3.18); scene.add(entLight); accentLights.push(entLight);
+      entLight.position.set(6.58, 2.12, 2.95); scene.add(entLight); accentLights.push(entLight);
 
       // Interior partitions (0.10 m)
       addWallWithOpenings(shell, false, 5.75, 1.03, 13.04, 0.10, H, [
-        { from: 3.17, to: 3.83, bottom: 0, top: 2.10 },
+        { from: 2.65, to: 3.32, bottom: 0, top: 2.10 },
         { from: 6.96, to: 7.63, bottom: 0, top: 2.10 },
         { from: 9.67, to: 10.33, bottom: 0, top: 2.10 },
         { from: 10.33, to: 11.00, bottom: 0, top: 2.10 },
@@ -1119,17 +1119,17 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       accentLights.push(spotLight);
 
       // East balcony full-height glass facade
-      const glassBalk = addBox(shell, 0.04, H, 7.72, 12.22, H/2, 4.13 + 7.72/2, MAT.glass, false, false);
+      const glassBalk = addBox(shell, 0.04, H, 8.24, 12.22, H/2, 3.61 + 8.24/2, MAT.glass, false, false);
       void glassBalk;
-      for (const mz of [4.13, 6.63, 9.24, 11.85]) {
+      for (const mz of [3.61, 6.63, 9.24, 11.85]) {
         addBox(shell, 0.08, H, 0.06, 12.22, H/2, mz, MAT.ral7016, false);
       }
-      addCurtain(shell, 12.10, 4.25, 12.10, 11.72, H);
+      addCurtain(shell, 12.10, 3.72, 12.10, 11.72, H);
 
       // Balcony railing (H 1.05 m)
-      addBox(shell, 0.06, 0.05, 7.72, 13.78, 1.05, 4.13 + 7.72/2, MAT.ral7016, false);
-      addBox(shell, 1.58, 0.05, 0.06, 12.22 + 1.58/2, 1.05, 4.14, MAT.ral7016, false);
-      for (let z = 4.25; z < 11.82; z += 0.22) {
+      addBox(shell, 0.06, 0.05, 8.24, 13.78, 1.05, 3.61 + 8.24/2, MAT.ral7016, false);
+      addBox(shell, 1.58, 0.05, 0.06, 12.22 + 1.58/2, 1.05, 3.62, MAT.ral7016, false);
+      for (let z = 3.72; z < 11.82; z += 0.22) {
         addBox(shell, 0.02, 1.05, 0.02, 13.78, 0.525, z, MAT.ral7016, false);
       }
 
@@ -1182,10 +1182,10 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       // Ceiling Slab (toggleable)
       ceilingGroup.visible = false;
       addBox(ceilingGroup, 6.47, 0.08, 12.12, 0.93 + 6.47/2, H + 0.04, 0.93 + 12.12/2, MAT.ceiling, false, true);
-      addBox(ceilingGroup, 4.82, 0.08, 7.82, 7.40 + 4.82/2, H + 0.04, 4.08 + 7.82/2, MAT.ceiling, false, true);
+      addBox(ceilingGroup, 4.82, 0.08, 8.34, 7.40 + 4.82/2, H + 0.04, 3.56 + 8.34/2, MAT.ceiling, false, true);
       addBox(ceilingGroup, 6.35, 0.08, 2.58, 7.45 + 6.35/2, 2.39 + 0.04, 11.85 + 2.58/2, MAT.ceiling, false, true);
       // Kitchen recessed stainless-ring ceiling spotlights & white HVAC supply grille (Photo 4)
-      for (const [sx, sz] of [[8.55, 5.05], [9.75, 5.05], [10.95, 5.05], [11.55, 5.05]]) {
+      for (const [sx, sz] of [[8.55, 4.65], [9.75, 4.65], [10.95, 4.65], [11.55, 4.65]]) {
         const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.008, 18), MAT.stainless);
         ring.position.set(sx, H - 0.004, sz);
         ceilingGroup.add(ring);
@@ -1193,9 +1193,9 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         bulb.position.set(sx, H - 0.005, sz);
         ceilingGroup.add(bulb);
       }
-      addBox(ceilingGroup, 0.42, 0.01, 0.11, 8.70, H - 0.005, 4.75, MAT.cabinetWhite, false, false);
+      addBox(ceilingGroup, 0.42, 0.01, 0.11, 8.70, H - 0.005, 4.30, MAT.cabinetWhite, false, false);
       for (let gi = -0.036; gi <= 0.036; gi += 0.018) {
-        addBox(ceilingGroup, 0.38, 0.012, 0.005, 8.70, H - 0.006, 4.75 + gi, MAT.appliance, false, false);
+        addBox(ceilingGroup, 0.38, 0.012, 0.005, 8.70, H - 0.006, 4.30 + gi, MAT.appliance, false, false);
       }
       scene.add(ceilingGroup);
     }
@@ -2511,10 +2511,11 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         addDimLine(selectionMeasureGroup, [8.02, 0.04, b.cz], [b.minX, 0.04, b.cz], formatDist(b.minX - 8.02, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
         addDimLine(selectionMeasureGroup, [b.maxX, 0.04, b.cz], [12.217, 0.04, b.cz], formatDist(12.217 - b.maxX, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
         addDimLine(selectionMeasureGroup, [11.05, 0.04, b.maxZ], [11.05, 0.04, 8.145], formatDist(8.145 - b.maxZ, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
-        addDimLine(selectionMeasureGroup, [b.cx, 0.04, b.minZ], [b.cx, 0.04, 4.733], formatDist(b.minZ - 4.733, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [b.cx, 0.04, b.minZ], [b.cx, 0.04, 4.192], formatDist(b.minZ - 4.192, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
       } else if (b.model === 'entree_kitchen_divider') {
-        addDimLine(selectionMeasureGroup, [5.83, 0.04, 3.85], [b.minX, 0.04, 3.85], formatDist(b.minX - 5.83, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [5.83, 0.04, 3.45], [b.minX, 0.04, 3.45], formatDist(b.minX - 5.83, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
         addDimLine(selectionMeasureGroup, [b.maxX, 0.04, 6.08], [9.217, 0.04, 6.08], formatDist(9.217 - b.maxX, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [7.72, 0.04, b.maxZ], [7.72, 0.04, 11.77], formatDist(11.77 - b.maxZ, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
       } else if (b.model === 'arco_lamp') {
         const reach = Math.hypot(10.60 - b.cx, 9.433 - b.cz);
         addDimLine(selectionMeasureGroup, [b.cx, 1.98, b.cz], [10.60, 1.98, 9.433], formatDist(reach, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
@@ -2556,17 +2557,18 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       const o = { accent: blue, scaleH: 0.17, tickLen: 0.07 };
 
       // Living Salon
-      addDimLine(roomDimsGroup, [7.50, 0.05, 7.08], [12.22, 0.05, 7.08], '4.72 m', o);
-      addDimLine(roomDimsGroup, [7.82, 0.05, 6.63], [7.82, 0.05, 11.85], '5.22 m', o);
+      addDimLine(roomDimsGroup, [7.50, 0.05, 6.95], [12.22, 0.05, 6.95], '4.71 m', o);
+      addDimLine(roomDimsGroup, [8.24, 0.05, 6.61], [8.24, 0.05, 11.77], '5.16 m', o);
       addDimLine(roomDimsGroup, [12.14, 0, 11.76], [12.14, H, 11.76], '2.42 m', { ...o, labelOffset: [0, 0, 0] });
-      addDimLine(roomDimsGroup, [12.48, 0.05, 8.35], [12.48, 0.05, 11.85], '3.50 m', o);
+      addDimLine(roomDimsGroup, [12.60, 0.05, 8.355], [12.60, 0.05, 11.775], '3.42 m', o);
       addDimLine(roomDimsGroup, [11.86, 0.05, 8.12], [12.22, 0.05, 8.12], '0.35 m', o);
 
       // Kitchen
-      addDimLine(roomDimsGroup, [8.02, 0.05, 4.80], [12.12, 0.05, 4.80], '4.10 m', o);
-      addDimLine(roomDimsGroup, [7.40, 0.05, 5.10], [8.02, 0.05, 5.10], '0.62 m', o);
+      addDimLine(roomDimsGroup, [8.02, 0.05, 4.28], [12.12, 0.05, 4.28], '4.10 m', o);
+      addDimLine(roomDimsGroup, [10.30, 0.05, 4.19], [10.30, 0.05, 5.48], '1.29 m', o);
+      addDimLine(roomDimsGroup, [7.40, 0.05, 4.70], [8.02, 0.05, 4.70], '0.62 m', o);
       addDimLine(roomDimsGroup, [8.02, 0.05, 6.08], [9.22, 0.05, 6.08], '1.20 m', o);
-      addDimLine(roomDimsGroup, [11.37, 0.05, 6.08], [12.22, 0.05, 6.08], '0.85 m', o);
+      addDimLine(roomDimsGroup, [11.37, 0.05, 5.34], [12.22, 0.05, 5.34], '0.85 m', o);
       addDimLine(roomDimsGroup, [11.05, 0.05, 6.70], [11.05, 0.05, 8.15], '1.45 m', o);
 
       // Wintergarten
@@ -2577,7 +2579,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       // Corridor / Bar / Entrée
       addDimLine(roomDimsGroup, [5.80, 0.05, 12.30], [7.03, 0.05, 12.30], '1.23 m', o);
       addDimLine(roomDimsGroup, [6.92, 0.05, 10.98], [6.92, 0.05, 13.03], '2.05 m', o);
-      addDimLine(roomDimsGroup, [5.83, 0.05, 3.85], [7.40, 0.05, 3.85], '1.57 m', o);
+      addDimLine(roomDimsGroup, [5.83, 0.05, 3.45], [7.40, 0.05, 3.45], '1.57 m', o);
 
       // West Bedrooms
       addDimLine(roomDimsGroup, [1.03, 0.05, 9.85], [5.68, 0.05, 9.85], '4.65 m', o);

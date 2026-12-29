@@ -30,8 +30,8 @@
     <!-- Dusche background -->
     <rect x="215" y="62" width="130" height="183" fill="#e4ecf5" />
     <!-- Treppenhaus background -->
-    <rect x="450" y="62" width="285" height="180" fill="#f8f8f8" />
-    <rect x="546" y="62" width="189" height="180" fill="url(#stair-hatch)" />
+    <rect x="450" y="62" width="285" height="152" fill="#f8f8f8" />
+    <rect x="546" y="62" width="189" height="152" fill="url(#stair-hatch)" />
     <!-- Zimmer background -->
     <rect x="62" y="248" width="280" height="210" fill="#f8f8f8" />
     <!-- Zimmer background -->
@@ -39,15 +39,15 @@
     <!-- Zimmer background -->
     <rect x="62" y="620" width="280" height="162" fill="#f8f8f8" />
     <!-- Balkon background -->
-    <rect x="738" y="248" width="90" height="463" fill="#eaf5ea" stroke="#555" stroke-dasharray="6,4" />
+    <rect x="738" y="217" width="90" height="494" fill="#eaf5ea" stroke="#555" stroke-dasharray="6,4" />
   </g>
 
   <!-- Rooms drawn without standard outline border -->
-  <rect x="348" y="143" width="102" height="639" fill="#f8f8f8" stroke="none" />
-  <rect x="450" y="248" width="285" height="150" fill="#f8f8f8" stroke="none" />
+  <rect x="348" y="120" width="102" height="662" fill="#f8f8f8" stroke="none" />
+  <rect x="450" y="217" width="285" height="181" fill="#f8f8f8" stroke="none" />
   <rect x="450" y="398" width="283" height="313" fill="#f8f8f8" stroke="none" />
   <rect x="447" y="716" width="381" height="150" fill="#eaf5ea" stroke="none" />
-  <rect x="738" y="248" width="90" height="463" fill="#eaf5ea" stroke="#555" stroke-dasharray="6,4" />
+  <rect x="738" y="217" width="90" height="494" fill="#eaf5ea" stroke="#555" stroke-dasharray="6,4" />
 
   <!-- Open plan dividers -->
   <line x1="450" y1="398" x2="450" y2="711" stroke="#ccc" stroke-width="1.5" stroke-dasharray="4,4" />
@@ -56,14 +56,14 @@
   <g fill="url(#wardrobe-X)" stroke="#666" stroke-width="1">
     <rect x="140" y="248" width="202" height="36" />
     <rect x="450" y="62" width="96" height="96" />
-    <rect x="481" y="248" width="246" height="36" />
-    <rect x="444" y="240" width="37" height="180" />
-    <rect x="349" y="149" width="92" height="29" />
+    <rect x="481" y="217" width="246" height="34" />
+    <rect x="444" y="217" width="37" height="180" />
+    <rect x="349" y="126" width="92" height="29" />
     <rect x="306" y="370" width="36" height="76" />
   </g>
 
   <!-- Kitchen Island -->
-  <rect x="553" y="328" width="129" height="73" fill="#fafafa" stroke="#888" stroke-width="1" />
+  <rect x="553" y="329" width="129" height="73" fill="#fafafa" stroke="#888" stroke-width="1" />
   <circle cx="593" cy="346" r="8" fill="none" stroke="#888" />
   <circle cx="593" cy="360" r="8" fill="none" stroke="#888" />
   <circle cx="616" cy="346" r="8" fill="none" stroke="#888" />
@@ -92,10 +92,10 @@
   <g stroke="#222" stroke-linecap="square">
     <line x1="56" y1="56" x2="56" y2="788" stroke-width="12"/>
     <line x1="56" y1="56" x2="348" y2="56" stroke-width="12"/>
-    <line x1="345" y1="143" x2="444" y2="143" stroke-width="12"/>
+    <line x1="345" y1="120" x2="449" y2="120" stroke-width="12"/>
     <line x1="444" y1="56" x2="735" y2="56" stroke-width="12"/>
-    <line x1="735" y1="56" x2="735" y2="248" stroke-width="12"/>
-    <line x1="444" y1="56" x2="444" y2="248" stroke-width="12"/>
+    <line x1="735" y1="56" x2="735" y2="217" stroke-width="12"/>
+    <line x1="449" y1="56" x2="449" y2="217" stroke-width="12"/>
     <line x1="56" y1="788" x2="419" y2="788" stroke-width="12"/>
     <rect x="422" y="659" width="25" height="123" fill="#222" stroke="none" />
   </g>
@@ -105,7 +105,7 @@
     <line x1="345" y1="62" x2="345" y2="782" />
     <line x1="212" y1="62" x2="212" y2="245" />
     <line x1="62" y1="245" x2="348" y2="245" />
-    <line x1="450" y1="245" x2="735" y2="245" />
+    <line x1="450" y1="214" x2="735" y2="214" />
     <line x1="62" y1="458" x2="345" y2="458" />
     <line x1="62" y1="620" x2="345" y2="620" />
   </g>
@@ -113,9 +113,9 @@
   <!-- ==================== FLOOR-TO-CEILING WINDOWS / GLASS WALLS ==================== -->
   <g stroke="#89a">
     <!-- Vertical Facade: living_room_to_balkon -->
-    <line x1="733" y1="248" x2="733" y2="711" stroke-width="1" />
-    <line x1="738" y1="248" x2="738" y2="711" stroke-width="1" />
-    <line x1="735.5" y1="248" x2="735.5" y2="711" stroke-width="5" stroke-dasharray="2, 60" />
+    <line x1="733" y1="217" x2="733" y2="711" stroke-width="1" />
+    <line x1="738" y1="217" x2="738" y2="711" stroke-width="1" />
+    <line x1="735.5" y1="217" x2="735.5" y2="711" stroke-width="5" stroke-dasharray="2, 60" />
     <!-- Horizontal Facade: balkon_to_wintergarten -->
     <line x1="738" y1="711" x2="828" y2="711" stroke-width="1" />
     <line x1="738" y1="716" x2="828" y2="716" stroke-width="1" />
@@ -151,9 +151,9 @@
     <line x1="90" y1="245" x2="90" y2="205" />
     <path d="M 130,245 A 40,40 0 0,0 90,205" />
     <!-- Dusche door -->
-    <rect x="342" y="190" width="6" height="40" fill="#f8f8f8" stroke="none" />
-    <line x1="345" y1="190" x2="305" y2="190" />
-    <path d="M 345,230 A 40,40 0 0,1 305,190" />
+    <rect x="342" y="159" width="6" height="40" fill="#f8f8f8" stroke="none" />
+    <line x1="345" y1="159" x2="305" y2="159" />
+    <path d="M 345,199 A 40,40 0 0,1 305,159" />
     <!-- Top Zimmer door -->
     <rect x="342" y="418" width="6" height="40" fill="#f8f8f8" stroke="none" />
     <line x1="345" y1="458" x2="305" y2="458" />
@@ -167,9 +167,9 @@
     <line x1="345" y1="660" x2="305" y2="660" />
     <path d="M 345,620 A 40,40 0 0,0 305,660" />
     <!-- Apartment Entrance door -->
-    <rect x="438" y="180" width="12" height="40" fill="#f8f8f8" stroke="none" />
-    <line x1="444" y1="180" x2="404" y2="180" />
-    <path d="M 444,220 A 40,40 0 0,1 404,180" />
+    <rect x="443" y="159" width="12" height="40" fill="#f8f8f8" stroke="none" />
+    <line x1="449" y1="159" x2="409" y2="159" />
+    <path d="M 449,199 A 40,40 0 0,1 409,159" />
     <!-- Wintergarten to Balkon Door -->
     <line x1="738" y1="716" x2="738" y2="756" />
     <path d="M 778,716 A 40,40 0 0,1 738,756" />
@@ -218,7 +218,7 @@
     <text x="147" y="190" font-size="9" fill="#888" font-style="italic">Bathroom (ca. 7 m²)</text>
     <text x="292" y="175" font-weight="600">Dusche</text>
     <text x="292" y="190" font-size="9" fill="#888" font-style="italic">Shower (ca. 6 m²)</text>
-    <text x="640" y="149" font-weight="600">Treppenhaus</text>
+    <text x="640" y="137" font-weight="600">Treppenhaus</text>
     <text x="202" y="345" font-weight="600">Zimmer</text>
     <text x="202" y="360" font-size="9" fill="#888" font-style="italic">Bedroom (ca. 16 m²)</text>
     <text x="202" y="535" font-weight="600">Zimmer</text>
@@ -226,14 +226,14 @@
     <text x="202" y="705" font-weight="600">Zimmer</text>
     <text x="202" y="720" font-size="9" fill="#888" font-style="italic">Bedroom (ca. 14 m²)</text>
     <text x="415" y="175" font-weight="600">Entrée</text>
-    <text x="603" y="303" font-weight="600">Küche</text>
-    <text x="603" y="318" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
+    <text x="615" y="289" font-weight="600">Küche</text>
+    <text x="615" y="304" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
     <text x="590" y="450" font-weight="600">Wohnen / Essen</text>
     <text x="590" y="465" font-size="9" fill="#888" font-style="italic">Living / Dining room (ca. 45 m²)</text>
     <text x="590" y="781" font-weight="600">Wintergarten</text>
     <text x="590" y="796" font-size="8" fill="#787" font-style="italic">Conservatory</text>
-    <text x="780" y="470" font-weight="600">Balkon</text>
-    <text x="780" y="485" font-size="8" fill="#787" font-style="italic">Balcony</text>
+    <text x="780" y="439" font-weight="600">Balkon</text>
+    <text x="780" y="454" font-size="8" fill="#787" font-style="italic">Balcony</text>
   </g>
 
   <!-- ==================== BLUE DIMENSION ANNOTATIONS ==================== -->
@@ -244,24 +244,26 @@
     <text x="30" y="539" transform="rotate(-90, 30, 539)">2.7 m</text>
     <line x1="62" y1="590" x2="342" y2="590" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="202" y="586">4.65 m</text>
-    <line x1="350" y1="222" x2="444" y2="222" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="397" y="218">1.57 m</text>
-    <line x1="481" y1="366" x2="553" y2="366" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="517" y="362" font-size="8">1.20 m</text>
-    <line x1="682" y1="366" x2="733" y2="366" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="707" y="362" font-size="8">0.85 m</text>
+    <line x1="350" y1="207" x2="444" y2="207" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="397" y="203">1.57 m</text>
+    <line x1="519" y1="251" x2="519" y2="329" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="513" y="290" transform="rotate(-90, 513, 290)" font-size="8">1.29 m</text>
+    <line x1="481" y1="365" x2="553" y2="365" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="517" y="361" font-size="8">1.20 m</text>
+    <line x1="682" y1="320" x2="733" y2="320" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="707" y="316" font-size="8">0.85 m</text>
     <line x1="666" y1="402" x2="666" y2="489" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="660" y="445" transform="rotate(-90, 660, 445)" font-size="8">1.45 m</text>
-    <line x1="375" y1="143" x2="375" y2="398" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="369" y="270" transform="rotate(-90, 369, 270)">4.25 m</text>
-    <line x1="440" y1="398" x2="440" y2="659" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="434" y="528" transform="rotate(-90, 434, 528)">4.35 m</text>
-    <line x1="480" y1="398" x2="480" y2="711" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="474" y="554" transform="rotate(-90, 474, 554)">5.22 m</text>
-    <line x1="718" y1="501" x2="850" y2="501" stroke="#2266cc" stroke-width="0.8" stroke-dasharray="2,2" />
-    <line x1="733" y1="711" x2="850" y2="711" stroke="#2266cc" stroke-width="0.8" stroke-dasharray="2,2" />
-    <line x1="845" y1="501" x2="845" y2="711" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="851" y="606" transform="rotate(90, 851, 606)">3.5 m</text>
+    <line x1="375" y1="155" x2="375" y2="397" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="369" y="276" transform="rotate(-90, 369, 276)">4.03 m</text>
+    <line x1="440" y1="397" x2="440" y2="659" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="434" y="528" transform="rotate(-90, 434, 528)">4.37 m</text>
+    <line x1="494" y1="397" x2="494" y2="706" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="488" y="551" transform="rotate(-90, 488, 551)">5.16 m</text>
+    <line x1="718" y1="501" x2="789" y2="501" stroke="#2266cc" stroke-width="0.8" stroke-dasharray="2,2" />
+    <line x1="733" y1="706" x2="789" y2="706" stroke="#2266cc" stroke-width="0.8" stroke-dasharray="2,2" />
+    <line x1="783" y1="501" x2="783" y2="706" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="789" y="603" transform="rotate(90, 789, 603)">3.42 m</text>
     <line x1="712" y1="488" x2="733" y2="488" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="722" y="484" font-size="8">0.35 m</text>
     <line x1="348" y1="770" x2="419" y2="770" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
@@ -270,8 +272,8 @@
     <text x="434" y="690" font-size="8">0.42 m</text>
     <line x1="413" y1="659" x2="413" y2="776" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="407" y="717" transform="rotate(-90, 407, 717)">1.95 m</text>
-    <line x1="450" y1="430" x2="733" y2="430" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="591" y="426">4.71 m</text>
+    <line x1="450" y1="417" x2="733" y2="417" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="591" y="413">4.71 m</text>
     <line x1="813" y1="716" x2="813" y2="866" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="807" y="791" transform="rotate(-90, 807, 791)">2.5 m</text>
   </g>
@@ -326,8 +328,8 @@
     <g><rect x="62.0" y="506.0" width="54.0" height="60.0" fill="#ece9e2" fill-opacity="0.90" stroke="#8a8479" stroke-width="0.9" stroke-dasharray="3,2" rx="1.2"/></g>
     <g><rect x="152.0" y="626.0" width="96.0" height="120.0" fill="#eae5dc" fill-opacity="0.90" stroke="#8a8479" stroke-width="0.9" stroke-dasharray="3,2" rx="1.2"/><text x="200.0" y="686.0" font-size="6.2" text-anchor="middle" dominant-baseline="middle" fill="#222" font-weight="500">Queen Bed</text></g>
     <g><rect x="128.0" y="638.0" width="24.0" height="24.0" fill="#d0cbc2" fill-opacity="0.90" stroke="#8a8479" stroke-width="0.9" stroke-dasharray="3,2" rx="1.2"/><text x="140.0" y="650.0" font-size="3.8" text-anchor="middle" dominant-baseline="middle" fill="#222" font-weight="500">NS</text></g>
-    <g><rect x="674.4" y="335.6" width="26.4" height="26.4" fill="#e4e7ea" fill-opacity="0.90" stroke="#2a2825" stroke-width="1.2" rx="1.2"/></g>
-    <g><rect x="674.4" y="369.2" width="26.4" height="26.4" fill="#e4e7ea" fill-opacity="0.90" stroke="#2a2825" stroke-width="1.2" rx="1.2"/></g>
+    <g><rect x="674.4" y="335.8" width="26.4" height="26.4" fill="#e4e7ea" fill-opacity="0.90" stroke="#2a2825" stroke-width="1.2" rx="1.2"/></g>
+    <g><rect x="674.4" y="369.4" width="26.4" height="26.4" fill="#e4e7ea" fill-opacity="0.90" stroke="#2a2825" stroke-width="1.2" rx="1.2"/></g>
     <rect x="549.0" y="786.8" width="72.0" height="7.2" fill="none" stroke="#9e7c44" stroke-width="0.9" stroke-dasharray="2.5,2" rx="3"/>
     <rect x="348.0" y="762.8" width="37.2" height="19.2" fill="#d8d4cc" fill-opacity="0.34" stroke="#777" stroke-width="0.8" stroke-dasharray="2.5,1.8" rx="1"/>
     <g transform="translate(52, 822)">

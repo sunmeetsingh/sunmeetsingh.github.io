@@ -223,15 +223,15 @@ rooms:
     label: Entrée (entrance hall)
     area_m2: 7
     dimensions_m:
-      length: 4.25
+      length: 4.63
       width: 1.57
       note: 157 cm clear between west sliding-door track and 62×300 cm cabinet divider; 160 cm wall-to-cabinet
     ceiling_cm: 242
     bbox:
       x: 348
-      y: 143
+      y: 120
       w: 102
-      h: 255
+      h: 278
     walls:
       plan_left: interior to dusche + master_bedroom (doors)
       plan_top: exterior / apartment entrance door from Treppenhaus
@@ -317,13 +317,13 @@ rooms:
     area_m2: null
     dimensions_m:
       length: 4.7
-      width: 3.0
+      width: 2.53
     ceiling_cm: 242
     bbox:
       x: 450
       y: 62
       w: 283
-      h: 180
+      h: 152
     walls:
       plan_bottom: shared wall with apartment (entrance door + kitchen interior wall)
     adjacent_to:
@@ -346,19 +346,19 @@ rooms:
     label: Küche (kitchen)
     area_m2: 9
     dimensions_m:
-      length: 4.8
-      width: 2.5
+      length: 4.72
+      width: 3.02
     ceiling_cm: 242
     bbox:
       x: 450
-      y: 248
+      y: 217
       w: 289
-      h: 150
+      h: 181
     walls:
       plan_left: NO concrete dividing wall — west kitchen edge is the 62 × 300 cm back-to-back cabinet divider (X=7.40..8.02
-        m; north 150 cm back panel finished in Betonoptik concrete-look plaster)
-      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.10 m modular kitchen run along X=8.02..12.12
-        m)
+        m, Z=3.61..6.61 m; north 150 cm back panel finished in Betonoptik concrete-look plaster)
+      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.10 m × 57.5 cm modular kitchen run along
+        X=8.02..12.12 m)
       plan_right: open to living_room (no wall — continues to balkon glazing)
       plan_bottom: open to living_room (dotted/imaginary boundary)
     adjacent_to:
@@ -378,11 +378,12 @@ rooms:
     fixed_elements:
     - textured grey concrete-look (Betonoptik) plaster across north wall and kitchen-facing back panel of the north half of
       the 62 × 300 cm cabinet divider (no concrete dividing wall)
-    - 4.10 m modular north run spanning X=8.02..12.12 m (45 cm pantry + 60 cm Miele oven + 4×60 cm dark stone counter/sink/dishwasher
+    - 4.10 m × 57.5 cm modular north run spanning X=8.02..12.12 m (45 cm pantry + 60 cm Miele oven + 4×60 cm dark stone counter/sink/dishwasher
       & 4 uppers incl. 2 glass-front + 65 cm freestanding Bosch fridge, ~10 cm from east glass)
     - kitchen island (215 × 122 × 90 cm, matte-white handleless base, warm wood butcherblock top, BORA center-downdraft induction
-      hob, circular pop-up power outlet, ~28 cm East wood overhang; 120 cm east of divider, 85 cm west of east balcony glazing,
-      145 cm north of Ø 21 cm corridor/balcony pillar line)
+      hob, circular pop-up power outlet, ~28 cm East wood overhang; 129 cm south of north counter, 120 cm east of divider,
+      85 cm west of east balcony glazing, 145 cm north of Ø 21 cm corridor/balcony pillar line, extending ~8 cm south of the
+      300 cm divider)
     - 2× existing cream tufted high-back counter stools on chrome trumpet bases tucked along the East overhang
     notes:
     - style: white/matte German-style handleless units, concrete-look backsplash wall, warm wood island top (fixed)
@@ -497,14 +498,14 @@ rooms:
     label: Balkon (balcony — East facade)
     area_m2: 10.4
     dimensions_m:
-      length: 7.72
+      length: 8.24
       width: 1.5
     ceiling_cm: 242
     bbox:
       x: 738
-      y: 248
+      y: 217
       w: 90
-      h: 463
+      h: 494
     walls:
       plan_left: glass wall to living_room
       plan_bottom: opens through door to wintergarten (at plan_bottom-left corner)
@@ -764,7 +765,7 @@ camera_angles:
   target:
   - 10.35
   - 1.05
-  - 5.15
+  - 4.85
   fov: 56
   ceiling: true
   photo: kitchen_2026_12_island.jpg
