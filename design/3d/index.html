@@ -522,6 +522,32 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       return tex;
     }
 
+    function makeConcreteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#a6aaae';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 900; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        const r = 6 + Math.random() * 22;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(149,153,158,0.14)' : 'rgba(186,190,194,0.12)';
+        ctx.beginPath();
+        ctx.ellipse(x, y, r, r * (0.45 + Math.random() * 0.4), Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (let i = 0; i < 450; i++) {
+        const v = 132 + Math.floor(Math.random() * 52);
+        ctx.fillStyle = `rgba(${v},${v + 2},${v + 4},0.16)`;
+        ctx.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 5, 1 + Math.random() * 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 2);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     const tileTex = makeTileTexture('#2f3033', '#1d1e20');
     tileTex.repeat.set(10, 10);
     const balkonTex = makeTileTexture('#4d4f54', '#383a3e');
@@ -559,6 +585,12 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       sanitary: new THREE.MeshStandardMaterial({ color: 0xf4f6f7, roughness: 0.22 }),
       cabinetWhite: new THREE.MeshStandardMaterial({ color: 0xf2f0ec, roughness: 0.48 }),
       appliance: new THREE.MeshStandardMaterial({ color: 0x2b2d30, roughness: 0.35, metalness: 0.55 }),
+      concreteWall: new THREE.MeshStandardMaterial({ map: makeConcreteTexture(), roughness: 0.88, metalness: 0.02 }),
+      butcherblock: new THREE.MeshStandardMaterial({ color: 0xb97c42, roughness: 0.46, metalness: 0.04 }),
+      stoneCounter: new THREE.MeshStandardMaterial({ color: 0x35373a, roughness: 0.42, metalness: 0.10 }),
+      stainless: new THREE.MeshStandardMaterial({ color: 0xc2c7cc, roughness: 0.28, metalness: 0.82 }),
+      stoolCream: new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: 0.72, metalness: 0.02 }),
+      frostedGlass: new THREE.MeshPhysicalMaterial({ color: 0xf1f0eb, transparent: true, opacity: 0.86, roughness: 0.18, metalness: 0.04 }),
     };
 
     const pickables = [];
@@ -682,7 +714,8 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       addWallWithOpenings(shell, false, 7.40, 2.38, 4.13, 0.20, H, [
         { from: 3.00, to: 3.67, bottom: 0, top: 2.10, glass: false }
       ], MAT.wallExt);
-      addWallWithOpenings(shell, true, 4.08, 7.40, 12.25, 0.20, H, [], MAT.wall);
+      addWallWithOpenings(shell, true, 4.08, 7.40, 12.25, 0.20, H, [], MAT.concreteWall);
+      addWallWithOpenings(shell, false, 7.40, 4.13, 5.53, 0.20, H, [], MAT.concreteWall);
       addWallWithOpenings(shell, true, 13.08, 0.93, 7.45, 0.20, H, [], MAT.wallExt);
       // Wintergarten west solid plaster wall
       addWallWithOpenings(shell, false, 7.45, 11.85, 14.43, 0.16, H, [], MAT.wall);
@@ -700,6 +733,21 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       ], MAT.wall);
       addWallWithOpenings(shell, true, 7.63, 1.03, 5.75, 0.10, H, [], MAT.wall);
       addWallWithOpenings(shell, true, 10.33, 1.03, 5.75, 0.10, H, [], MAT.wall);
+
+      // Master Bedroom translucent white glass sliding door (Schiebetür) on corridor side
+      const slideDoor = new THREE.Group();
+      addBox(slideDoor, 0.045, 0.055, 1.50, 5.82, 2.13, 7.69, MAT.stainless, false);
+      addBox(slideDoor, 0.04, 2.10, 0.035, 5.80, 1.05, 6.95, MAT.stainless, false);
+      addBox(slideDoor, 0.04, 2.10, 0.035, 5.80, 1.05, 7.64, MAT.stainless, false);
+      addBox(slideDoor, 0.032, 2.10, 0.78, 5.825, 1.05, 8.03, MAT.frostedGlass, false, true);
+      const pullGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.038, 16);
+      pullGeo.rotateZ(Math.PI / 2);
+      for (const pz of [7.68, 7.61]) {
+        const pull = new THREE.Mesh(pullGeo, MAT.chrome);
+        pull.position.set(5.825, 1.02, pz);
+        slideDoor.add(pull);
+      }
+      shell.add(slideDoor);
 
       // Pillars
       addBox(shell, 0.417, H, 2.05, 7.033 + 0.417/2, H/2, 10.983 + 2.05/2, MAT.wall);
@@ -1021,6 +1069,163 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       scene.add(wgExistingGroup);
     }
 
+    function buildKitchenNorthRun(g, iw, id, ih) {
+      const x0 = -iw / 2;
+      const zBack = -id / 2;
+
+      // Dark recessed toe-kick under built-in run (0..3.60 m)
+      addBox(g, 3.60, 0.12, id - 0.08, x0 + 1.80, 0.06, -0.02, MAT.appliance);
+
+      // Left tall white pantry (0..0.45 m, H 2.12 m)
+      addBox(g, 0.446, ih - 0.12, id - 0.02, x0 + 0.225, 0.12 + (ih - 0.12) / 2, -0.01, MAT.cabinetWhite);
+      addBox(g, 0.36, 0.014, 0.022, x0 + 0.225, 0.88, id / 2 - 0.004, MAT.stainless, false);
+      addBox(g, 0.446, 0.008, 0.008, x0 + 0.225, 0.86, id / 2 - 0.002, MAT.blackMetal, false);
+
+      // Oven tower (0.45..1.05 m, H 2.12 m)
+      addBox(g, 0.594, 0.74, id - 0.02, x0 + 0.75, 0.12 + 0.37, -0.01, MAT.cabinetWhite);
+      // Two lower drawers w/ dark recessed grip lines
+      addBox(g, 0.592, 0.02, 0.012, x0 + 0.75, 0.64, id / 2 - 0.004, MAT.blackMetal, false);
+      addBox(g, 0.592, 0.02, 0.012, x0 + 0.75, 0.84, id / 2 - 0.004, MAT.blackMetal, false);
+      // Built-in stainless Miele oven (y = 0.86..1.46 m)
+      addBox(g, 0.594, 0.60, id - 0.01, x0 + 0.75, 1.16, -0.005, MAT.stainless);
+      addBox(g, 0.48, 0.34, 0.015, x0 + 0.75, 1.09, id / 2 - 0.002, MAT.leather, false);
+      addBox(g, 0.54, 0.09, 0.012, x0 + 0.75, 1.38, id / 2 - 0.002, MAT.stainless, false);
+      addBox(g, 0.46, 0.016, 0.032, x0 + 0.75, 1.29, id / 2 + 0.018, MAT.chrome, false);
+      // Upper white cabinet above oven (y = 1.48..2.12 m)
+      addBox(g, 0.594, ih - 1.48, id - 0.02, x0 + 0.75, 1.48 + (ih - 1.48) / 2, -0.01, MAT.cabinetWhite);
+
+      // Main counter base run (1.05..3.60 m)
+      addBox(g, 2.55, 0.76, id - 0.02, x0 + 2.325, 0.12 + 0.38, -0.01, MAT.cabinetWhite);
+      // Recessed dark grip channels on white handleless drawers
+      addBox(g, 1.28, 0.018, 0.012, x0 + 1.69, 0.85, id / 2 - 0.004, MAT.blackMetal, false);
+      addBox(g, 0.63, 0.018, 0.012, x0 + 1.37, 0.63, id / 2 - 0.004, MAT.blackMetal, false);
+      addBox(g, 0.63, 0.018, 0.012, x0 + 1.37, 0.41, id / 2 - 0.004, MAT.blackMetal, false);
+      addBox(g, 0.63, 0.018, 0.012, x0 + 3.285, 0.85, id / 2 - 0.004, MAT.blackMetal, false);
+      addBox(g, 0.63, 0.018, 0.012, x0 + 3.285, 0.63, id / 2 - 0.004, MAT.blackMetal, false);
+      // Vertical bay reveals
+      for (const bx of [1.69, 2.33, 2.97]) {
+        addBox(g, 0.008, 0.75, 0.01, x0 + bx, 0.50, id / 2 - 0.003, MAT.blackMetal, false);
+      }
+      // Stainless-trimmed dishwasher front (2.33..2.97 m)
+      addBox(g, 0.60, 0.70, 0.018, x0 + 2.65, 0.49, id / 2 - 0.002, MAT.stainless, false);
+      addBox(g, 0.54, 0.07, 0.02, x0 + 2.65, 0.79, id / 2, MAT.appliance, false);
+      addBox(g, 0.44, 0.016, 0.026, x0 + 2.65, 0.72, id / 2 + 0.015, MAT.chrome, false);
+
+      // Dark anthracite stone countertop (y = 0.88..0.91 m)
+      addBox(g, 2.55, 0.03, id, x0 + 2.325, 0.895, 0, MAT.stoneCounter);
+
+      // Inset stainless sink + chrome gooseneck faucet centered at x0 + 1.98 m
+      addBox(g, 0.62, 0.01, 0.42, x0 + 1.98, 0.912, -0.02, MAT.stainless, false);
+      addBox(g, 0.52, 0.012, 0.34, x0 + 1.98, 0.914, -0.02, MAT.appliance, false);
+      const faucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.015, 0.24, 12), MAT.chrome);
+      faucetStem.position.set(x0 + 1.98, 1.03, -0.19);
+      g.add(faucetStem);
+      addBox(g, 0.02, 0.018, 0.16, x0 + 1.98, 1.15, -0.12, MAT.chrome, false);
+      const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.055, 10), MAT.chrome);
+      spout.position.set(x0 + 1.98, 1.125, -0.045);
+      g.add(spout);
+
+      // 4 upper wall cabinets (y = 1.46..2.12 m, depth 0.36 m flush to north back wall)
+      const upH = 0.66;
+      const upD = 0.36;
+      const upY = 1.46 + upH / 2;
+      const upZ = zBack + upD / 2;
+      // Solid white left cabinet (1.05..1.69 m) w/ small dark inset square (Photo 4 detail)
+      addBox(g, 0.634, upH, upD, x0 + 1.37, upY, upZ, MAT.cabinetWhite);
+      addBox(g, 0.24, 0.19, 0.012, x0 + 1.37, 1.66, upZ + upD / 2 + 0.002, MAT.appliance, false);
+      // 2× white-framed glass-front display cabinets (1.69..2.33, 2.33..2.97 m)
+      for (const gx of [x0 + 2.01, x0 + 2.65]) {
+        const fw = 0.055;
+        // Cabinet carcass backing & sides
+        addBox(g, 0.634, upH, 0.02, gx, upY, zBack + 0.01, MAT.cabinetWhite);
+        addBox(g, 0.02, upH, upD, gx - 0.307, upY, upZ, MAT.cabinetWhite);
+        addBox(g, 0.02, upH, upD, gx + 0.307, upY, upZ, MAT.cabinetWhite);
+        addBox(g, 0.634, 0.02, upD, gx, 1.47, upZ, MAT.cabinetWhite);
+        addBox(g, 0.634, 0.02, upD, gx, 2.11, upZ, MAT.cabinetWhite);
+        // Interior glass shelves
+        for (const sy of [1.68, 1.90]) {
+          addBox(g, 0.58, 0.008, upD - 0.06, gx, sy, upZ, MAT.glass, false, false);
+        }
+        // White perimeter door frame + clear glass pane
+        const fz = upZ + upD / 2 - 0.01;
+        addBox(g, 0.63, fw, 0.02, gx, 2.12 - fw / 2, fz, MAT.cabinetWhite, false);
+        addBox(g, 0.63, fw, 0.02, gx, 1.46 + fw / 2, fz, MAT.cabinetWhite, false);
+        addBox(g, fw, upH, 0.02, gx - 0.315 + fw / 2, upY, fz, MAT.cabinetWhite, false);
+        addBox(g, fw, upH, 0.02, gx + 0.315 - fw / 2, upY, fz, MAT.cabinetWhite, false);
+        addBox(g, 0.63 - fw * 2, upH - fw * 2, 0.01, gx, upY, fz, MAT.glass, false, false);
+      }
+      // Solid white right cabinet (2.97..3.60 m)
+      addBox(g, 0.624, upH, upD, x0 + 3.285, upY, upZ, MAT.cabinetWhite);
+
+      // Freestanding brushed-stainless Bosch fridge/freezer (3.60..4.25 m, depth 0.64 m, H 2.02 m)
+      addBox(g, 0.64, 2.02, 0.64, x0 + 3.925, 1.01, zBack + 0.32, MAT.stainless);
+      addBox(g, 0.642, 0.016, 0.012, x0 + 3.925, 0.78, zBack + 0.642, MAT.blackMetal, false);
+      addBox(g, 0.018, 0.34, 0.032, x0 + 3.65, 1.12, zBack + 0.658, MAT.chrome, false);
+      addBox(g, 0.018, 0.24, 0.032, x0 + 3.65, 0.56, zBack + 0.658, MAT.chrome, false);
+    }
+
+    function buildKitchenIsland(g, iw, id, ih) {
+      const baseW = iw - 0.28;
+      const baseD = id - 0.04;
+      const baseX = -0.14; // flush West, leaving 28 cm East wood overhang
+      // Dark recessed toe-kick
+      addBox(g, baseW - 0.04, 0.08, baseD - 0.08, baseX, 0.04, 0, MAT.appliance);
+      // Matte-white handleless cabinet base
+      addBox(g, baseW, 0.78, baseD, baseX, 0.08 + 0.39, 0, MAT.cabinetWhite);
+      // Subtle South (+Z) drawer/door reveal lines (3 sections matching Photo 9)
+      const southZ = baseD / 2 + 0.002;
+      addBox(g, 0.008, 0.77, 0.006, baseX - baseW / 6, 0.47, southZ, MAT.blackMetal, false);
+      addBox(g, 0.008, 0.77, 0.006, baseX + baseW / 6, 0.47, southZ, MAT.blackMetal, false);
+      addBox(g, baseW / 3 - 0.02, 0.01, 0.008, baseX, 0.48, southZ, MAT.stainless, false);
+      addBox(g, baseW - 0.01, 0.012, 0.008, baseX, 0.85, southZ, MAT.stainless, false);
+      // Warm honey-oak/beech butcherblock countertop
+      addBox(g, iw, 0.04, id, 0, ih - 0.02, 0, MAT.butcherblock);
+      // Flush black glass BORA induction hob w/ circular center downdraft extractor
+      addBox(g, 0.78, 0.008, 0.52, -0.34, ih + 0.004, -0.08, MAT.leather, false);
+      const ringOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.01, 24), MAT.stainless);
+      ringOuter.position.set(-0.34, ih + 0.006, -0.08);
+      g.add(ringOuter);
+      const ringInner = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.012, 24), MAT.appliance);
+      ringInner.position.set(-0.34, ih + 0.0065, -0.08);
+      g.add(ringInner);
+      // Circular brushed-steel pop-up power socket
+      const outlet = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.006, 20), MAT.stainless);
+      outlet.position.set(0.72, ih + 0.003, 0.18);
+      g.add(outlet);
+    }
+
+    function buildCounterStool(g, ih) {
+      // Chrome circular trumpet base & central pedestal
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.19, 0.018, 24), MAT.chrome);
+      base.position.y = 0.009; base.castShadow = true; base.receiveShadow = true; g.add(base);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.62, 16), MAT.chrome);
+      pole.position.y = 0.32; pole.castShadow = true; g.add(pole);
+      // Chrome footrest ring
+      const foot = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.009, 10, 24), MAT.chrome);
+      foot.rotation.x = Math.PI / 2; foot.position.y = 0.24; g.add(foot);
+      // Cream tufted seat & high backrest (backrest on +X so stool faces West/-X into island overhang)
+      addBox(g, 0.40, 0.07, 0.38, 0, 0.66, 0, MAT.stoolCream);
+      addBox(g, 0.06, Math.min(0.36, ih - 0.64), 0.40, 0.17, 0.84, 0, MAT.stoolCream);
+    }
+
+    function buildSteppedCabinets(g, iw, id, ih) {
+      const z0 = -id / 2;
+      const toeH = 0.06;
+      // North column: 0.45 m wide, full ceiling height (2.42 m)
+      addBox(g, iw - 0.02, toeH, 0.448, -0.01, toeH / 2, z0 + 0.225, MAT.appliance);
+      addBox(g, iw, ih - toeH, 0.446, 0, toeH + (ih - toeH) / 2, z0 + 0.225, MAT.cabinetWhite);
+      // Middle column: 0.48 m wide, 2.05 m high
+      const hMid = 2.05;
+      addBox(g, iw - 0.02, toeH, 0.478, -0.01, toeH / 2, z0 + 0.45 + 0.24, MAT.appliance);
+      addBox(g, iw, hMid - toeH, 0.476, 0, toeH + (hMid - toeH) / 2, z0 + 0.45 + 0.24, MAT.cabinetWhite);
+      // South column: 0.48 m wide, 2.05 m high
+      addBox(g, iw - 0.02, toeH, 0.478, -0.01, toeH / 2, z0 + 0.93 + 0.24, MAT.appliance);
+      addBox(g, iw, hMid - toeH, 0.476, 0, toeH + (hMid - toeH) / 2, z0 + 0.93 + 0.24, MAT.cabinetWhite);
+      // Crisp vertical shadow seams on East (+X) doors
+      addBox(g, 0.008, hMid, 0.008, iw / 2 + 0.001, hMid / 2, z0 + 0.45, MAT.blackMetal, false);
+      addBox(g, 0.008, hMid, 0.008, iw / 2 + 0.001, hMid / 2, z0 + 0.93, MAT.blackMetal, false);
+    }
+
     function buildFurniture(layout, furniture) {
       const scale = (layout.meta && layout.meta.scale_px_per_m) || 60;
       for (const [roomKey, items] of Object.entries(furniture)) {
@@ -1174,6 +1379,14 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             addBox(g, iw, ih, id, 0, ih/2, 0, MAT.boucle);
           } else if (item.type === 'sanitary') {
             addBox(g, iw, ih, id, 0, ih/2, 0, MAT.sanitary);
+          } else if (model === 'kitchen_north_run') {
+            buildKitchenNorthRun(g, iw, id, ih);
+          } else if (model === 'kitchen_island') {
+            buildKitchenIsland(g, iw, id, ih);
+          } else if (model === 'counter_stool') {
+            buildCounterStool(g, ih);
+          } else if (model === 'stepped_cabinets') {
+            buildSteppedCabinets(g, iw, id, ih);
           } else if (roomKey === 'küche') {
             addBox(g, iw, ih, id, 0, ih/2, 0, item.id === 'island' ? MAT.oak : MAT.cabinetWhite);
           } else {

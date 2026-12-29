@@ -257,6 +257,8 @@ rooms:
     windows: []
     fixed_elements:
     - apartment entrance door (from stairwell)
+    - stepped 3-column matte-white tall cabinets facing East into kitchen (60 × 141 cm; 242 / 205 / 205 cm H)
+    - translucent white glass sliding door (Schiebetür) into master_bedroom with recessed chrome pulls
     notes:
     - entrée transitions directly into corridor without a door or threshold
     - kitchen is visible immediately on entry (open to plan_right)
@@ -346,8 +348,9 @@ rooms:
       w: 289
       h: 150
     walls:
-      plan_left: partition to entrée/corridor (kitchen units line this wall)
-      plan_top: interior to Treppenhaus (upper kitchen cabinets along this wall)
+      plan_left: concrete-look (Betonoptik) stub return wall continuing south from stairwell corner, then open to entrée/corridor
+        past stepped tall cabinets
+      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.25 m kitchen run along this wall)
       plan_right: open to living_room (no wall — continues to balkon glazing)
       plan_bottom: open to living_room (dotted/imaginary boundary)
     adjacent_to:
@@ -365,13 +368,18 @@ rooms:
       wall: plan_top
     windows: []
     fixed_elements:
-    - base cabinets & appliances along plan_left wall (facing corridor, ~2.5 m run × 0.6 m)
-    - upper + base cabinets along plan_top wall (~1.9 m run × 0.6 m)
-    - kitchen island (~1.35 m × 0.85 m) with 4-burner cooktop, centre of kitchen
+    - textured grey concrete-look (Betonoptik) plaster across north wall and west return wall
+    - 4.25 m north run — 45 cm tall matte-white pantry, 60 cm Miele stainless oven tower, dark anthracite stone counter w/
+      stainless sink & dishwasher, 4 upper wall cabinets (2 glass-front center units + dark inset panel on left), freestanding
+      brushed-stainless Bosch fridge/freezer
+    - kitchen island (215 × 122 × 90 cm, matte-white handleless base, warm wood butcherblock top, BORA center-downdraft induction
+      hob, circular pop-up power outlet, ~28 cm East wood overhang; 85 cm west of east balcony glazing, 145 cm north of Ø
+      21 cm corridor/balcony pillar line)
+    - 2× existing cream tufted high-back counter stools on chrome trumpet bases tucked along the East overhang
     notes:
-    - style: white/matte German-style units, wood island top (fixed)
+    - style: white/matte German-style handleless units, concrete-look backsplash wall, warm wood island top (fixed)
     - open-plan — visually continuous with living/dining area
-    - no exterior window (interior room)
+    - narrow east window strip visible beside the freestanding stainless Bosch fridge
   living_room:
     label: Wohnen / Essen — "The Salon"
     area_m2: 45
@@ -738,3 +746,16 @@ camera_angles:
   fov: 44
   ceiling: false
   photo: exterior_east_facade_2026_12.jpg
+- id: A9
+  label: A9 Kitchen
+  pos:
+  - 8.35
+  - 1.42
+  - 7.35
+  target:
+  - 10.35
+  - 1.05
+  - 5.15
+  fov: 56
+  ceiling: true
+  photo: kitchen_2026_12_island.jpg

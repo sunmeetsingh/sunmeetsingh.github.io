@@ -56,17 +56,17 @@
   <g fill="url(#wardrobe-X)" stroke="#666" stroke-width="1">
     <rect x="140" y="248" width="202" height="36" />
     <rect x="450" y="62" width="96" height="96" />
-    <rect x="450" y="248" width="36" height="150" />
-    <rect x="486" y="248" width="114" height="36" />
+    <rect x="450" y="248" width="255" height="36" />
+    <rect x="414" y="332" width="36" height="85" />
     <rect x="306" y="370" width="36" height="76" />
   </g>
 
   <!-- Kitchen Island -->
-  <rect x="540" y="340" width="80" height="50" fill="#fafafa" stroke="#888" stroke-width="1" />
-  <circle cx="560" cy="355" r="8" fill="none" stroke="#888" />
-  <circle cx="560" cy="375" r="8" fill="none" stroke="#888" />
-  <circle cx="580" cy="355" r="8" fill="none" stroke="#888" />
-  <circle cx="580" cy="375" r="8" fill="none" stroke="#888" />
+  <rect x="553" y="328" width="129" height="73" fill="#fafafa" stroke="#888" stroke-width="1" />
+  <circle cx="582" cy="352" r="8" fill="none" stroke="#888" />
+  <circle cx="582" cy="367" r="8" fill="none" stroke="#888" />
+  <circle cx="610" cy="352" r="8" fill="none" stroke="#888" />
+  <circle cx="610" cy="367" r="8" fill="none" stroke="#888" />
 
   <!-- ==================== FURNITURE ==================== -->
   <!-- Living Room Sofa (L-shape, scaled and shifted) -->
@@ -225,8 +225,8 @@
     <text x="202" y="705" font-weight="600">Zimmer</text>
     <text x="202" y="720" font-size="9" fill="#888" font-style="italic">Bedroom (ca. 14 m²)</text>
     <text x="415" y="175" font-weight="600">Entrée</text>
-    <text x="600" y="338" font-weight="600">Küche</text>
-    <text x="600" y="353" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
+    <text x="600" y="303" font-weight="600">Küche</text>
+    <text x="600" y="318" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
     <text x="590" y="450" font-weight="600">Wohnen / Essen</text>
     <text x="590" y="465" font-size="9" fill="#888" font-style="italic">Living / Dining room (ca. 45 m²)</text>
     <text x="590" y="781" font-weight="600">Wintergarten</text>
