@@ -1,8 +1,13 @@
 # Per-room furniture placement.
 # Coordinate system: cm from each room's plan_top-left corner (room origin).
-#   x = rightward (toward plan_right)
-#   y = downward (toward plan_bottom)
+#   x = rightward (toward plan_right / East)
+#   y = downward (toward plan_bottom / South)
 # Dimensions are footprint (top-down): w × d in cm.
+# Vertical metadata (for 2D elevations & Three.js 3D shell):
+#   height_cm    = overall piece height in cm
+#   elevation_cm = bottom height above floor (OKFF ±0) in cm (default 0)
+#   render_2d    = false skips rendering in 2D plan SVG overlay (used for items already
+#                  drawn in floorplan.svg, overhead fixtures, shelf/table-top objects, & rugs)
 # rotation in degrees, clockwise. Default 0.
 # `type` drives colour in the renderer (sofa, bed, table, chair, storage, sanitary, appliance, fixture, accent).
 # `status` (optional): purchased | planned | considering. Default planned.
@@ -13,86 +18,83 @@
 living_room:
   # Room: 472 × 522 cm (layout.yml bbox: x=450, y=398, w=283, h=313 @ 60 px/m), 242 cm ceiling confirmed.
   # Salamanca L-sofa (325 × 216 cm, depth 88 cm) is already drawn in floorplan.svg at x=250..467, y=177..502.
-  # Thick bottom pillar block sits at x=-46.7..-5, y=435..522; circular corridor pillar at (-25, 162); balcony pillar at (447, 162).
-  # K2: 2 columns (90 + 75 cm) + 3 vertical uprights (3 cm each) = 174 × 36 cm, flush north from 0.42 m pillar block.
-  - { id: k2_shelves,     type: storage, label: "Kriptonite K2", w: 36, d: 174, x: -42, y: 261, status: purchased }
-  - { id: tv_stand,       type: fixture, label: "TV (Eiffel)",   w: 36, d: 115, x: 4,   y: 290, status: purchased }
-  - { id: santiago_table, type: table,   label: "Santiago",      w: 68, d: 125, x: 265, y: 232, status: purchased }
-  - { id: wassily_1,      type: chair,   label: "Wassily",       w: 79, d: 69,  x: 315, y: 82,  rotation: 20,  status: purchased }
-  - { id: side_table,     type: table,   label: "Side Tbl",      w: 52, d: 52,  x: 242, y: 90,  status: considering }
-  - { id: wassily_2,      type: chair,   label: "Wassily",       w: 79, d: 69,  x: 145, y: 98,  rotation: -22, status: purchased }
-  - { id: floor_lamp,     type: accent,  label: "Lamp",          w: 36, d: 36,  x: 428, y: 112, status: considering }
+  # Thick bottom pillar block sits at x=-46.7..-5, y=435..522; circular corridor pillar at (-25.8, 161.7); balcony pillar at (446.7, 161.7).
+  # K2 (NikelShop #20894): 75 cm OUTER/NORTH bay (turntable, P1/P2 pothos) + 90 cm INNER/SOUTH bay against 0.42 m pillar (lamps, vase, LP) + 3×3 cm uprights = 174 × 36 × 242 cm.
+  - { id: salamanca_sofa,  type: sofa,    label: "Salamanca 325×216", w: 216, d: 325, x: 250, y: 177, height_cm: 94, seat_height_cm: 42, elevation_cm: 0, status: purchased, render_2d: false }
+  - { id: k2_shelves,      type: storage, label: "Kriptonite K2",     w: 36,  d: 174, x: -42, y: 261, height_cm: 242, elevation_cm: 0, status: purchased, bays_cm: [75, 90], upright_cm: 3, shelf_heights_cm: [40, 90, 140, 190], walnut_shelf_cm: 90 }
+  - { id: k2_plant_light,  type: fixture, label: "Soltech Grove ↑",   w: 12,  d: 46,  x: -30, y: 278, height_cm: 3, elevation_cm: 235, status: planned, render_2d: false }
+  - { id: plant_p1_pothos, type: accent,  label: "P1 Pothos",         w: 18,  d: 18,  x: -33, y: 276, height_cm: 28, elevation_cm: 190, status: purchased, render_2d: false }
+  - { id: plant_p2_pothos, type: accent,  label: "P2 Pothos",         w: 18,  d: 18,  x: -33, y: 310, height_cm: 26, elevation_cm: 190, status: purchased, render_2d: false }
+  - { id: tv_stand,        type: fixture, label: "TV (Eiffel)",       w: 36,  d: 115, x: 4,   y: 290, height_cm: 138, elevation_cm: 0, status: purchased }
+  - { id: santiago_table,  type: table,   label: "Santiago",          w: 68,  d: 125, x: 265, y: 232, height_cm: 39, elevation_cm: 0, status: purchased }
+  - { id: wassily_1,       type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 315, y: 82,  rotation: 20,  height_cm: 73, elevation_cm: 0, status: purchased }
+  - { id: thonet_b9,       type: table,   label: "Thonet B9",         w: 45,  d: 65,  x: 246, y: 84,  height_cm: 50.5, elevation_cm: 0, status: purchased }
+  - { id: wassily_2,       type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 145, y: 98,  rotation: -22, height_cm: 73, elevation_cm: 0, status: purchased }
+  - { id: floor_lamp,      type: accent,  label: "Lamp",              w: 36,  d: 36,  x: 428, y: 112, height_cm: 185, elevation_cm: 0, status: considering }
+  - { id: living_rug,      type: accent,  label: "Wool Rug 300×400",  w: 300, d: 400, x: 155, y: 78,  height_cm: 1, elevation_cm: 0, status: planned, render_2d: false }
 
 wintergarten:
   # Room: 635 × 250 cm. Pillar (42 × 195) sits just OUTSIDE plan_top-left corner (in corridor).
-  # Furniture concentrated in the western 4.76m (the partitioned dining zone).
-  - { id: dining_table,    type: table,    label: "Dining 200×90", w: 200, d: 90,  x: 130, y: 80 }
-  - { id: chair_n1,        type: chair,    label: "",              w: 50,  d: 45,  x: 140, y: 25 }
-  - { id: chair_n2,        type: chair,    label: "",              w: 50,  d: 45,  x: 205, y: 25 }
-  - { id: chair_n3,        type: chair,    label: "",              w: 50,  d: 45,  x: 270, y: 25 }
-  - { id: chair_s1,        type: chair,    label: "",              w: 50,  d: 45,  x: 140, y: 180 }
-  - { id: chair_s2,        type: chair,    label: "",              w: 50,  d: 45,  x: 205, y: 180 }
-  - { id: chair_s3,        type: chair,    label: "",              w: 50,  d: 45,  x: 270, y: 180 }
-  - { id: pendant,         type: fixture,  label: "Pendant ↑",     w: 50,  d: 50,  x: 205, y: 100 }
-  - { id: plant_1,         type: accent,   label: "Plant",         w: 50,  d: 50,  x: 560, y: 30 }
-  - { id: plant_2,         type: accent,   label: "Plant",         w: 50,  d: 50,  x: 560, y: 170 }
+  # Solid white plaster ceiling (~239 cm inner, ~237.4 cm outer). White Ø 20 cm column at (472, 18).
+  # Furniture concentrated in the western 4.76 m (the partitioned dining zone).
+  - { id: dining_table,       type: table,   label: "Slim Oak 185×85", w: 185, d: 85,  x: 138, y: 82,  height_cm: 74, top_thickness_cm: 2.1, elevation_cm: 0, status: considering }
+  - { id: chair_n1,           type: chair,   label: "",                w: 48,  d: 46,  x: 162, y: 32,  height_cm: 78, elevation_cm: 0, status: considering }
+  - { id: chair_n2,           type: chair,   label: "",                w: 48,  d: 46,  x: 242, y: 32,  height_cm: 78, elevation_cm: 0, status: considering }
+  - { id: chair_s1,           type: chair,   label: "",                w: 48,  d: 46,  x: 162, y: 172, height_cm: 78, elevation_cm: 0, status: considering }
+  - { id: chair_s2,           type: chair,   label: "",                w: 48,  d: 46,  x: 242, y: 172, height_cm: 78, elevation_cm: 0, status: considering }
+  - { id: pendant,            type: fixture, label: "Pendant ↑",       w: 120, d: 12,  x: 170, y: 118, height_cm: 8,  elevation_cm: 155, status: considering }
+  - { id: wg_rug,             type: accent,  label: "Wool Rug 220×300", w: 300, d: 220, x: 80, y: 15,  height_cm: 1,  elevation_cm: 0, status: planned, render_2d: false }
+  - { id: plant_p3_rubber,    type: accent,  label: "P3 Ficus",        w: 42,  d: 42,  x: 420, y: 24,  height_cm: 125, elevation_cm: 0, status: purchased }
+  - { id: plant_p4_coral,     type: accent,  label: "P4 Coral Berry",  w: 22,  d: 22,  x: 205, y: 112, height_cm: 32, elevation_cm: 74, status: purchased, render_2d: false }
+  - { id: plant_p5_peperomia, type: accent,  label: "P5 Peperomia",    w: 20,  d: 20,  x: 238, y: 114, height_cm: 20, elevation_cm: 74, status: purchased, render_2d: false }
 
 corridor:
   # Bar nook: dead-end south alcove (125 cm wide × 195 cm deep below pillar at y=445).
   # Bespoke 120 × 60 cm 60/60 split console flush against south end wall (y=580–640).
-  - { id: wine_cooler,      type: appliance, label: "Wine 60",     w: 60,  d: 60,  x: 0,   y: 580, status: planned }
-  - { id: bar_console,      type: storage,   label: "Bar 60",      w: 60,  d: 60,  x: 60,  y: 580, status: planned }
-  - { id: bar_upper,        type: fixture,   label: "Display ↑",   w: 120, d: 32,  x: 0,   y: 608, status: planned }
+  - { id: wine_cooler,      type: appliance, label: "Wine 60",     w: 60,  d: 60,  x: 0,   y: 580, height_cm: 88, elevation_cm: 0,   status: planned }
+  - { id: bar_console,      type: storage,   label: "Bar 60",      w: 60,  d: 60,  x: 60,  y: 580, height_cm: 90, elevation_cm: 0,   status: planned }
+  - { id: bar_upper,        type: fixture,   label: "Display ↑",   w: 120, d: 32,  x: 0,   y: 608, height_cm: 40, elevation_cm: 148, status: planned }
 
 master_bedroom:
   # Room: 467 × 350 cm. plan_top wall = built-in wardrobe (along bath wall).
   # Bed against plan_bottom wall.
-  - { id: wardrobe,        type: storage,  label: "Built-in Wardrobe", w: 340, d: 60,  x: 80,  y: 0 }
-  - { id: king_bed,        type: bed,      label: "King Bed 180×210",  w: 180, d: 210, x: 145, y: 140 }
-  - { id: nightstand_l,    type: storage,  label: "NS",                w: 50,  d: 40,  x: 90,  y: 200 }
-  - { id: nightstand_r,    type: storage,  label: "NS",                w: 50,  d: 40,  x: 325, y: 200 }
-  - { id: foot_bench,      type: accent,   label: "Foot Bench",        w: 140, d: 40,  x: 165, y: 90 }
+  - { id: wardrobe,        type: storage,  label: "Built-in Wardrobe", w: 340, d: 60,  x: 80,  y: 0,   height_cm: 242, elevation_cm: 0 }
+  - { id: king_bed,        type: bed,      label: "King Bed 180×210",  w: 180, d: 210, x: 145, y: 140, height_cm: 105, elevation_cm: 0 }
+  - { id: nightstand_l,    type: storage,  label: "NS",                w: 50,  d: 40,  x: 90,  y: 200, height_cm: 48,  elevation_cm: 0 }
+  - { id: nightstand_r,    type: storage,  label: "NS",                w: 50,  d: 40,  x: 325, y: 200, height_cm: 48,  elevation_cm: 0 }
+  - { id: foot_bench,      type: accent,   label: "Foot Bench",        w: 140, d: 40,  x: 165, y: 90,  height_cm: 44,  elevation_cm: 0 }
 
 home_office:
   # Room: 467 × 270 cm.
-  # plan_left: exterior wall, window centered at y≈135 cm.
+  # plan_left: exterior wall (west), window centered at y≈135 cm.
   # plan_right: corridor door at BOTTOM of right wall (y≈200–270 cm). Keep x=405–467, y=200–270 clear.
-  # plan_top: wall to master_bedroom (no door). plan_bottom: wall to guest_bedroom (no door).
-  #
-  # Design: desk along plan_top wall, right-aligned — person faces room (window to left, sofa ahead).
-  # L-sofa/daybed in plan_bottom/plan_left corner:
-  #   main section (220×90) along plan_bottom — 90 cm deep enough to sleep on (daybed use).
-  #   chaise return (90×100) along plan_left wall at y=80–180 — centred on window, open face
-  #   toward room. Low-profile back (≤70 cm) keeps wall above chaise free for artwork.
-  # Open floor ~220×100 cm in centre — clear path from door to desk.
-  - { id: oako_desk,       type: table,    label: "OAKO Desk 140×80", w: 140, d: 80,  x: 307, y: 0,   status: purchased }
-  - { id: l_sofa_main,     type: sofa,     label: "L-Sofa / Daybed",  w: 220, d: 90,  x: 0,   y: 180  }
-  - { id: l_sofa_chaise,   type: sofa,     label: "",                  w: 90,  d: 100, x: 0,   y: 80   }
+  - { id: oako_desk,       type: table,    label: "OAKO Desk 140×80", w: 140, d: 80,  x: 307, y: 0,   height_cm: 74, elevation_cm: 0, status: purchased }
+  - { id: l_sofa_main,     type: sofa,     label: "L-Sofa / Daybed",  w: 220, d: 90,  x: 0,   y: 180, height_cm: 67, elevation_cm: 0 }
+  - { id: l_sofa_chaise,   type: sofa,     label: "",                  w: 90,  d: 100, x: 0,   y: 80,  height_cm: 67, elevation_cm: 0 }
 
 guest_bedroom:
-  # Room: 467 × 270 cm. Window on plan_left, exterior also on plan_bottom (corner room).
-  # Bed away from window — against plan_top wall.
-  - { id: queen_bed,       type: bed,      label: "Queen Bed",     w: 160, d: 200, x: 150, y: 10 }
-  - { id: nightstand,      type: storage,  label: "NS",            w: 40,  d: 40,  x: 110, y: 30 }
+  # Room: 467 × 270 cm. Window on plan_left (west), exterior also on plan_bottom (south).
+  - { id: queen_bed,       type: bed,      label: "Queen Bed",     w: 160, d: 200, x: 150, y: 10, height_cm: 95, elevation_cm: 0 }
+  - { id: nightstand,      type: storage,  label: "NS",            w: 40,  d: 40,  x: 110, y: 30, height_cm: 48, elevation_cm: 0 }
 
 küche:
   # Room: 482 × 250 cm. No exterior window. White/matte units, wood island top.
-  - { id: base_cabinets_L, type: storage,  label: "Base Cab.",     w: 60,  d: 250, x: 0,   y: 0 }
-  - { id: upper_cab_T,     type: storage,  label: "Upper Cab.",    w: 200, d: 60,  x: 60,  y: 0 }
-  - { id: island,          type: appliance, label: "Island + Hob", w: 135, d: 85,  x: 150, y: 153 }
+  - { id: base_cabinets_L, type: storage,  label: "Base Cab.",     w: 60,  d: 250, x: 0,   y: 0,   height_cm: 90,  elevation_cm: 0 }
+  - { id: upper_cab_T,     type: storage,  label: "Upper Cab.",    w: 200, d: 60,  x: 60,  y: 0,   height_cm: 220, elevation_cm: 0 }
+  - { id: island,          type: appliance, label: "Island + Hob", w: 135, d: 85,  x: 150, y: 153, height_cm: 90,  elevation_cm: 0 }
 
 bad:
   # Room: 245 × 305 cm. en-suite to master.
-  - { id: bathtub,         type: sanitary, label: "Bathtub",       w: 160, d: 75,  x: 5,   y: 5 }
-  - { id: washbasin,       type: sanitary, label: "Basin",         w: 50,  d: 65,  x: 195, y: 90 }
-  - { id: toilet,          type: sanitary, label: "WC",            w: 35,  d: 60,  x: 200, y: 220 }
+  - { id: bathtub,         type: sanitary, label: "Bathtub",       w: 160, d: 75,  x: 5,   y: 5,   height_cm: 58, elevation_cm: 0 }
+  - { id: washbasin,       type: sanitary, label: "Basin",         w: 50,  d: 65,  x: 195, y: 90,  height_cm: 85, elevation_cm: 0 }
+  - { id: toilet,          type: sanitary, label: "WC",            w: 35,  d: 60,  x: 200, y: 220, height_cm: 78, elevation_cm: 0 }
 
 dusche:
   # Room: 217 × 305 cm. Guest WC + laundry.
-  - { id: shower,          type: sanitary, label: "Shower",        w: 140, d: 100, x: 0,   y: 0 }
-  - { id: wm_tu,           type: appliance, label: "WM/TU",        w: 75,  d: 100, x: 140, y: 0 }
-  - { id: washbasin,       type: sanitary, label: "Basin",         w: 50,  d: 65,  x: 0,   y: 120 }
-  - { id: toilet,          type: sanitary, label: "WC",            w: 35,  d: 60,  x: 0,   y: 220 }
+  - { id: shower,          type: sanitary, label: "Shower",        w: 140, d: 100, x: 0,   y: 0,   height_cm: 210, elevation_cm: 0 }
+  - { id: wm_tu,           type: appliance, label: "WM/TU",        w: 75,  d: 100, x: 140, y: 0,   height_cm: 175, elevation_cm: 0 }
+  - { id: washbasin,       type: sanitary, label: "Basin",         w: 50,  d: 65,  x: 0,   y: 120, height_cm: 85,  elevation_cm: 0 }
+  - { id: toilet,          type: sanitary, label: "WC",            w: 35,  d: 60,  x: 0,   y: 220, height_cm: 78,  elevation_cm: 0 }
 
 # Empty placeholders (no furniture planned yet but room exists in layout.yml):
 balkon: []

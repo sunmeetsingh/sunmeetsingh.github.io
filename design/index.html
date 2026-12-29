@@ -903,17 +903,157 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
     }
     .wg-ref-link:hover { color: var(--ink); border-color: var(--ink); }
 
+    /* ── Elevations & Plants ───────────────────────────────── */
+    .elev-stage {
+      position: relative;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .elev-stage img {
+      width: 100%;
+      display: block;
+    }
+    .k2-photo-card {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .k2-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .k2-photo-card:hover img { transform: scale(1.02); }
+    .launch-3d-card {
+      background: linear-gradient(135deg, #1E2421 0%, #2D4A3E 100%);
+      color: #F4F1EC;
+      border: 1px solid #243C32;
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+    .launch-3d-card .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B7D4C5;
+    }
+    .launch-3d-card h3 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .launch-3d-card p {
+      font-size: 0.8rem;
+      color: rgba(244, 241, 236, 0.82);
+      line-height: 1.5;
+    }
+    .btn-3d {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #EFECE6;
+      color: #161615;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 2px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-3d:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    .plants-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .plant-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .plant-thumb {
+      border-radius: 5px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+    }
+    .plant-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .plant-thumb:hover img { transform: scale(1.04); }
+    .plant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .plant-id {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--forest);
+      font-weight: 600;
+    }
+    .plant-name { font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
+    .plant-species { font-family: var(--serif); font-style: italic; font-size: 0.76rem; color: var(--ink-2); }
+    .plant-meta { font-size: 0.71rem; color: var(--ink-3); line-height: 1.4; }
+    .plant-light-banner {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .plant-light-photo {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .plant-light-photo img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
     /* ── Responsive ────────────────────────────────────────── */
     @media (max-width: 960px) {
-      .hero, .salon-grid, .rooms-grid, .projects-grid { grid-template-columns: 1fr; }
+      .hero, .salon-grid, .rooms-grid, .projects-grid, .plant-light-banner { grid-template-columns: 1fr; }
       .tenets-grid { grid-template-columns: repeat(2, 1fr); }
-      .wg-refs-grid { grid-template-columns: repeat(3, 1fr); }
+      .wg-refs-grid, .plants-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
       .page { padding: 28px 16px 64px; }
       .nav-inner { padding: 0 16px; }
       .tenets-grid { grid-template-columns: 1fr; }
-      .wg-refs-grid { grid-template-columns: repeat(2, 1fr); }
+      .wg-refs-grid, .plants-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-brand-tag { display: none; }
     }
   </style>
@@ -930,11 +1070,14 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       <div class="nav-links">
         <a href="#salon">Salon</a>
         <a href="#wintergarten">Wintergarten</a>
+        <a href="#elevations">Elevations</a>
+        <a href="#plants">Plants</a>
         <a href="#style">Style</a>
         <a href="#floorplan">Floor Plan</a>
         <a href="#rooms">Rooms</a>
         <a href="#ideas">Curated Ideas</a>
         <a href="#projects">Projects</a>
+        <a href="/design/3d/" class="nav-ext">3D Shell ↗</a>
         <a href="/design/bar/" class="nav-ext">Bar Console ↗</a>
         <a href="/zwyssigstrasse/" class="nav-ext">Heating ↗</a>
       </div>
@@ -966,17 +1109,17 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
           Built around large-format dark anthracite stone tiles, smooth warm-white walls, and floor-to-ceiling sheer drapery, the apartment pairs generous bouclé and veined ceramic volumes with matte-black architectural metalwork and deliberate Bauhaus chrome icons.
         </p>
         <div class="hero-pills">
-          <span class="pill"><span class="dot dot-owned"></span>5 Living Anchors Owned</span>
+          <span class="pill"><span class="dot dot-owned"></span>6 Living Anchors Owned</span>
           <span class="pill"><span class="dot dot-owned"></span>Wintergarten Installed · Dec 2026</span>
-          <span class="pill"><span class="dot dot-ready"></span>Bar Niche Specs Ready</span>
+          <a href="/design/3d/" class="pill" style="text-decoration:none;"><span class="dot dot-ready"></span>Interactive 3D Shell ↗</a>
         </div>
       </div>
 
       <figure class="photo-frame">
-        <img src="/design/living_room_actual.jpg" alt="Actual living salon showing BoConcept Salamanca sofa and Santiago coffee table on dark anthracite tiles">
+        <img src="/design/living_room_actual.jpg" alt="Actual living salon showing BoConcept Salamanca sofa, Santiago coffee table, Knoll Wassily chairs, and installed Wintergarten Aldura Slide partition">
         <figcaption class="photo-cap">
-          <span>The Living Salon · BoConcept Salamanca &amp; Santiago on dark anthracite stone</span>
-          <span>Nov 2026</span>
+          <span>The Living Salon · Salamanca, Santiago, Wassily &amp; installed Aldura Slide</span>
+          <span>Dec 2026</span>
         </figcaption>
       </figure>
     </section>
@@ -1017,7 +1160,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
           <div class="card">
             <div class="study-card-title">
               <span>Owned Living Room Anchors</span>
-              <span class="badge badge-owned">5 Owned</span>
+              <span class="badge badge-owned">6 Owned</span>
             </div>
             <p class="study-p">
               Every piece keeps the dark anthracite floor open underneath—no bulky media boxes or heavy pedestals.
@@ -1026,7 +1169,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
               <li><strong>BoConcept Salamanca Ecksofa</strong><span>White Lucca 3321 · 325×216 cm</span></li>
               <li><strong>BoConcept Santiago Table</strong><span>Veined ceramic · fluted taupe</span></li>
               <li><strong>2× Knoll Wassily (Breuer, 1925)</strong><span>Chrome steel · black leather</span></li>
-              <li><strong>Kriptonite K2 Shelving</strong><span>Matte black · 174 × 36 cm (90+75 bays), corridor divider</span></li>
+              <li><strong>Thonet B9 Side Table (Breuer)</strong><span>Chrome steel · white top, 65×45 cm</span></li>
+              <li><strong>Kriptonite K2 Shelving</strong><span>174×36×242 cm · 75+90 bays · 4 shelves w/ Walnut</span></li>
               <li><strong>FITUEYES Eiffel TV Stand</strong><span>Matte black &amp; wood easel</span></li>
             </ul>
           </div>
@@ -1053,15 +1197,15 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
 
           <div class="card">
             <div class="study-card-title">
-              <span>Side Table &amp; Next Priority Layer</span>
-              <span class="badge badge-open">Considering</span>
+              <span>Next Priority Layer</span>
+              <span class="badge badge-considering">Active</span>
             </div>
             <ul class="study-list">
-              <li><strong>Zanotta Servomuto (Castiglioni)</strong><span>Ø 50 × H 46 cm · best Wassily reach</span></li>
-              <li><strong>Zanotta Cumano (Castiglioni)</strong><span>Ø 55 × H 70 cm · tall corner perch</span></li>
-              <li><strong>Gubi TS Marble (#1241)</strong><span>Ø 55 × H 41 cm · deep green accent</span></li>
-              <li><strong>Thonet B9 (#1293, Breuer)</strong><span>65×45 × H 50.5 cm · chrome Bauhaus</span></li>
-              <li><strong>Flatweave Wool Rug (Priority #1)</strong><span>300 × 400 cm · warm stone/oatmeal</span></li>
+              <li><strong>Flatweave Wool Rug (Priority #1)</strong><span>300×400 cm · warm stone/greige · UFH underlay</span></li>
+              <li><strong>Rug Shortlist</strong><span>Tisca · Kasthall · Nordic Knots · Kvadrat · Benuta</span></li>
+              <li><strong>K2 Plant Light (Selected)</strong><span>Soltech Grove · 3000K · no-drill top rail</span></li>
+              <li><strong>Thonet B9 Glides (Pending)</strong><span>Clip-on plastic tube glides (~20 mm OD)</span></li>
+              <li><strong>Optional Accent Table</strong><span>Zanotta Servomuto / Gubi TS green marble</span></li>
             </ul>
           </div>
         </div>
@@ -1194,11 +1338,126 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 3: Style Language & Materiality ───────────── -->
+    <!-- ── Section 3: 2D Orthographic Elevations & 3D Shell ───── -->
+    <section id="elevations" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">03 · Vertical Architecture &amp; 3D Model</div>
+          <h2 class="sec-title">Orthographic 2D Elevations &amp; Interactive 3D Shell</h2>
+        </div>
+        <span class="sec-meta">1:1 scale SVGs generated from layout.yml + furniture.yml · 242 cm ceiling</span>
+      </div>
+
+      <div class="salon-grid">
+        <div class="canvas-card">
+          <div class="controls-bar">
+            <div class="seg-group" role="tablist" aria-label="Wall elevation views">
+              <button class="seg-btn active" data-elev-view="k2" type="button">Living / K2 Wall</button>
+              <button class="seg-btn" data-elev-view="wintergarten" type="button">Wintergarten Wall</button>
+              <button class="seg-btn" data-elev-view="bar" type="button">Bar Niche (v7 Oak)</button>
+            </div>
+          </div>
+
+          <div class="elev-stage">
+            <button class="rd-expand-btn" id="elev-expand-btn" type="button" title="Expand elevation" aria-label="Expand elevation">
+              <svg width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 3.5V1h2.5M6.5 1H9v2.5M9 6.5V9H6.5M3.5 9H1V6.5"/>
+              </svg>
+            </button>
+            <img id="elev-preview-img" src="/design/elevations/living_k2_wall.svg" alt="Orthographic elevation of the living room Kriptonite K2 divider wall">
+          </div>
+
+          <div class="canvas-note">
+            <span id="elev-preview-caption">Corridor → Salon (Angle A3): 75 cm outer/north bay (turntable &amp; P1/P2 pothos), 90 cm inner/south bay against the 0.42 m pillar (lamps, green vase &amp; LPs), 4 shelves/bay with Canaletto Walnut at +900 mm, and no-drill Soltech Grove rail.</span>
+            <span style="font-family:var(--mono); font-size:0.68rem;">Click expand icon for full view</span>
+          </div>
+        </div>
+
+        <div class="study-stack">
+          <div class="card">
+            <div class="study-card-title">
+              <span>Built Kriptonite K2 (Dec 2026)</span>
+              <span class="badge badge-owned">Installed</span>
+            </div>
+            <div class="k2-photo-card" data-zoom-src="/design/photos/living_k2_full.jpg" data-zoom-title="Kriptonite K2 — 4-Shelf Canaletto Walnut Build (Dec 2026)">
+              <img src="/design/photos/living_k2_full.jpg" alt="Built matte-black Kriptonite K2 shelving with Canaletto Walnut tier, turntable, cordless lamps, pothos, and pillar double spotlight" loading="lazy">
+            </div>
+            <p class="study-p">
+              Anchored floor-to-ceiling at <strong>242 cm</strong>: <strong>75 cm</strong> outer bay holds the black turntable and <em>P1/P2</em> pothos; <strong>90 cm</strong> inner bay meets the structural pillar with slim black cordless lamps, green vase, and LPs. Two spare black metal shelves are stored.
+            </p>
+          </div>
+
+          <div class="launch-3d-card">
+            <span class="eyebrow">Interactive Three.js 0.170.0</span>
+            <h3>Explore the Full 3D Apartment Shell</h3>
+            <p>
+              Orbit the full ~100 m² floorplan driven directly by <code>layout.yml</code> and <code>furniture.yml</code>. Slide the RAL 7016 Aldura partition open/closed, toggle the 242 cm ceiling slab, switch dining table bases (Open Black vs Slim Chrome), and jump to canonical camera angles A1–A7.
+            </p>
+            <a href="/design/3d/" class="btn-3d">Launch 3D Apartment Shell ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 4: Indoor Plants & K2 Plant Lighting ───────── -->
+    <section id="plants" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">04 · Living Greenery &amp; Grow Lighting</div>
+          <h2 class="sec-title">Indoor Plants (P1–P5) &amp; K2 Plant Lighting</h2>
+        </div>
+        <span class="sec-meta">Baseline catalog · Dec 2026</span>
+      </div>
+
+      <div class="plants-grid">
+        {% for plant in site.data.design_plants %}
+        <article class="plant-card">
+          <div class="plant-thumb" data-zoom-src="{{ plant.photo }}" data-zoom-title="{{ plant.id }} — {{ plant.name }} ({{ plant.species }})">
+            <img src="{{ plant.photo }}" alt="{{ plant.alt }}" loading="lazy">
+          </div>
+          <div class="plant-head">
+            <span class="plant-id">{{ plant.id }}</span>
+            <span class="badge {{ plant.status_class }}">{{ plant.status }}</span>
+          </div>
+          <div>
+            <div class="plant-name">{{ plant.name }}</div>
+            <div class="plant-species">{{ plant.species }}</div>
+          </div>
+          <div class="plant-meta">
+            <div><strong>Spot:</strong> {{ plant.location }}</div>
+            <div><strong>Light:</strong> {{ plant.light }}</div>
+            <div><strong>Water:</strong> {{ plant.watering }}</div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="card plant-light-banner">
+        <div>
+          <div class="study-card-title">
+            <span>Selected K2 Grow Light — Soltech Grove</span>
+            <span class="badge badge-considering">No-Drill Plan</span>
+          </div>
+          <p class="study-p">
+            Replacing the temporary IKEA gooseneck clamp lamp on the K2 top shelf with a slim <strong>25 mm matte-black linear bar</strong> in warm <strong>3000K</strong>—blending with the existing 2700K double pillar spotlight while aiming light strictly downward (zero glare toward the sofa or TV).
+          </p>
+          <ul class="study-list">
+            <li><strong>Mounting</strong><span>No-drill 20×20 mm matte-black aluminum top rail bolted across K2 uprights</span></li>
+            <li><strong>Smart Schedule</strong><span>Shelly Plug S Gen3 automation (daytime growth cycle, evening off)</span></li>
+            <li><strong>Future Expansion</strong><span>Clip a 2nd Grove bar onto the 90 cm right bay with the connector kit</span></li>
+          </ul>
+        </div>
+        <div class="plant-light-photo" data-zoom-src="/design/photos/living_k2_plants.jpg" data-zoom-title="K2 Top Shelf — Current Temporary Lamp &amp; P1/P2 Pothos">
+          <img src="/design/photos/living_k2_plants.jpg" alt="Close-up of Kriptonite K2 top shelf with two Golden Pothos plants and matte-black double wall spotlight" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Section 5: Style Language & Materiality ───────────── -->
     <section id="style" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">03 · Design System (v7)</div>
+          <div class="sec-eyebrow">05 · Design System (v7)</div>
           <h2 class="sec-title">Style Language — Architectural Soft-Modernism</h2>
         </div>
         <span class="sec-meta">BoConcept × Kriptonite × Knoll/Bauhaus × Italian Lighting</span>
@@ -1298,11 +1557,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 4: Master Floor Plan ──────────────────────── -->
+    <!-- ── Section 6: Master Floor Plan ──────────────────────── -->
     <section id="floorplan" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">04 · Architectural Plan</div>
+          <div class="sec-eyebrow">06 · Architectural Plan</div>
           <h2 class="sec-title">Master Floor Plan</h2>
         </div>
         <span class="sec-meta">1. Obergeschoss · proportional SVG (60 px/m)</span>
@@ -1312,152 +1571,44 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 5: Rooms & Scaled Spatial Diagrams ────────── -->
+    <!-- ── Section 7: Rooms & Scaled Spatial Diagrams ────────── -->
     <section id="rooms" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">05 · Room-by-Room Blueprint</div>
+          <div class="sec-eyebrow">07 · Room-by-Room Blueprint</div>
           <h2 class="sec-title">Rooms &amp; Spatial Layouts</h2>
         </div>
         <span class="sec-meta">Solid border = owned · dashed border = considering / planned</span>
       </div>
 
       <div class="rooms-grid">
-
-        <!-- Living Room -->
+        {% for room in site.data.design_rooms %}
         <article class="room-card">
           <div class="room-head">
             <div>
-              <h3 class="room-title">Living Salon</h3>
-              <div class="room-dims">45 m² open-plan · 472 × 522 cm lounge bay</div>
+              <h3 class="room-title">{{ room.title }}</h3>
+              <div class="room-dims">{{ room.dims }}</div>
             </div>
-            <span class="badge badge-owned">5 Owned</span>
+            <span class="badge {{ room.badge_class }}">{{ room.badge }}</span>
           </div>
-          <div class="room-diagram" data-room="living_room">
+          <div class="room-diagram" data-room="{{ room.key }}"{% if room.view %} data-view="{{ room.view }}"{% endif %}>
             <div class="rd-loading">Loading layout…</div>
           </div>
           <ul class="room-items">
-            <li><span><strong>BoConcept Salamanca</strong> — white Lucca 3321, 325×216 cm</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>BoConcept Santiago</strong> — veined ceramic, fluted taupe</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>2× Knoll Wassily</strong> — chromed steel, black leather</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>Kriptonite K2</strong> — matte black 174×36 cm (90+75 bays), corridor divider</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>FITUEYES Eiffel</strong> — matte black &amp; wood TV easel</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>Flatweave Wool Rug</strong> — warm stone, 300×400 cm (Priority #1)</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Lighting</strong> — Flos Parentesi / Toio / Glo-Ball F3 (#1149) / Stylos (#1032) / Twiggy</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Side Table</strong> — Servomuto / Gubi TS green marble / Thonet B9</span><span class="badge badge-considering">Considering</span></li>
+            {% for item in room.items %}
+            <li><span><strong>{{ item.name }}</strong> — {{ item.spec }}</span><span class="badge {{ item.status_class }}">{{ item.status }}</span></li>
+            {% endfor %}
           </ul>
         </article>
-
-        <!-- Wintergarten Dining -->
-        <article class="room-card">
-          <div class="room-head">
-            <div>
-              <h3 class="room-title">Wintergarten Dining</h3>
-              <div class="room-dims">~11.5 m² · 4.76 × 2.50 m bay behind Aldura Slide</div>
-            </div>
-            <span class="badge badge-open">Planning</span>
-          </div>
-          <div class="room-diagram" data-room="wintergarten">
-            <div class="rd-loading">Loading layout…</div>
-          </div>
-          <ul class="room-items">
-            <li><span><strong>Dining Table</strong> — slim warm oak 170–190×85 cm (Pyramid 02 / Muuto 70/70 / USM Haller / Plate)</span><span class="badge badge-considering">Shortlisted</span></li>
-            <li><span><strong>4–6× Dining Chairs</strong> — Horgen Glarus Einpunkt, S533, or J39 (4 daily, 6 guests)</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Pendant Light</strong> — slim linear bar, compact saucer/opal, or Semi Ø 70 cm</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Flatweave Wool Rug</strong> — warm stone/oatmeal, ~220×300 cm</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Architectural Plants</strong> — 2–3 sculptural planters</span><span class="badge badge-open">Open</span></li>
-          </ul>
-        </article>
-
-        <!-- Bar & Coffee Station -->
-        <article class="room-card">
-          <div class="room-head">
-            <div>
-              <h3 class="room-title">Coffee &amp; Bar Niche</h3>
-              <div class="room-dims">125 × 195 cm south corridor alcove · 120 × 60 cm unit</div>
-            </div>
-            <span class="badge badge-owned">Specs Ready</span>
-          </div>
-          <div class="room-diagram" data-room="corridor" data-view="bar_nook">
-            <div class="rd-loading">Loading layout…</div>
-          </div>
-          <ul class="room-items">
-            <li><span><strong>60/60 Joinery</strong> — black surround, closed oak drawers (render_oak)</span><span class="badge badge-owned">Spec Ready</span></li>
-            <li><span><strong>60 cm Wine Cooler</strong> — dual-zone front-breathing undercounter</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Counter &amp; Smoked Display</strong> — 20 mm light quartz + 2700K LED</span><span class="badge badge-owned">Spec Ready</span></li>
-            <li><span><strong>Acoustic Slatted Backdrop</strong> — oak slats on black felt</span><span class="badge badge-owned">Spec Ready</span></li>
-          </ul>
-        </article>
-
-        <!-- Home Office -->
-        <article class="room-card">
-          <div class="room-head">
-            <div>
-              <h3 class="room-title">Home Office</h3>
-              <div class="room-dims">14 m² middle room · 465 × 270 cm</div>
-            </div>
-            <span class="badge badge-owned">1 Owned</span>
-          </div>
-          <div class="room-diagram" data-room="home_office">
-            <div class="rd-loading">Loading layout…</div>
-          </div>
-          <ul class="room-items">
-            <li><span><strong>OAKO Alive Oak Desk</strong> — 140×80 cm live-edge oak, black motor</span><span class="badge badge-owned">Owned</span></li>
-            <li><span><strong>L-Sofa / Daybed</strong> — HAY Mags Soft or Muuto Outline, back &le;70 cm</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Desk Chair</strong> — Vitra EA 208 Soft Pad (#1719) or HAY AAC22</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Task &amp; Side Pieces</strong> — Kaiser Idell / Zett lamp, USM pedestal, travertine</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Artwork</strong> — Picasso <em>Bouquet de Fleurs</em> (1958, above chaise)</span><span class="badge badge-considering">Considering</span></li>
-          </ul>
-        </article>
-
-        <!-- Master Bedroom -->
-        <article class="room-card">
-          <div class="room-head">
-            <div>
-              <h3 class="room-title">Master Bedroom</h3>
-              <div class="room-dims">16 m² · 465 × 350 cm · en-suite to Bad</div>
-            </div>
-            <span class="badge badge-open">Planning</span>
-          </div>
-          <div class="room-diagram" data-room="master_bedroom">
-            <div class="rd-loading">Loading layout…</div>
-          </div>
-          <ul class="room-items">
-            <li><span><strong>King Bed (180×200 cm)</strong> — upholstered wool/linen headboard</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Foot Bench &amp; Nightstands</strong> — dark leather/wool + oiled oak</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Lighting &amp; Mirror</strong> — Fontana Arte 1853 pair / Magis Officina mirror</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Wool Rug &amp; Blackout Drapery</strong> — 200×300 cm + floor-to-ceiling</span><span class="badge badge-open">Open</span></li>
-          </ul>
-        </article>
-
-        <!-- Guest Bedroom + Entry/Kitchen -->
-        <article class="room-card">
-          <div class="room-head">
-            <div>
-              <h3 class="room-title">Guest Bedroom, Kitchen &amp; Entry</h3>
-              <div class="room-dims">14 m² corner bedroom (465 × 270 cm) + kitchen island &amp; entrée</div>
-            </div>
-            <span class="badge badge-open">Planning</span>
-          </div>
-          <div class="room-diagram" data-room="guest_bedroom">
-            <div class="rd-loading">Loading layout…</div>
-          </div>
-          <ul class="room-items">
-            <li><span><strong>Guest Queen Bed (160×200 cm)</strong> — Bauhaus black steel (#1566) or oak</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Guest Nightstand &amp; Wool Rug</strong> — oiled oak + 160×230 cm wool</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>Kitchen Island Stools</strong> — 2× Vitra Tabouret Haut (#1396, H 66 cm)</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Entrée Coat Storage</strong> — Lehni matte-black wall rack (#1648, W 51 cm)</span><span class="badge badge-considering">Considering</span></li>
-          </ul>
-        </article>
-
+        {% endfor %}
       </div>
     </section>
 
-    <!-- ── Section 6: Curated Ideas & Sourcing ───────────────── -->
+    <!-- ── Section 8: Curated Ideas & Sourcing ───────────────── -->
     <section id="ideas" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">06 · Curated Archive &amp; New Editions</div>
+          <div class="sec-eyebrow">08 · Curated Archive &amp; New Editions</div>
           <h2 class="sec-title">Curated Ideas &amp; Sourcing</h2>
         </div>
         <span class="sec-meta">elster&amp;kauz (Aargau) · madeindesign.ch · Swiss/EU ateliers</span>
@@ -1474,412 +1625,23 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
 
       <div class="ideas-grid">
-
-        <!-- Castiglioni + Living -->
-        <article class="idea-card" data-cats="living castiglioni">
+        {% for idea in site.data.design_ideas %}
+        <article class="idea-card{% if idea.rec %} is-rec{% endif %}" data-cats="{{ idea.cats }}">
           <div>
             <div class="idea-top">
-              <span class="idea-room">Living · Floor Lamp</span>
-              <span class="badge badge-open">Caution · 242 cm</span>
+              <span class="idea-room">{{ idea.room }}</span>
+              <span class="badge {{ idea.badge_class }}">{{ idea.badge }}</span>
             </div>
-            <h3 class="idea-title">Flos Arco LED (1962)</h3>
-            <div class="idea-sub">Achille &amp; Pier Giacomo Castiglioni · H 240 cm · Reach 215–220 cm</div>
-            <p class="idea-body">240 cm apex leaves only ~2 cm to a 242 cm ceiling (0 cm on a wool rug), risks upright assembly scrape, and feels compressed. Prefer Parentesi, Toio, Glo-Ball F3, or Twiggy unless tested in person.</p>
+            <h3 class="idea-title">{{ idea.title }}</h3>
+            <div class="idea-sub">{{ idea.sub }}</div>
+            <p class="idea-body">{{ idea.body }}</p>
           </div>
           <div class="idea-foot">
-            <span class="idea-source">madeindesign.ch</span>
-            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
+            <span class="idea-source">{{ idea.source }}</span>
+            <a href="{{ idea.url }}" target="_blank" rel="noopener" class="idea-link">{{ idea.link_text }}</a>
           </div>
         </article>
-
-        <article class="idea-card is-rec" data-cats="living castiglioni">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Castiglioni Alt</span>
-              <span class="badge badge-considering">242 cm Friendly</span>
-            </div>
-            <h3 class="idea-title">Flos Parentesi / Toio</h3>
-            <div class="idea-sub">Achille Castiglioni · Parentesi tension wire (1971) · Toio H 158–195 cm (1962)</div>
-            <p class="idea-body">Both keep Castiglioni's exact Milanese industrial rigor with generous headroom: Parentesi adapts natively to 242 cm on a taut vertical cable; Toio delivers warm indirect uplight with 47+ cm clearance.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">madeindesign.ch</span>
-            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Overhead Arc</span>
-              <span class="badge badge-considering">Arc Alternative</span>
-            </div>
-            <h3 class="idea-title">Foscarini Twiggy</h3>
-            <div class="idea-sub">Marc Sadler · H 195–215 cm · Reach ~170 cm · Matte black or white</div>
-            <p class="idea-body">Delivers the sweeping cantilevered arc silhouette over the Santiago table without the 240 cm ceiling squeeze—leaving 27–47 cm of clean air above the curve.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">madeindesign.ch</span>
-            <a href="https://www.madeindesign.ch/" target="_blank" rel="noopener" class="idea-link">Foscarini ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="living castiglioni">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Side Table</span>
-              <span class="badge badge-considering">Best Castiglioni Fit</span>
-            </div>
-            <h3 class="idea-title">Zanotta Servomuto (1974)</h3>
-            <div class="idea-sub">Achille Castiglioni · Ø 50 × H 46 cm tabletop (86 cm w/ handle)</div>
-            <p class="idea-body">Matte black steel pedestal with slim top grab handle. Ideal low reach height right beside the Wassily chair armrests (~58 cm) and effortless to shift one-handed.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">madeindesign.ch</span>
-            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living castiglioni">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living / Balkon · Side Table</span>
-              <span class="badge badge-open">Bistro Height</span>
-            </div>
-            <h3 class="idea-title">Zanotta Cumano (1978)</h3>
-            <div class="idea-sub">Achille Castiglioni · Ø 55 × H 70 cm folding steel</div>
-            <p class="idea-body">Ultra-clean folding bistro disc that hangs flat on a wall hook. At 70 cm it sits above Wassily arms—better as a tall corner cocktail perch or balcony accent.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">madeindesign.ch</span>
-            <a href="https://www.madeindesign.ch/d-achille-castiglioni.html" target="_blank" rel="noopener" class="idea-link">Castiglioni ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Side Table</span>
-              <span class="badge badge-considering">Color Hit</span>
-            </div>
-            <h3 class="idea-title">Gubi TS Marble Side Table</h3>
-            <div class="idea-sub">GamFratesi · Ø 55 × H 41 cm · Forest green marble / black metal</div>
-            <p class="idea-body">Restores the apartment's single deep forest-green accent in mineral stone next to the Wassily chairs while echoing Santiago and K2. Minor base/marble marks—inspect in person.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1241</span>
-            <a href="https://elsterundkauz.ch/1241" target="_blank" rel="noopener" class="idea-link">View #1241 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Side Table</span>
-              <span class="badge badge-open">Bauhaus Continuity</span>
-            </div>
-            <h3 class="idea-title">Thonet B9 Side Table</h3>
-            <div class="idea-sub">Marcel Breuer · 65 × 45 × H 50.5 cm · Chromed steel</div>
-            <p class="idea-body">Designed by Breuer alongside the Wassily chair. Crisp chrome frame and white top give pure Bauhaus continuity if you prefer monochrome over green marble.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1293</span>
-            <a href="https://elsterundkauz.ch/1293" target="_blank" rel="noopener" class="idea-link">View #1293 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Floor Lamp</span>
-              <span class="badge badge-considering">Soft Light</span>
-            </div>
-            <h3 class="idea-title">Flos Glo-Ball F3 / F1</h3>
-            <div class="idea-sub">Jasper Morrison · F3 H 185 (Ø 44) · F1 H 135 (Ø 33 cm)</div>
-            <p class="idea-body">Hand-blown opal glass globe on a slim satin metal stem. Strong alternative (or secondary reading corner light) to soften chrome and dark stone tiles.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1149 / #1082</span>
-            <a href="https://elsterundkauz.ch/1149" target="_blank" rel="noopener" class="idea-link">View #1149 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Floor Lamp</span>
-              <span class="badge badge-open">Uplighter</span>
-            </div>
-            <h3 class="idea-title">Artemide Ilio (Matt Black)</h3>
-            <div class="idea-sub">Ernesto Gismondi · Slim dimmable architectural column</div>
-            <p class="idea-body">Washes the warm-white ceiling indirectly with zero glare on the balcony and wintergarten glass walls. Clean matte black match with K2 and FITUEYES.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1016</span>
-            <a href="https://elsterundkauz.ch/1016" target="_blank" rel="noopener" class="idea-link">View #1016 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living castiglioni">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Floor Column</span>
-              <span class="badge badge-open">Castiglioni</span>
-            </div>
-            <h3 class="idea-title">Flos Stylos Floor Lamp</h3>
-            <div class="idea-sub">Achille Castiglioni · H 200 cm · 2× E27 · 2 available</div>
-            <p class="idea-body">Luminous opal cylinder anchoring a dim corner with pure vertical diffused warmth (standard LED bulbs supported).</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1032</span>
-            <a href="https://elsterundkauz.ch/1032" target="_blank" rel="noopener" class="idea-link">View #1032 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living bedrooms">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living / Master · Table Lamp</span>
-              <span class="badge badge-considering">4 Available</span>
-            </div>
-            <h3 class="idea-title">Fontana Arte 1853 Medium</h3>
-            <div class="idea-sub">Max Ingrand · Ø 32 × H 53 cm · Opal glass lantern</div>
-            <p class="idea-body">Architectural all-glass glow for a console/K2 end or as a matching bedside pair in the master bedroom.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1120</span>
-            <a href="https://elsterundkauz.ch/1120" target="_blank" rel="noopener" class="idea-link">View #1120 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Accent &amp; Storage</span>
-              <span class="badge badge-open">As New</span>
-            </div>
-            <h3 class="idea-title">Mox Bukan Rack &amp; Walnut Sideboard</h3>
-            <div class="idea-sub">Bukan: 55×16×55 cm black steel · Sideboard: Swiss walnut + chrome legs</div>
-            <p class="idea-body">Bukan (#1652) holds LPs or art monographs neatly by the Wassily chair; #1461 offers clean walnut sliding doors on chrome legs only if K2 needs backup storage.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1652 / #1461</span>
-            <a href="https://elsterundkauz.ch/1652" target="_blank" rel="noopener" class="idea-link">View #1652 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="living">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Living · Priority #1 Layer</span>
-              <span class="badge badge-open">Essential</span>
-            </div>
-            <h3 class="idea-title">Large Flatweave Wool Rug</h3>
-            <div class="idea-sub">300 × 400 cm · Warm stone / oatmeal low-pile wool</div>
-            <p class="idea-body">The single highest-impact addition next to the sofa: ties the Salamanca, Santiago, and black-leather Wassily chairs together and warms the anthracite tiles.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">Benuta / Nordic Knots</span>
-            <a href="https://www.benuta.ch" target="_blank" rel="noopener" class="idea-link">Benuta.ch ↗</a>
-          </div>
-        </article>
-
-        <!-- Kitchen -->
-        <article class="idea-card is-rec" data-cats="kitchen">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Kitchen Island · Counter Stools</span>
-              <span class="badge badge-considering">Counter Height</span>
-            </div>
-            <h3 class="idea-title">Vitra Tabouret Haut</h3>
-            <div class="idea-sub">Jean Prouvé, 1947 · H 66 × Ø 33 cm · Dark wood + chrome ring · 4 avail</div>
-            <p class="idea-body">True 66 cm counter height for a ~90 cm kitchen island overhang. Brings dark wood warmth into the white kitchen while the chrome ring echoes the Wassily chairs.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1396</span>
-            <a href="https://elsterundkauz.ch/1396" target="_blank" rel="noopener" class="idea-link">View #1396 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="kitchen">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Kitchen · High Bar Only</span>
-              <span class="badge badge-open">Check Height</span>
-            </div>
-            <h3 class="idea-title">Horgen Glarus Max Bill Bar Stools</h3>
-            <div class="idea-sub">Max Bill, 1964 · H 78 cm · Black leather + chrome · Set of 2</div>
-            <p class="idea-body">Direct visual twin to the Wassily chairs in black leather and chrome, but 78 cm seat height only fits ~105 cm raised bars (too tall for 90 cm counters).</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1399</span>
-            <a href="https://elsterundkauz.ch/1399" target="_blank" rel="noopener" class="idea-link">View #1399 ↗</a>
-          </div>
-        </article>
-
-        <!-- Wintergarten -->
-        <article class="idea-card is-rec" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Dining Chairs</span>
-              <span class="badge badge-considering">Swiss Modern</span>
-            </div>
-            <h3 class="idea-title">Horgen Glarus Einpunkt</h3>
-            <div class="idea-sub">Hans Bellmann · Black moulded wood + chromed legs · &gt;20 avail</div>
-            <p class="idea-body">Architectural Swiss classics that bridge cleanly from the Wassily chairs across the Aldura Slide glass wall and pair effortlessly with solid oak.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1353</span>
-            <a href="https://elsterundkauz.ch/1353" target="_blank" rel="noopener" class="idea-link">View #1353 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Dining Chairs</span>
-              <span class="badge badge-open">Set of 6 / 8 Avail</span>
-            </div>
-            <h3 class="idea-title">Mies S533 Cantilevers or Mogensen J39</h3>
-            <div class="idea-sub">S533-style (#1369, black leather, 6) · J39 (#1316, solid oak/cord, 8)</div>
-            <p class="idea-body">Choose S533-style cantilevers for full Bauhaus leather-and-chrome continuity, or Mogensen J39 oak + paper cord for maximum warmth under the glass roof.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1369 / #1316</span>
-            <a href="https://elsterundkauz.ch/1369" target="_blank" rel="noopener" class="idea-link">View #1369 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Dining Table</span>
-              <span class="badge badge-considering">Slim Black Frame</span>
-            </div>
-            <h3 class="idea-title">HAY Pyramid Table 02</h3>
-            <div class="idea-sub">Wim Rietveld / Ahrend · 190 × 85 × H 74 cm · 21 mm solid oak</div>
-            <p class="idea-body">The narrower, slimmer, lighter cousin of the Vitra EM: matt lacquered solid oak on slender cutout matte-black steel V-legs with generous walkway clearance.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">smow.ch</span>
-            <a href="https://www.smow.ch/esstische/pyramid-table-02-eiche-matt-lackiert-stahl-pulverbeschichtet-schwarz.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card is-rec" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Dining Table</span>
-              <span class="badge badge-considering">Open Frame</span>
-            </div>
-            <h3 class="idea-title">Muuto 70/70 Table</h3>
-            <div class="idea-sub">TAF Studio · 170 × 85 × H 73 cm · chamfered oak + cast aluminum</div>
-            <p class="idea-body">Razor-thin open triangular black frames keep floor sightlines completely open under the chamfered oak top; compact 170 cm footprint suits 4 daily chairs effortlessly.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">smow.ch</span>
-            <a href="https://www.smow.ch/esstische/70-70-table-l-170-x-b-85-cm-eiche-schwarz.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Dining Table</span>
-              <span class="badge badge-considering">Slim Chrome</span>
-            </div>
-            <h3 class="idea-title">USM Haller Natural Oak</h3>
-            <div class="idea-sub">200 × 75 / 100 cm · 19 mm lacquered oak + tubular chrome</div>
-            <p class="idea-body">Lowest visual mass of the shortlist: pencil-thin chrome corner legs echo the Wassily chairs. 75 cm depth feels ultra-airy; pick 100 cm if hosting large shared platters.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">smow.ch</span>
-            <a href="https://www.smow.ch/usm-haller/usm-haller-tisch-200-x-75-cm-holz-eiche-lackiert-natur.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="wintergarten">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Wintergarten · Table &amp; Pendant</span>
-              <span class="badge badge-open">180 × 90 cm</span>
-            </div>
-            <h3 class="idea-title">Vitra Plate / Ethnicraft Bok &amp; Slim Pendant</h3>
-            <div class="idea-sub">Wafer-thin 22 mm solid oak · linear/saucer or Semi Ø 70 cm</div>
-            <p class="idea-body">Jasper Morrison&rsquo;s Plate pairs ultra-slim corner legs with oiled oak (dark frames on request), while Ethnicraft Bok offers tapered all-oak warmth. Pair with a compact pendant to stay light.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">smow.ch / pfister.ch</span>
-            <a href="https://www.smow.ch/vitra/tische/plate-dining-table-180-x-90-cm-eiche-natur-massiv-geoelt-weiss.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
-          </div>
-        </article>
-
-        <!-- Home Office -->
-        <article class="idea-card is-rec" data-cats="office">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Home Office · Desk Chair</span>
-              <span class="badge badge-considering">Swivel Icon</span>
-            </div>
-            <h3 class="idea-title">Vitra EA 208 Soft Pad</h3>
-            <div class="idea-sub">Charles &amp; Ray Eames · W 56 × H 83 cm · Black leather + chrome 4-star</div>
-            <p class="idea-body">Pairs directly with the OAKO live-edge oak + black motor desk while extending the chrome-and-black-leather vocabulary cleanly. Inspect rear corner wear in person.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1719</span>
-            <a href="https://elsterundkauz.ch/1719" target="_blank" rel="noopener" class="idea-link">View #1719 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="office">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Home Office · Lamps &amp; Storage</span>
-              <span class="badge badge-open">Shortlisted</span>
-            </div>
-            <h3 class="idea-title">Kaiser Idell 6751 / Zett / USM / Travertine</h3>
-            <div class="idea-sub">Brass Bauhaus (#1161) · LED Zett (#1112) · USM Pedestal (#1507) · Travertine (#1261a)</div>
-            <p class="idea-body">Compact architectural accessories tailored to the OAKO desk and future office daybed without adding visual clutter.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1161 / #1507</span>
-            <a href="https://elsterundkauz.ch/1161" target="_blank" rel="noopener" class="idea-link">View #1161 ↗</a>
-          </div>
-        </article>
-
-        <article class="idea-card" data-cats="office">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Home Office · Daybed &amp; Art</span>
-              <span class="badge badge-open">220×90 + Chaise</span>
-            </div>
-            <h3 class="idea-title">HAY Mags Soft &amp; Picasso Lithograph</h3>
-            <div class="idea-sub">Back &le;70 cm warm stone wool · <em>Bouquet de Fleurs</em> (1958, 65×50 cm)</div>
-            <p class="idea-body">Low-back L-chaise doubles as guest sleeping while leaving the wall free above the arm for a framed 1958 Picasso lithograph. Track HAY Mags Soft via Tutti/Ricardo or smow.com.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">Tutti / smow / MyArtBroker</span>
-            <a href="https://www.smow.com/hay/mags-sofa/" target="_blank" rel="noopener" class="idea-link">smow.com ↗</a>
-          </div>
-        </article>
-
-        <!-- Bedrooms, Entry, Balkon -->
-        <article class="idea-card is-rec" data-cats="bedrooms">
-          <div>
-            <div class="idea-top">
-              <span class="idea-room">Guest · Entrée · Master · Balkon</span>
-              <span class="badge badge-considering">Multi-Room</span>
-            </div>
-            <h3 class="idea-title">Bauhaus Bed, Lehni Rack, Officina &amp; Landi</h3>
-            <div class="idea-sub">160×200 steel bed (#1566) · Lehni coat rack (#1648) · Magis mirror (#1559) · Landi (#1532)</div>
-            <p class="idea-body">Tool-free black tubular queen bed for the guest room, slim wall-mounted black rack for the 1.7 m entrée, wrought-iron standing mirror for master, and classic Landi balcony chairs.</p>
-          </div>
-          <div class="idea-foot">
-            <span class="idea-source">elster&amp;kauz · #1566 / #1648</span>
-            <a href="https://elsterundkauz.ch/1566" target="_blank" rel="noopener" class="idea-link">View #1566 ↗</a>
-          </div>
-        </article>
-
+        {% endfor %}
       </div>
 
       <div class="skip-box">
@@ -1887,11 +1649,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 7: Architectural Projects ─────────────────── -->
+    <!-- ── Section 9: Architectural Projects ─────────────────── -->
     <section id="projects" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">07 · Active Architectural Works</div>
+          <div class="sec-eyebrow">09 · Active Architectural Works</div>
           <h2 class="sec-title">Wintergarten Partition &amp; Coffee/Bar Console</h2>
         </div>
         <span class="sec-meta">Installed &amp; technical specification dossiers</span>
@@ -1906,24 +1668,24 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
             <span class="badge badge-owned">Installed · Dec 2026</span>
           </div>
           <p class="study-p">
-            Separates the ~11.5 m² dining conservatory thermally from the living salon while aligning in finish with the apartment's matte black/anthracite metalwork.
+            Separates the ~11.5 m² dining conservatory (solid white plaster ceiling) thermally from the living salon while aligning in finish with the apartment's matte black/anthracite metalwork.
           </p>
           <ul class="spec-list">
             <li><span class="spec-k">System</span><span class="spec-v">Ernst Schweizer Aldura Slide (AlSl)</span></li>
-            <li><span class="spec-k">Configuration</span><span class="spec-v">2-panel · Fixed left + Sliding right-to-left</span></li>
+            <li><span class="spec-k">Configuration</span><span class="spec-v">2-panel · Fixed east + Sliding west</span></li>
             <li><span class="spec-k">Opening (measured)</span><span class="spec-v">4,758 × 2,412 mm (160 mm frame)</span></li>
             <li><span class="spec-k">Finish &amp; Glazing</span><span class="spec-v">RAL 7016 Anthrazitgrau · Triple Ug 0.6 W/m²K</span></li>
             <li><span class="spec-k">Floor Track</span><span class="spec-v">Glued (Montagekleber — UFH-safe)</span></li>
-            <li><span class="spec-k">Delivery &amp; Sign-Off</span><span class="spec-v">Mplanwerk GmbH · Plan und Bau · AfB photo closure</span></li>
+            <li><span class="spec-k">Ceiling</span><span class="spec-v">Solid white plaster · 2 light outlets</span></li>
           </ul>
           <ul class="steps-list">
-            <li><span class="step-n">01</span><span>Aldura Slide 2-panel assembly installed Dec 15, 2026 by Mplanwerk GmbH; joints sealed Dec 16.</span></li>
-            <li><span class="step-n">02</span><span>4 completion photos submitted to Stadt Zürich AfB (Dec 17, 2026) via Plan und Bau GmbH.</span></li>
-            <li><span class="step-n">03</span><span>Awaiting written AfB closure confirmation and final masonry invoice; dining furnishing active.</span></li>
+            <li><span class="step-n">01</span><span>Aldura Slide 2-panel assembly installed Dec 15, 2026; perimeter joints sealed Dec 16.</span></li>
+            <li><span class="step-n">02</span><span>Completion photo documentation submitted Dec 17, 2026.</span></li>
+            <li><span class="step-n">03</span><span>Transitioning into slim warm oak dining furnishing &amp; east balcony shading study.</span></li>
           </ul>
           <div class="btn-row">
             <a href="/zwyssigstrasse/wintergarten/" class="btn">Open 2D/3D Threshold Schematic ↗</a>
-            <a href="#wintergarten" class="btn">Jump to Dining Study ↑</a>
+            <a href="/design/3d/" class="btn">Open 3D Apartment Shell ↗</a>
           </div>
         </div>
 
@@ -2082,12 +1844,74 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       });
     }
 
-    document.querySelectorAll('.wg-ref-thumb[data-zoom-src]').forEach(function (thumb) {
+    document.querySelectorAll('.wg-ref-thumb[data-zoom-src], .plant-thumb[data-zoom-src], .plant-light-photo[data-zoom-src], .k2-photo-card[data-zoom-src]').forEach(function (thumb) {
       thumb.addEventListener('click', function () {
         var im = thumb.querySelector('img');
-        openImageModal(thumb.dataset.zoomSrc, thumb.dataset.zoomTitle || 'Product Reference', im ? im.alt : '');
+        openImageModal(thumb.dataset.zoomSrc, thumb.dataset.zoomTitle || 'Reference Photo', im ? im.alt : '');
       });
     });
+  })();
+
+  (function initElevationStudy() {
+    var imgEl = document.getElementById('elev-preview-img');
+    var capEl = document.getElementById('elev-preview-caption');
+    var expandBtn = document.getElementById('elev-expand-btn');
+    var modal = document.getElementById('rd-modal');
+    var modalTitle = document.getElementById('rd-modal-title');
+    var modalBody = modal ? modal.querySelector('.rd-modal-body') : null;
+    if (!imgEl || !capEl) return;
+
+    var VIEWS = {
+      k2: {
+        src: '/design/elevations/living_k2_wall.svg',
+        title: 'Living / Kriptonite K2 Divider Wall — Orthographic Elevation',
+        alt: 'Orthographic elevation of the living room Kriptonite K2 divider wall',
+        caption: 'Corridor → Salon (Angle A3): 75 cm outer/north bay (turntable & P1/P2 pothos), 90 cm inner/south bay against the 0.42 m pillar (lamps, green vase & LPs), 4 shelves/bay with Canaletto Walnut at +900 mm, and no-drill Soltech Grove rail.'
+      },
+      wintergarten: {
+        src: '/design/elevations/wintergarten_partition_wall.svg',
+        title: 'Wintergarten Partition Wall — Orthographic Elevation',
+        alt: 'Orthographic elevation of the installed Aldura Slide Wintergarten partition',
+        caption: 'Salon → Wintergarten (Angle A4): 4,758 × 2,412 mm RAL 7016 Aldura Slide (fixed east, sliding west), solid white plaster ceiling, Ø 20 cm east column, slim warm oak 185×85 table, pendant, and P3–P5 plants.'
+      },
+      bar: {
+        src: '/design/elevations/bar_niche_wall.svg',
+        title: 'Corridor Bar & Coffee Niche — v7 Oak Elevation & Section',
+        alt: 'Orthographic elevation and side section of the corridor bar and coffee console in v7 oak direction',
+        caption: 'South Corridor Alcove (Angle A6): 1250 × 2420 mm full-height oak slats, matte-black surround, 600 mm wine cooler, closed oiled oak drawers, 20 mm light quartz top, smoked-glass display, and brushed-brass sconce.'
+      }
+    };
+
+    var currentKey = 'k2';
+    var btns = document.querySelectorAll('.seg-btn[data-elev-view]');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.elevView;
+        var v = VIEWS[key];
+        if (!v) return;
+        currentKey = key;
+        btns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        imgEl.src = v.src;
+        imgEl.alt = v.alt;
+        capEl.textContent = v.caption;
+      });
+    });
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', function () {
+        var v = VIEWS[currentKey];
+        if (!v || !modal || !modalTitle || !modalBody) return;
+        modalTitle.textContent = v.title;
+        modalBody.innerHTML = '';
+        var zoomed = document.createElement('img');
+        zoomed.src = v.src;
+        zoomed.alt = v.alt;
+        zoomed.style.width = '100%';
+        modalBody.appendChild(zoomed);
+        modal.classList.add('open');
+      });
+    }
   })();
 
   (async function initRoomLayouts() {
@@ -2139,6 +1963,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var ph = item.d * CM_TO_PX;
 
       var isForest = item.id === 'side_table';
+      var isB9 = item.id === 'thonet_b9';
       var isArco = item.id === 'arco_base';
       var isFloorLamp = item.id === 'floor_lamp';
       var isPendant = item.id === 'pendant';
@@ -2146,7 +1971,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var isBarUpper = item.id === 'bar_upper';
       var owned = item.status === 'purchased';
 
-      var fill = isForest ? '#2D4A3E' : isArco ? '#C9A96E' : (TYPE_FILL[item.type] || '#E5E1D9');
+      var fill = isForest ? '#2D4A3E' : isArco ? '#C9A96E' : isB9 ? '#F4F3EF' : (TYPE_FILL[item.type] || '#E5E1D9');
       var stroke = isForest ? '#1F362C' : isArco ? '#7E612F' : (owned ? '#1C1B19' : '#8A8479');
       var sW = owned ? 1.35 : 0.9;
       var dash = owned ? '' : 'stroke-dasharray="2.4 1.6"';
@@ -2246,7 +2071,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var cx1 = Math.min(FLOORPLAN_PX, cropBx + cropBw + pad);
       var cy1 = Math.min(FLOORPLAN_PX, cropBy + cropBh + pad);
 
-      var itemsSvg = items.map(function (it) { return renderItem(it, bx, by); }).join('');
+      var visibleItems = items.filter(function (it) { return it.render_2d !== false; });
+      var itemsSvg = visibleItems.map(function (it) { return renderItem(it, bx, by); }).join('');
       var extraSvg = opts.showArco ? renderArcoOverlay(bx, by) : '';
       var wM = (bw * PX_TO_CM / 100).toFixed(2);
       var hM = (bh * PX_TO_CM / 100).toFixed(2);
@@ -2283,11 +2109,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
 
     function renderSalonInteractive() {
       if (!salonCanvas) return;
-      var baseItems = (furniture.living_room || []).map(function (it) { return Object.assign({}, it); });
+      var baseItems = (furniture.living_room || []).filter(function (it) { return it.render_2d !== false; }).map(function (it) { return Object.assign({}, it); });
       if (salonState.mode === 'flanking') {
         baseItems.forEach(function (it) {
           if (it.id === 'wassily_1') { it.x = 290; it.y = 88; it.rotation = 20; }
-          if (it.id === 'side_table') { it.x = 218; it.y = 96; }
+          if (it.id === 'thonet_b9' || it.id === 'side_table') { it.x = 222; it.y = 92; }
           if (it.id === 'wassily_2') { it.x = 125; it.y = 205; it.rotation = -60; }
         });
       }

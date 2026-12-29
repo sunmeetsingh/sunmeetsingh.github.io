@@ -1,0 +1,166 @@
+- key: living_room
+  title: Living Salon
+  dims: "45 m² open-plan · 472 × 522 cm lounge bay"
+  badge: "6 Owned"
+  badge_class: badge-owned
+  items:
+    - name: "BoConcept Salamanca"
+      spec: "white Lucca 3321 bouclé, 325×216 cm"
+      status: Owned
+      status_class: badge-owned
+    - name: "BoConcept Santiago"
+      spec: "veined ceramic, fluted taupe"
+      status: Owned
+      status_class: badge-owned
+    - name: "2× Knoll Wassily"
+      spec: "chromed steel, black leather"
+      status: Owned
+      status_class: badge-owned
+    - name: "Thonet B9"
+      spec: "Marcel Breuer, chrome / white top, 65×45 cm"
+      status: Owned
+      status_class: badge-owned
+    - name: "Kriptonite K2"
+      spec: "174×36×242 cm, 75+90 bays, 4 shelves w/ Walnut tier"
+      status: Owned
+      status_class: badge-owned
+    - name: "FITUEYES Eiffel"
+      spec: "matte black & wood TV easel"
+      status: Owned
+      status_class: badge-owned
+    - name: "Soltech Grove Plant Light"
+      spec: "3000K slim bar, no-drill K2 top rail"
+      status: Selected
+      status_class: badge-considering
+    - name: "Flatweave Wool Rug"
+      spec: "warm stone/greige, 300×400 cm (Priority #1)"
+      status: Open
+      status_class: badge-open
+    - name: "Lighting"
+      spec: "Flos Parentesi / Toio / Glo-Ball F3 / Stylos / Twiggy"
+      status: Considering
+      status_class: badge-considering
+
+- key: wintergarten
+  title: Wintergarten Dining
+  dims: "~11.5 m² · 4.76 × 2.50 m bay behind Aldura Slide"
+  badge: Planning
+  badge_class: badge-open
+  items:
+    - name: "Dining Table"
+      spec: "slim warm oak 170–190×85 cm (Pyramid 02 / 70/70 / USM / Plate / Bok)"
+      status: Shortlisted
+      status_class: badge-considering
+    - name: "4–6× Dining Chairs"
+      spec: "Horgen Glarus Einpunkt, S533, or J39 (4 daily, 6 guests)"
+      status: Considering
+      status_class: badge-considering
+    - name: "Pendant Light"
+      spec: "slim linear bar, compact saucer/opal, or Semi Ø 70 cm (solid ceiling)"
+      status: Considering
+      status_class: badge-considering
+    - name: "Flatweave Wool Rug"
+      spec: "warm stone/oatmeal, ~220×300 cm"
+      status: Open
+      status_class: badge-open
+    - name: "Indoor Plants (P3–P5)"
+      spec: "Rubber Plant by east column + Coral Berry & Peperomia on table"
+      status: Owned
+      status_class: badge-owned
+
+- key: corridor
+  view: bar_nook
+  title: Coffee & Bar Niche
+  dims: "125 × 195 cm south corridor alcove · 120 × 60 cm unit"
+  badge: "Specs Ready"
+  badge_class: badge-owned
+  items:
+    - name: "60/60 Joinery"
+      spec: "black surround, closed oiled oak drawers (render_oak)"
+      status: "Spec Ready"
+      status_class: badge-owned
+    - name: "60 cm Wine Cooler"
+      spec: "dual-zone front-breathing undercounter"
+      status: Open
+      status_class: badge-open
+    - name: "Counter & Smoked Display"
+      spec: "20 mm light quartz + 2700K LED"
+      status: "Spec Ready"
+      status_class: badge-owned
+    - name: "Acoustic Slatted Backdrop"
+      spec: "oak slats on black felt"
+      status: "Spec Ready"
+      status_class: badge-owned
+
+- key: home_office
+  title: Home Office
+  dims: "14 m² middle room · 465 × 270 cm"
+  badge: "1 Owned"
+  badge_class: badge-owned
+  items:
+    - name: "OAKO Alive Oak Desk"
+      spec: "140×80 cm live-edge oak, black motor"
+      status: Owned
+      status_class: badge-owned
+    - name: "L-Sofa / Daybed"
+      spec: "HAY Mags Soft or Muuto Outline, back ≤70 cm"
+      status: Considering
+      status_class: badge-considering
+    - name: "Desk Chair"
+      spec: "Vitra EA 208 Soft Pad (style target) or HAY AAC22"
+      status: Considering
+      status_class: badge-considering
+    - name: "Task & Side Pieces"
+      spec: "Kaiser Idell / Zett lamp, USM pedestal, travertine"
+      status: Open
+      status_class: badge-open
+    - name: "Artwork"
+      spec: "Picasso Bouquet de Fleurs (1958, above chaise)"
+      status: Considering
+      status_class: badge-considering
+
+- key: master_bedroom
+  title: Master Bedroom
+  dims: "16 m² · 465 × 350 cm · en-suite to Bad"
+  badge: Planning
+  badge_class: badge-open
+  items:
+    - name: "King Bed (180×200 cm)"
+      spec: "upholstered wool/linen headboard"
+      status: Open
+      status_class: badge-open
+    - name: "Foot Bench & Nightstands"
+      spec: "dark leather/wool + oiled oak"
+      status: Open
+      status_class: badge-open
+    - name: "Lighting & Mirror"
+      spec: "Fontana Arte 1853 pair / Magis Officina mirror"
+      status: Considering
+      status_class: badge-considering
+    - name: "Wool Rug & Blackout Drapery"
+      spec: "200×300 cm + floor-to-ceiling"
+      status: Open
+      status_class: badge-open
+
+- key: guest_bedroom
+  title: "Guest Bedroom, Kitchen & Entry"
+  dims: "14 m² corner bedroom (465 × 270 cm) + kitchen island & entrée"
+  badge: Planning
+  badge_class: badge-open
+  items:
+    - name: "Guest Queen Bed (160×200 cm)"
+      spec: "Bauhaus black steel (#1566) or oak"
+      status: Considering
+      status_class: badge-considering
+    - name: "Guest Nightstand & Wool Rug"
+      spec: "oiled oak + 160×230 cm wool"
+      status: Open
+      status_class: badge-open
+    - name: "Kitchen Island Stools"
+      spec: "2× Vitra Tabouret Haut (#1396, H 66 cm)"
+      status: Considering
+      status_class: badge-considering
+    - name: "Entrée Coat Storage"
+      spec: "Lehni matte-black wall rack (#1648, W 51 cm)"
+      status: Considering
+      status_class: badge-considering

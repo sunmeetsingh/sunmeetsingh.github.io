@@ -1,0 +1,323 @@
+- cats: "living"
+  rec: true
+  room: "Living · K2 Plant Light"
+  badge: Selected
+  badge_class: badge-considering
+  title: "Soltech Grove Linear Bar"
+  sub: "45.7 cm · 25 mm slim matte black · Warm 3000K · 360° magnetic aim"
+  body: "Clips magnetically onto a no-drill 20×20 mm black aluminum rail bolted across the K2 uprights. Matches existing warm wall spots with zero sofa glare; scheduled via Shelly Plug S Gen3 and expandable to the 90 cm right bay."
+  source: "plantingwithdavid.ch"
+  url: "https://plantingwithdavid.ch"
+  link_text: "Explore ↗"
+
+- cats: "living"
+  rec: false
+  room: "Living · Side Table"
+  badge: Owned
+  badge_class: badge-owned
+  title: "Thonet B9 Side Table"
+  sub: "Marcel Breuer (1925–26) · 65 × 45 × H 50.5 cm · Chrome & white top"
+  body: "Companion Bauhaus piece to the Wassily chairs. Crisp sled frame preserves the dark anthracite tiles underneath; finishing touch is clip-on plastic tube glides (Klemmschalengleiter ohne Zapfen)."
+  source: "elster&kauz · #1293"
+  url: "https://elsterundkauz.ch/1293"
+  link_text: "Ref #1293 ↗"
+
+- cats: "living castiglioni"
+  rec: false
+  room: "Living · Floor Lamp"
+  badge: "Caution · 242 cm"
+  badge_class: badge-open
+  title: "Flos Arco LED (1962)"
+  sub: "Achille & Pier Giacomo Castiglioni · H 240 cm · Reach 215–220 cm"
+  body: "240 cm apex leaves only ~2 cm to a 242 cm ceiling (0 cm on a wool rug), risks upright assembly scrape, and feels compressed. Prefer Parentesi, Toio, Glo-Ball F3, or Twiggy unless tested in person."
+  source: "madeindesign.ch"
+  url: "https://www.madeindesign.ch/d-achille-castiglioni.html"
+  link_text: "Castiglioni ↗"
+
+- cats: "living castiglioni"
+  rec: true
+  room: "Living · Castiglioni Alt"
+  badge: "242 cm Friendly"
+  badge_class: badge-considering
+  title: "Flos Parentesi / Toio"
+  sub: "Achille Castiglioni · Parentesi tension wire (1971) · Toio H 158–195 cm (1962)"
+  body: "Both keep Castiglioni's exact Milanese industrial rigor with generous headroom: Parentesi adapts natively to 242 cm on a taut vertical cable; Toio delivers warm indirect uplight with 47+ cm clearance."
+  source: "madeindesign.ch"
+  url: "https://www.madeindesign.ch/d-achille-castiglioni.html"
+  link_text: "Castiglioni ↗"
+
+- cats: "living"
+  rec: true
+  room: "Living · Overhead Arc"
+  badge: "Arc Alternative"
+  badge_class: badge-considering
+  title: "Foscarini Twiggy"
+  sub: "Marc Sadler · H 195–215 cm · Reach ~170 cm · Matte black or white"
+  body: "Delivers the sweeping cantilevered arc silhouette over the Santiago table without the 240 cm ceiling squeeze—leaving 27–47 cm of clean air above the curve."
+  source: "madeindesign.ch"
+  url: "https://www.madeindesign.ch/"
+  link_text: "Foscarini ↗"
+
+- cats: "living castiglioni"
+  rec: true
+  room: "Living · Side Table"
+  badge: "Best Castiglioni Fit"
+  badge_class: badge-considering
+  title: "Zanotta Servomuto (1974)"
+  sub: "Achille Castiglioni · Ø 50 × H 46 cm tabletop (86 cm w/ handle)"
+  body: "Matte black steel pedestal with slim top grab handle. Ideal low reach height right beside the Wassily chair armrests (~58 cm) and effortless to shift one-handed."
+  source: "madeindesign.ch"
+  url: "https://www.madeindesign.ch/d-achille-castiglioni.html"
+  link_text: "Castiglioni ↗"
+
+- cats: "living castiglioni"
+  rec: false
+  room: "Living / Balkon · Side Table"
+  badge: "Bistro Height"
+  badge_class: badge-open
+  title: "Zanotta Cumano (1978)"
+  sub: "Achille Castiglioni · Ø 55 × H 70 cm folding steel"
+  body: "Ultra-clean folding bistro disc that hangs flat on a wall hook. At 70 cm it sits above Wassily arms—better as a tall corner cocktail perch or balcony accent."
+  source: "madeindesign.ch"
+  url: "https://www.madeindesign.ch/d-achille-castiglioni.html"
+  link_text: "Castiglioni ↗"
+
+- cats: "living"
+  rec: true
+  room: "Living · Side Table"
+  badge: "Color Hit"
+  badge_class: badge-considering
+  title: "Gubi TS Marble Side Table"
+  sub: "GamFratesi · Ø 55 × H 41 cm · Forest green marble / black metal"
+  body: "Restores the apartment's single deep forest-green accent in mineral stone next to the Wassily chairs while echoing Santiago and K2. Minor base/marble marks—inspect in person."
+  source: "elster&kauz · #1241"
+  url: "https://elsterundkauz.ch/1241"
+  link_text: "View #1241 ↗"
+
+- cats: "living"
+  rec: true
+  room: "Living · Floor Lamp"
+  badge: "Soft Light"
+  badge_class: badge-considering
+  title: "Flos Glo-Ball F3 / F1"
+  sub: "Jasper Morrison · F3 H 185 (Ø 44) · F1 H 135 (Ø 33 cm)"
+  body: "Hand-blown opal glass globe on a slim satin metal stem. Strong alternative (or secondary reading corner light) to soften chrome and dark stone tiles."
+  source: "elster&kauz · #1149 / #1082"
+  url: "https://elsterundkauz.ch/1149"
+  link_text: "View #1149 ↗"
+
+- cats: "living"
+  rec: false
+  room: "Living · Floor Lamp"
+  badge: Uplighter
+  badge_class: badge-open
+  title: "Artemide Ilio (Matt Black)"
+  sub: "Ernesto Gismondi · Slim dimmable architectural column"
+  body: "Washes the warm-white ceiling indirectly with zero glare on the balcony and wintergarten glass walls. Clean matte black match with K2 and FITUEYES."
+  source: "elster&kauz · #1016"
+  url: "https://elsterundkauz.ch/1016"
+  link_text: "View #1016 ↗"
+
+- cats: "living castiglioni"
+  rec: false
+  room: "Living · Floor Column"
+  badge: Castiglioni
+  badge_class: badge-open
+  title: "Flos Stylos Floor Lamp"
+  sub: "Achille Castiglioni · H 200 cm · 2× E27 · 2 available"
+  body: "Luminous opal cylinder anchoring a dim corner with pure vertical diffused warmth (standard LED bulbs supported)."
+  source: "elster&kauz · #1032"
+  url: "https://elsterundkauz.ch/1032"
+  link_text: "View #1032 ↗"
+
+- cats: "living bedrooms"
+  rec: false
+  room: "Living / Master · Table Lamp"
+  badge: "4 Available"
+  badge_class: badge-considering
+  title: "Fontana Arte 1853 Medium"
+  sub: "Max Ingrand · Ø 32 × H 53 cm · Opal glass lantern"
+  body: "Architectural all-glass glow for a console/K2 end or as a matching bedside pair in the master bedroom."
+  source: "elster&kauz · #1120"
+  url: "https://elsterundkauz.ch/1120"
+  link_text: "View #1120 ↗"
+
+- cats: "living"
+  rec: false
+  room: "Living · Accent & Storage"
+  badge: "As New"
+  badge_class: badge-open
+  title: "Mox Bukan Rack & Walnut Sideboard"
+  sub: "Bukan: 55×16×55 cm black steel · Sideboard: Swiss walnut + chrome legs"
+  body: "Bukan (#1652) holds LPs or art monographs neatly by the Wassily chair; #1461 offers clean walnut sliding doors on chrome legs only if K2 needs backup storage."
+  source: "elster&kauz · #1652 / #1461"
+  url: "https://elsterundkauz.ch/1652"
+  link_text: "View #1652 ↗"
+
+- cats: "living"
+  rec: true
+  room: "Living · Priority #1 Layer"
+  badge: Essential
+  badge_class: badge-open
+  title: "Large Flatweave Wool Rug"
+  sub: "300 × 400 cm · Warm stone / greige melange · UFH-safe underlay"
+  body: "Ties Salamanca, Santiago, Wassily chairs & Thonet B9 into one island; tight flatweave or 8–12 mm low pile keeps tubular sled legs stable and works with underfloor heating. Shortlist: Tisca Olbia/Respect, Kasthall Häggå, Nordic Knots Zero/Grand, Kvadrat Aram/Sahara, Benuta Pure/Mila."
+  source: "Tisca / Kasthall / Nordic Knots"
+  url: "https://www.benuta.ch"
+  link_text: "Benuta.ch ↗"
+
+- cats: "kitchen"
+  rec: true
+  room: "Kitchen Island · Counter Stools"
+  badge: "Counter Height"
+  badge_class: badge-considering
+  title: "Vitra Tabouret Haut"
+  sub: "Jean Prouvé, 1947 · H 66 × Ø 33 cm · Dark wood + chrome ring · 4 avail"
+  body: "True 66 cm counter height for a ~90 cm kitchen island overhang. Brings dark wood warmth into the white kitchen while the chrome ring echoes the Wassily chairs."
+  source: "elster&kauz · #1396"
+  url: "https://elsterundkauz.ch/1396"
+  link_text: "View #1396 ↗"
+
+- cats: "kitchen"
+  rec: false
+  room: "Kitchen · High Bar Only"
+  badge: "Check Height"
+  badge_class: badge-open
+  title: "Horgen Glarus Max Bill Bar Stools"
+  sub: "Max Bill, 1964 · H 78 cm · Black leather + chrome · Set of 2"
+  body: "Direct visual twin to the Wassily chairs in black leather and chrome, but 78 cm seat height only fits ~105 cm raised bars (too tall for 90 cm counters)."
+  source: "elster&kauz · #1399"
+  url: "https://elsterundkauz.ch/1399"
+  link_text: "View #1399 ↗"
+
+- cats: "wintergarten"
+  rec: true
+  room: "Wintergarten · Dining Chairs"
+  badge: "Swiss Modern"
+  badge_class: badge-considering
+  title: "Horgen Glarus Einpunkt"
+  sub: "Hans Bellmann · Black moulded wood + chromed legs · >20 avail"
+  body: "Architectural Swiss classics that bridge cleanly from the Wassily chairs across the Aldura Slide glass wall and pair effortlessly with solid oak."
+  source: "elster&kauz · #1353"
+  url: "https://elsterundkauz.ch/1353"
+  link_text: "View #1353 ↗"
+
+- cats: "wintergarten"
+  rec: false
+  room: "Wintergarten · Dining Chairs"
+  badge: "Set of 6 / 8 Avail"
+  badge_class: badge-open
+  title: "Mies S533 Cantilevers or Mogensen J39"
+  sub: "S533-style (#1369, black leather, 6) · J39 (#1316, solid oak/cord, 8)"
+  body: "Choose S533-style cantilevers for full Bauhaus leather-and-chrome continuity, or Mogensen J39 oak + paper cord for maximum warmth in the sunlit dining bay."
+  source: "elster&kauz · #1369 / #1316"
+  url: "https://elsterundkauz.ch/1369"
+  link_text: "View #1369 ↗"
+
+- cats: "wintergarten"
+  rec: true
+  room: "Wintergarten · Dining Table"
+  badge: "Slim Black Frame"
+  badge_class: badge-considering
+  title: "HAY Pyramid Table 02"
+  sub: "Wim Rietveld / Ahrend · 190 × 85 × H 74 cm · 21 mm solid oak"
+  body: "The narrower, slimmer, lighter cousin of the Vitra EM: matt lacquered solid oak on slender cutout matte-black steel V-legs with generous walkway clearance."
+  source: "smow.ch"
+  url: "https://www.smow.ch/esstische/pyramid-table-02-eiche-matt-lackiert-stahl-pulverbeschichtet-schwarz.html"
+  link_text: "smow.ch ↗"
+
+- cats: "wintergarten"
+  rec: true
+  room: "Wintergarten · Dining Table"
+  badge: "Open Frame"
+  badge_class: badge-considering
+  title: "Muuto 70/70 Table"
+  sub: "TAF Studio · 170 × 85 × H 73 cm · chamfered oak + cast aluminum"
+  body: "Razor-thin open triangular black frames keep floor sightlines completely open under the chamfered oak top; compact 170 cm footprint suits 4 daily chairs effortlessly."
+  source: "smow.ch"
+  url: "https://www.smow.ch/esstische/70-70-table-l-170-x-b-85-cm-eiche-schwarz.html"
+  link_text: "smow.ch ↗"
+
+- cats: "wintergarten"
+  rec: false
+  room: "Wintergarten · Dining Table"
+  badge: "Slim Chrome"
+  badge_class: badge-considering
+  title: "USM Haller Natural Oak"
+  sub: "200 × 75 / 100 cm · 19 mm lacquered oak + tubular chrome"
+  body: "Lowest visual mass of the shortlist: pencil-thin chrome corner legs echo the Wassily chairs. 75 cm depth feels ultra-airy; pick 100 cm if hosting large shared platters."
+  source: "smow.ch"
+  url: "https://www.smow.ch/usm-haller/usm-haller-tisch-200-x-75-cm-holz-eiche-lackiert-natur.html"
+  link_text: "smow.ch ↗"
+
+- cats: "wintergarten"
+  rec: false
+  room: "Wintergarten · Table & Pendant"
+  badge: "180 × 90 cm"
+  badge_class: badge-open
+  title: "Vitra Plate / Ethnicraft Bok & Slim Pendant"
+  sub: "Wafer-thin 22 mm solid oak · linear/saucer or Semi Ø 70 cm"
+  body: "Jasper Morrison's Plate pairs ultra-slim corner legs with oiled oak (dark frames on request), while Ethnicraft Bok offers tapered all-oak warmth. Solid plaster ceiling accepts standard pendants."
+  source: "smow.ch / pfister.ch"
+  url: "https://www.smow.ch/vitra/tische/plate-dining-table-180-x-90-cm-eiche-natur-massiv-geoelt-weiss.html"
+  link_text: "smow.ch ↗"
+
+- cats: "wintergarten bedrooms"
+  rec: false
+  room: "Balkon / East Glazing · Shading"
+  badge: Exploring
+  badge_class: badge-open
+  title: "East Balcony Sun Shading"
+  sub: "Exterior east facade · under-balcony awning or drop screen"
+  body: "Softening morning/midday solar gain across the east living glazing and wintergarten with a facade-matched architectural awning or vertical drop screen."
+  source: "koenigstoren.ch"
+  url: "https://koenigstoren.ch/"
+  link_text: "König Storen ↗"
+
+- cats: "office"
+  rec: true
+  room: "Home Office · Desk Chair"
+  badge: "Style Target"
+  badge_class: badge-considering
+  title: "Vitra EA 208 Soft Pad"
+  sub: "Charles & Ray Eames · Black leather + chrome 4-star swivel"
+  body: "Pairs directly with the OAKO live-edge oak + black motor desk while extending the chrome-and-black-leather vocabulary cleanly. Vintage #1719 sold — track Tutti/Ricardo or smow."
+  source: "smow.ch / Tutti"
+  url: "https://www.smow.ch/vitra/"
+  link_text: "Vitra ↗"
+
+- cats: "office"
+  rec: false
+  room: "Home Office · Lamps & Storage"
+  badge: Shortlisted
+  badge_class: badge-open
+  title: "Kaiser Idell 6751 / Zett / USM / Travertine"
+  sub: "Brass Bauhaus (#1161) · LED Zett (#1112) · USM Pedestal (#1507) · Travertine (#1261a)"
+  body: "Compact architectural accessories tailored to the OAKO desk and future office daybed without adding visual clutter."
+  source: "elster&kauz · #1161 / #1507"
+  url: "https://elsterundkauz.ch/1161"
+  link_text: "View #1161 ↗"
+
+- cats: "office"
+  rec: false
+  room: "Home Office · Daybed & Art"
+  badge: "220×90 + Chaise"
+  badge_class: badge-open
+  title: "HAY Mags Soft & Picasso Lithograph"
+  sub: "Back ≤70 cm warm stone wool · Bouquet de Fleurs (1958, 65×50 cm)"
+  body: "Low-back L-chaise doubles as guest sleeping while leaving the wall free above the arm for a framed 1958 Picasso lithograph. Track HAY Mags Soft via Tutti/Ricardo or smow.com."
+  source: "Tutti / smow / MyArtBroker"
+  url: "https://www.smow.com/hay/mags-sofa/"
+  link_text: "smow.com ↗"
+
+- cats: "bedrooms"
+  rec: true
+  room: "Guest · Entrée · Master · Balkon"
+  badge: Multi-Room
+  badge_class: badge-considering
+  title: "Bauhaus Bed, Lehni Rack, Officina & Landi"
+  sub: "160×200 steel bed (#1566) · Lehni coat rack (#1648) · Magis mirror (#1559) · Landi (#1532)"
+  body: "Tool-free black tubular queen bed for the guest room, slim wall-mounted black rack for the 1.7 m entrée, wrought-iron standing mirror for master, and classic Landi balcony chairs."
+  source: "elster&kauz · #1566 / #1648"
+  url: "https://elsterundkauz.ch/1566"
+  link_text: "View #1566 ↗"

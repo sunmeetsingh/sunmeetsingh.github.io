@@ -1,0 +1,59 @@
+- id: P1
+  name: "Golden Pothos (Left)"
+  species: "Epipremnum aureum"
+  location: "K2 top shelf (75 cm bay, north)"
+  pot: "Sage scalloped cachepot"
+  light: "Medium–bright indirect (+ Soltech Grove planned)"
+  watering: "Top 50–75% dry (~10–14 d winter)"
+  status: Healthy
+  status_class: badge-owned
+  photo: "/design/photos/plant_pothos_pair.jpg"
+  alt: "Two Golden Pothos plants in sage scalloped cachepots on the top shelf of the matte-black Kriptonite K2"
+
+- id: P2
+  name: "Golden Pothos (Right)"
+  species: "Epipremnum aureum"
+  location: "K2 top shelf (75 cm bay, south)"
+  pot: "Sage scalloped cachepot"
+  light: "Medium–bright indirect (+ Soltech Grove planned)"
+  watering: "Top 50–75% dry (~10–14 d winter)"
+  status: Healthy
+  status_class: badge-owned
+  photo: "/design/photos/plant_pothos_pair.jpg"
+  alt: "Golden Pothos pair on top of the Kriptonite K2 shelving beneath a gooseneck lamp"
+
+- id: P3
+  name: "Rubber Plant"
+  species: "Ficus elastica"
+  location: "Wintergarten floor by east column & sheers"
+  pot: "Light grey cachepot"
+  light: "Bright indirect east daylight"
+  watering: "Top 50% dry (~10–14 d winter)"
+  status: Healthy
+  status_class: badge-owned
+  photo: "/design/photos/plant_rubber.jpg"
+  alt: "Dark green Rubber Plant Ficus elastica beside sheer white curtains in the Wintergarten"
+
+- id: P4
+  name: "Coral Berry"
+  species: "Ardisia crenata"
+  location: "Wintergarten dining table"
+  pot: "Ribbed brown cachepot"
+  light: "Bright indirect · cool 15–20 °C"
+  watering: "Top 2–3 cm dry (lightly moist)"
+  status: Healthy
+  status_class: badge-owned
+  photo: "/design/photos/plant_dining.jpg"
+  alt: "Coral Berry and Peperomia arranged on the Wintergarten dining table"
+
+- id: P5
+  name: "Peperomia"
+  species: "Peperomia sp."
+  location: "Wintergarten dining table"
+  pot: "White ribbed cachepot"
+  light: "Bright indirect"
+  watering: "75–100% dry · bottom water"
+  status: "Triage Check"
+  status_class: badge-considering
+  photo: "/design/photos/plant_dining.jpg"
+  alt: "Peperomia in white ribbed cachepot next to Coral Berry on the dining table"

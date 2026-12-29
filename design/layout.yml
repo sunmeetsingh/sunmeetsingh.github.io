@@ -1,11 +1,5 @@
-# Zwyssigstrasse 11 — Semantic Layout
-# Machine-readable description of the apartment layout for spatial reasoning.
-# Derived from apartment/floorplan.svg and interior/concept.md.
-# Dimensions are approximate (SVG scale ~60 px/m). Cardinal orientations unknown;
-# walls are named by floorplan position: plan_left / plan_right / plan_top / plan_bottom.
-# plan_left and plan_bottom-left are the building's exterior long facade (all bedrooms + bath).
-# plan_right / plan_bottom are exterior on the balkon/wintergarten side.
-# plan_top (north of the apartment) faces the shared Treppenhaus (stairwell).
+# Public spatial data mirror for sunmeet.ca/design/ (synced from Zwyssigstrasse 11/apartment/layout.yml)
+# Geometry, dimensions, columns, ceiling heights, and camera angles match verbatim; private building/admin notes omitted.
 
 meta:
   address: Zwyssigstrasse 11, Zürich
@@ -16,341 +10,731 @@ meta:
   wall_finish: white smooth plaster
   heating: underfloor (throughout)
   scale_px_per_m: 60
-  # Each room's `bbox` is in the same SVG coordinate system as apartment/floorplan.svg
-  # (60 px/m). Use it to crop the master plan or to position furniture from
-  # interior/furniture.yml. Furniture coords are cm-from-room-origin (top-left).
-
-# --- ROOMS ---
-
+  ceiling_cm: 242
+  ceiling_measured_cm: 241
+  door_height_cm: 210
+  window_sill_cm: 90
+  window_head_cm: 225
+  floor_elevation_cm: 0
+  wall_thickness_ext_cm: 20
+  wall_thickness_int_cm: 10
+  glass_wall_thickness_cm: 8
 rooms:
-
   bad:
     label: Bad (main bathroom)
     area_m2: 7
-    dimensions_m: { length: 3.05, width: 2.45 }
-    bbox: { x: 62, y: 62, w: 147, h: 183 }     # SVG px @ 60 px/m
+    dimensions_m:
+      length: 3.05
+      width: 2.45
+    ceiling_cm: 242
+    bbox:
+      x: 62
+      y: 62
+      w: 147
+      h: 183
     walls:
       plan_left: exterior
       plan_top: exterior
       plan_right: partition to dusche
       plan_bottom: interior to master_bedroom
     adjacent_to:
-      - { space: master_bedroom, type: door, note: en-suite, wall: plan_bottom }
-      - { space: dusche, type: none, note: shared partition wall only }
+    - space: master_bedroom
+      type: door
+      note: en-suite
+      wall: plan_bottom
+    - space: dusche
+      type: none
+      note: shared partition wall only
     windows:
-      - { wall: plan_left, count: 1, orientation: exterior }
+    - wall: plan_left
+      count: 1
+      orientation: exterior
+      sill_cm: 90
+      head_cm: 225
     fixed_elements:
-      - bathtub along plan_top wall (wall-to-wall, ~1.6 m)
-      - washbasin on plan_right partition (mid-height)
-      - toilet on plan_right partition (south end)
+    - bathtub along plan_top wall (wall-to-wall, ~1.6 m)
+    - washbasin on plan_right partition (mid-height)
+    - toilet on plan_right partition (south end)
     notes:
-      - en-suite to master bedroom; no direct hallway access
-      - plumbing concentrated on shared partition with dusche
-
+    - en-suite to master bedroom; no direct hallway access
+    - plumbing concentrated on shared partition with dusche
   dusche:
     label: Dusche (shower / laundry bath)
     area_m2: 6
-    dimensions_m: { length: 3.05, width: 2.17 }
-    bbox: { x: 215, y: 62, w: 130, h: 183 }
+    dimensions_m:
+      length: 3.05
+      width: 2.17
+    ceiling_cm: 242
+    bbox:
+      x: 215
+      y: 62
+      w: 130
+      h: 183
     walls:
       plan_left: partition to bad
       plan_top: exterior
       plan_right: interior to entrée
       plan_bottom: interior to master_bedroom (wardrobe runs along this wall in bedroom)
     adjacent_to:
-      - { space: entrée, type: door, wall: plan_right }
-      - { space: bad, type: none, note: shared partition wall only }
+    - space: entrée
+      type: door
+      wall: plan_right
+    - space: bad
+      type: none
+      note: shared partition wall only
     windows: []
     fixed_elements:
-      - shower stall along plan_top wall (~85 cm × 60 cm)
-      - washing machine / tumble dryer column, plan_top-right corner
-      - washbasin on plan_left partition
-      - toilet on plan_left partition (south end)
+    - shower stall along plan_top wall (~85 cm × 60 cm)
+    - washing machine / tumble dryer column, plan_top-right corner
+    - washbasin on plan_left partition
+    - toilet on plan_left partition (south end)
     notes:
-      - serves as guest WC and laundry
-      - no exterior window — mechanical ventilation assumed
-
+    - serves as guest WC and laundry
+    - no exterior window — mechanical ventilation assumed
   master_bedroom:
     label: Zimmer (master bedroom)
     area_m2: 16
-    dimensions_m: { length: 4.65, width: 3.5 }
-    bbox: { x: 62, y: 248, w: 280, h: 210 }
+    dimensions_m:
+      length: 4.65
+      width: 3.5
+    ceiling_cm: 242
+    bbox:
+      x: 62
+      y: 248
+      w: 280
+      h: 210
     walls:
       plan_left: exterior
       plan_top: interior to bad + dusche (wardrobe built in along this wall)
       plan_right: interior to entrée (door)
       plan_bottom: interior to home_office
     adjacent_to:
-      - { space: bad, type: door, note: en-suite, wall: plan_top }
-      - { space: entrée, type: door, wall: plan_right }
-      - { space: home_office, type: none, note: shared partition wall only }
+    - space: bad
+      type: door
+      note: en-suite
+      wall: plan_top
+    - space: entrée
+      type: door
+      wall: plan_right
+    - space: home_office
+      type: none
+      note: shared partition wall only
     windows:
-      - { wall: plan_left, count: 1, orientation: exterior }
+    - wall: plan_left
+      count: 1
+      orientation: exterior
+      sill_cm: 90
+      head_cm: 225
     fixed_elements:
-      - built-in wardrobe run along plan_top wall (~3.4 m wide × 0.6 m deep)
-      - small closet/utility box on plan_right side near plan-center (≈0.6 × 1.3 m)
+    - built-in wardrobe run along plan_top wall (~3.4 m wide × 0.6 m deep)
+    - small closet/utility box on plan_right side near plan-center (≈0.6 × 1.3 m)
     planned_furniture:
-      - king bed against plan_bottom wall
-      - 2× nightstands flanking bed
-      - foot bench
+    - king bed against plan_bottom wall
+    - 2× nightstands flanking bed
+    - foot bench
     notes:
-      - largest bedroom; wardrobe wall means bed goes opposite (plan_bottom)
-      - window is on plan_left (exterior long facade)
-
+    - largest bedroom; wardrobe wall means bed goes opposite (plan_bottom)
+    - window is on plan_left (west exterior long facade)
   home_office:
     label: Zimmer (middle — home office / dual-mode)
     area_m2: 14
-    dimensions_m: { length: 4.65, width: 2.7 }
-    bbox: { x: 62, y: 458, w: 280, h: 162 }
+    dimensions_m:
+      length: 4.65
+      width: 2.7
+    ceiling_cm: 242
+    bbox:
+      x: 62
+      y: 458
+      w: 280
+      h: 162
     walls:
       plan_left: exterior
       plan_top: interior to master_bedroom
       plan_right: interior to entrée/corridor (door)
       plan_bottom: interior to guest_bedroom
     adjacent_to:
-      - { space: corridor, type: door, wall: plan_right, note: "door at BOTTOM of right wall — SVG arc from (345,620)→(305,580) floorplan px, i.e. y≈200–270 cm in room coords; door swings inward clearing x=405–467, y=203–270 cm" }
-      - { space: master_bedroom, type: none }
-      - { space: guest_bedroom, type: none }
+    - space: corridor
+      type: door
+      wall: plan_right
+      note: door at BOTTOM of right wall — SVG arc from (345,620)→(305,580) floorplan px, i.e. y≈200–270 cm in room coords;
+        door swings inward clearing x=405–467, y=203–270 cm
+    - space: master_bedroom
+      type: none
+    - space: guest_bedroom
+      type: none
     windows:
-      - { wall: plan_left, count: 1, orientation: exterior, note: centered on wall at y≈135 cm }
+    - wall: plan_left
+      count: 1
+      orientation: exterior
+      sill_cm: 90
+      head_cm: 225
+      note: centered on wall at y≈135 cm
     fixed_elements: []
     planned_furniture:
-      - OAKO Alive Oak Desk (140 × 80 cm) against plan_left wall, centered on window (y=65–205 cm)
-      - compact L-sofa (~200 × 140 cm) in plan_right/plan_TOP corner (door is at bottom-right, not top-right)
-      - side table between desk and sofa zones
-      - floating oak shelf along plan_bottom wall
+    - OAKO Alive Oak Desk (140 × 80 cm) against plan_top wall, right-aligned (purchased)
+    - compact L-sofa/daybed (~220 × 90 + 90 × 100 chaise) in plan_bottom/plan_left corner
+    - side table between desk and sofa zones
+    - floating oak shelf along plan_bottom wall
     notes:
-      - middle of the three west-side rooms
-      - door at BOTTOM of plan_right wall (y≈200–270 cm) — sofa must go in plan_top/plan_right corner
-      - window on exterior (plan_left wall), centered — desk aligned to window center
-
+    - middle of the three west-side rooms
+    - door at BOTTOM of plan_right wall (y≈200–270 cm) — keep clear
+    - window on exterior (plan_left west wall), centered
   guest_bedroom:
     label: Zimmer (bottom — guest bedroom)
     area_m2: 14
-    dimensions_m: { length: 4.65, width: 2.7 }
-    bbox: { x: 62, y: 620, w: 280, h: 162 }
+    dimensions_m:
+      length: 4.65
+      width: 2.7
+    ceiling_cm: 242
+    bbox:
+      x: 62
+      y: 620
+      w: 280
+      h: 162
     walls:
       plan_left: exterior
       plan_top: interior to home_office
       plan_right: interior to corridor (door near plan_top corner of right wall)
       plan_bottom: exterior
     adjacent_to:
-      - { space: corridor, type: door, wall: plan_right, note: door at plan_top end of wall }
-      - { space: home_office, type: none }
-      - { space: wintergarten, type: none, note: thin shared pillar/partition near plan_bottom-right (bar nook sits in corridor outside this wall) }
+    - space: corridor
+      type: door
+      wall: plan_right
+      note: door at plan_top end of wall
+    - space: home_office
+      type: none
+    - space: wintergarten
+      type: none
+      note: solid stub wall / pillar near plan_bottom-right (bar nook sits in corridor outside this wall)
     windows:
-      - { wall: plan_left, count: 1, orientation: exterior }
+    - wall: plan_left
+      count: 1
+      orientation: exterior
+      sill_cm: 90
+      head_cm: 225
     fixed_elements: []
     planned_furniture:
-      - queen bed (away from window per concept)
-      - nightstand
+    - queen bed (away from window per concept)
+    - nightstand
     notes:
-      - corner room — two exterior walls (plan_left + plan_bottom)
-      - the 0.42 m × 1.95 m pillar at the corridor/wintergarten junction sits just outside this room's plan_bottom-right corner
-
+    - corner room — two exterior walls (plan_left + plan_bottom)
+    - the 0.42 m × 1.95 m pillar at the corridor/wintergarten junction sits just outside this room's plan_bottom-right corner
   entrée:
     label: Entrée (entrance hall)
     area_m2: 7
-    dimensions_m: { length: 4.25, width: 1.7 }
-    bbox: { x: 348, y: 143, w: 102, h: 255 }
+    dimensions_m:
+      length: 4.25
+      width: 1.7
+    ceiling_cm: 242
+    bbox:
+      x: 348
+      y: 143
+      w: 102
+      h: 255
     walls:
       plan_left: interior to dusche + master_bedroom (doors)
       plan_top: exterior / apartment entrance door from Treppenhaus
       plan_right: open to kitchen (no wall below Treppenhaus line)
       plan_bottom: flows into corridor (no wall — same continuous space)
     adjacent_to:
-      - { space: treppenhaus, type: door, note: apartment entrance, wall: plan_top }
-      - { space: dusche, type: door, wall: plan_left }
-      - { space: master_bedroom, type: door, wall: plan_left }
-      - { space: küche, type: open, note: no wall — kitchen sits across an open boundary, wall: plan_right }
-      - { space: corridor, type: open, note: continuous space — entrée and corridor are one long circulation spine }
+    - space: treppenhaus
+      type: door
+      note: apartment entrance
+      wall: plan_top
+    - space: dusche
+      type: door
+      wall: plan_left
+    - space: master_bedroom
+      type: door
+      wall: plan_left
+    - space: küche
+      type: open
+      note: no wall — kitchen sits across an open boundary
+      wall: plan_right
+    - space: corridor
+      type: open
+      note: continuous space — entrée and corridor are one long circulation spine
     windows: []
     fixed_elements:
-      - apartment entrance door (from stairwell)
+    - apartment entrance door (from stairwell)
     notes:
-      - entrée transitions directly into corridor without a door or threshold
-      - kitchen is visible immediately on entry (open to plan_right)
-
+    - entrée transitions directly into corridor without a door or threshold
+    - kitchen is visible immediately on entry (open to plan_right)
   corridor:
     label: Corridor (circulation spine to west rooms and wintergarten)
     area_m2: 8
-    dimensions_m: { length: 6.4, width: 1.2 }
-    bbox: { x: 348, y: 398, w: 102, h: 384 }   # narrows to 75 px below pillar (y > 665)
+    dimensions_m:
+      length: 6.4
+      width: 1.2
+    ceiling_cm: 242
+    bbox:
+      x: 348
+      y: 398
+      w: 102
+      h: 384
     walls:
       plan_left: interior to home_office + guest_bedroom (doors)
       plan_top: flows from entrée (continuous)
       plan_right: open to living_room (no wall — living room spans the full east side)
-      plan_bottom: 0.42 m pillar then wintergarten opening
+      plan_bottom: solid south end wall of bar alcove (between guest_bedroom corner and 0.42 m pillar)
     adjacent_to:
-      - { space: entrée, type: open, note: continuous }
-      - { space: home_office, type: door, wall: plan_left }
-      - { space: guest_bedroom, type: door, wall: plan_left }
-      - { space: living_room, type: open, wall: plan_right }
-      - { space: wintergarten, type: open (step-over ~60 mm), note: passes between 0.42 m pillar and wintergarten glass wall, wall: plan_bottom }
+    - space: entrée
+      type: open
+      note: continuous
+    - space: home_office
+      type: door
+      wall: plan_left
+    - space: guest_bedroom
+      type: door
+      wall: plan_left
+    - space: living_room
+      type: open
+      wall: plan_right
+    - space: wintergarten
+      type: open (step-over ~60 mm)
+      note: passes east of 0.42 m pillar through Aldura Slide west panel
+      wall: plan_bottom
     windows: []
     fixed_elements:
-      - structural pillar at plan_bottom-right corner (0.42 m wide × 1.95 m deep)
+    - structural pillar at plan_bottom-right corner (0.42 m wide × 1.95 m deep)
     planned_furniture:
-      - bar / coffee station tucked into the corner between guest_bedroom wall and wintergarten entrance (oak console, wine fridge, floating oak shelf, 2× wall sconces)
+    - bar / coffee station tucked into south dead-end alcove (120 × 60 cm 60/60 split console, oak render v7, wine cooler,
+      smoked-glass upper display, acoustic slats)
     notes:
-      - bar nook sits in the corridor's south end, against the guest_bedroom plan_right wall
-      - narrow at 1.2 m — bar console must be shallow
-
+    - bar nook sits in the corridor's south end, against the south stub wall (125 × 195 cm alcove)
+    - narrow at ~1.20–1.25 m — bar console runs flush against the south end wall
   treppenhaus:
     label: Treppenhaus (shared stairwell — outside apartment)
     area_m2: null
-    dimensions_m: { length: 4.7, width: 3.0 }
-    bbox: { x: 450, y: 62, w: 283, h: 180 }
+    dimensions_m:
+      length: 4.7
+      width: 3.0
+    ceiling_cm: 242
+    bbox:
+      x: 450
+      y: 62
+      w: 283
+      h: 180
     walls:
       plan_bottom: shared wall with apartment (entrance door + kitchen interior wall)
     adjacent_to:
-      - { space: entrée, type: door, note: apartment entrance door }
+    - space: entrée
+      type: door
+      note: apartment entrance door
     windows:
-      - { wall: plan_right, count: 1, orientation: exterior, note: serves stairwell, not apartment }
+    - wall: plan_right
+      count: 1
+      orientation: exterior
+      note: serves stairwell
+      not apartment: null
     fixed_elements:
-      - lift shaft (plan_top-left, ~1.6 × 1.6 m)
-      - stairs (hatched area)
+    - lift shaft (plan_top-left, ~1.6 × 1.6 m)
+    - stairs (hatched area)
     notes:
-      - not part of the apartment — shared common area
-      - only the entrance door connects it to the apartment
-
+    - not part of the apartment — shared common area
+    - only the entrance door connects it to the apartment
   küche:
     label: Küche (kitchen)
     area_m2: 9
-    dimensions_m: { length: 4.8, width: 2.5 }
-    bbox: { x: 450, y: 248, w: 289, h: 150 }
+    dimensions_m:
+      length: 4.8
+      width: 2.5
+    ceiling_cm: 242
+    bbox:
+      x: 450
+      y: 248
+      w: 289
+      h: 150
     walls:
       plan_left: partition to entrée/corridor (kitchen units line this wall)
       plan_top: interior to Treppenhaus (upper kitchen cabinets along this wall)
       plan_right: open to living_room (no wall — continues to balkon glazing)
       plan_bottom: open to living_room (dotted/imaginary boundary)
     adjacent_to:
-      - { space: entrée, type: open, wall: plan_left }
-      - { space: living_room, type: open, note: open-plan — no physical boundary, wall: plan_bottom }
-      - { space: treppenhaus, type: none, note: shared wall, no opening, wall: plan_top }
+    - space: entrée
+      type: open
+      wall: plan_left
+    - space: living_room
+      type: open
+      note: open-plan — no physical boundary
+      wall: plan_bottom
+    - space: treppenhaus
+      type: none
+      note: shared wall
+      no opening: null
+      wall: plan_top
     windows: []
     fixed_elements:
-      - base cabinets & appliances along plan_left wall (facing corridor, ~2.5 m run × 0.6 m)
-      - upper + base cabinets along plan_top wall (~1.9 m run × 0.6 m)
-      - kitchen island (~1.35 m × 0.85 m) with 4-burner cooktop, centre of kitchen
+    - base cabinets & appliances along plan_left wall (facing corridor, ~2.5 m run × 0.6 m)
+    - upper + base cabinets along plan_top wall (~1.9 m run × 0.6 m)
+    - kitchen island (~1.35 m × 0.85 m) with 4-burner cooktop, centre of kitchen
     notes:
-      - style: white/matte German-style units, wood island top (fixed)
-      - open-plan — visually continuous with living/dining area
-      - no exterior window (interior room)
-
+    - style: white/matte German-style units, wood island top (fixed)
+    - open-plan — visually continuous with living/dining area
+    - no exterior window (interior room)
   living_room:
     label: Wohnen / Essen — "The Salon"
     area_m2: 45
-    dimensions_m: { length: 7.72, width: 4.71, note: "L-shape open-plan incl. kitchen zone; pure lounge zone ~5.22 × 4.71 m below kitchen" }
-    bbox: { x: 450, y: 398, w: 283, h: 313 }   # lounge zone only — kitchen has its own bbox
+    dimensions_m:
+      length: 7.72
+      width: 4.71
+      note: L-shape open-plan incl. kitchen zone; pure lounge zone ~5.22 × 4.71 m below kitchen
+    ceiling_cm: 242
+    bbox:
+      x: 450
+      y: 398
+      w: 283
+      h: 313
     walls:
-      plan_left: interior wall to corridor (living room runs along the east side of corridor)
+      plan_left: interior divider zone to corridor (open + Kriptonite K2 + 0.42 m pillar)
       plan_top: flows from kitchen (no wall)
-      plan_right: full-height glass wall to balkon
-      plan_bottom: full-height glass wall + sliding partition to wintergarten (opening 4.76 m × 2.42 m)
+      plan_right: full-height glass wall to balkon (East)
+      plan_bottom: Aldura Slide glass partition to wintergarten (opening 4.758 × 2.412 m, South)
     adjacent_to:
-      - { space: küche, type: open, note: open-plan, wall: plan_top }
-      - { space: corridor, type: open, wall: plan_left }
-      - { space: balkon, type: glass wall, note: floor-to-ceiling glazing, door at plan_bottom-right corner passes through to wintergarten-balkon junction, wall: plan_right }
-      - { space: wintergarten, type: sliding glass partition (ordered — Ernst Schweizer Aldura Slide, 2-panel fixed-left / sliding-right, RAL 7016), note: measured 4.758 × 2.412 m; 160 mm frame; floor-glued track (UFH-safe); est. install Dec 2026, wall: plan_bottom }
+    - space: küche
+      type: open
+      note: open-plan
+      wall: plan_top
+    - space: corridor
+      type: open
+      wall: plan_left
+    - space: balkon
+      type: glass wall
+      note: floor-to-ceiling glazing (East)
+      door at plan_bottom-right corner passes through to wintergarten-balkon junction: null
+      wall: plan_right
+    - space: wintergarten
+      type: sliding glass partition (installed — Dec 15–16
+      2026): null
+      note: Ernst Schweizer Aldura Slide, 2-panel fixed-left/east + sliding-right/west (viewed from salon), RAL 7016; measured
+        4.758 × 2.412 m; 160 mm frame; floor-glued track (UFH-safe)
+      wall: plan_bottom
     windows:
-      - { wall: plan_right, count: 1, orientation: exterior, type: floor-to-ceiling glazing (to balkon), span_m: 6.95 }
-      - { wall: plan_bottom, count: 1, orientation: exterior, type: floor-to-ceiling glazing + sliding partition (to wintergarten), span_m: 4.85 }
+    - wall: plan_right
+      count: 1
+      orientation: exterior
+      type: floor-to-ceiling glazing (to balkon)
+      span_m: 6.95
+      sill_cm: 0
+      head_cm: 242
+    - wall: plan_bottom
+      count: 1
+      orientation: exterior
+      type: floor-to-ceiling glazing + sliding partition (to wintergarten)
+      span_m: 4.76
+      sill_cm: 0
+      head_cm: 241
+    columns:
+    - id: balcony_pillar
+      shape: cylinder
+      x_cm: 446.7
+      y_cm: 161.7
+      diameter_cm: 21
+      height_cm: 242
+      finish: white plaster
+    - id: corridor_pillar
+      shape: cylinder
+      x_cm: -25.8
+      y_cm: 161.7
+      diameter_cm: 21
+      height_cm: 242
+      finish: white plaster
+    - id: sw_structural_pillar
+      shape: rect
+      x_cm: -46.7
+      y_cm: 435
+      w_cm: 41.7
+      d_cm: 87
+      height_cm: 242
+      finish: white plaster
+    fixed_lighting:
+    - id: pillar_double_spot
+      type: wall_double_spot
+      location: corridor (west) face of 0.42 m pillar
+      elevation_cm: 218
+      finish: matte black
+      cct_k: 2700
     fixed_elements:
-      - structural pillar near plan_bottom-left (0.42 m wide × 1.95 m deep) — defines wintergarten opening edge
-      - corridor-side wall is solid; TV / media wall is intended here (per concept, near pillar)
-      - circular pillar next to balcony: diameter 0.21 m, located 3.50 m from the wintergarten divider to its bottom edge, and 0.35 m from the balcony wall to its left edge.
+    - structural pillar near plan_bottom-left (0.42 m wide × 1.95 m deep) — defines wintergarten opening edge
+    - circular pillar in corridor divider line (Ø 0.21 m, aligned with balcony pillar)
+    - circular pillar next to balcony (Ø 0.21 m, 3.50 m north of wintergarten divider, 0.35 m west of balcony glazing)
+    - matte-black double directional spotlight high on corridor side of 0.42 m pillar (~218 cm)
     planned_furniture:
-      - L-shaped sofa (3.245 m × 2.16 m, right-hand chaise return, depth 0.88 m) placed in the bottom-right corner, shifted 5 cm away from both the balcony wall and the wintergarten divider
-      - coffee table (oiled oak, 120 × 60 cm)
-      - wall-mounted TV + oak shelf panel near pillar
-      - accent chair (forest green)
-      - reading armchair by balkon glazing
-      - sideboard (oak, 180 cm) near kitchen
-      - rug (300 × 400 cm)
-      - floor lamp
+    - BoConcept Salamanca L-sofa (325 × 216 cm, white Lucca 3321 bouclé, purchased)
+    - BoConcept Santiago oval ceramic coffee table (125 × 68 cm, purchased)
+    - 2× Knoll Wassily chairs (chromed tubular steel / black leather, purchased)
+    - Thonet B9 side table (65 × 45 × H 50.5 cm, chromed tubular steel / white top, purchased; clip-on plastic tube glides
+      pending)
+    - Kriptonite K2 shelving (174 × 36 × 242 cm, matte black, 75 cm north/outer + 90 cm south/inner bays, 4 shelves at 40/90[Walnut]/140/190
+      cm, purchased)
+    - FITUEYES Eiffel TV easel (matte black & wood, in front of K2, purchased)
+    - Soltech Grove top plant light (45.7 cm, 3000K, no-drill 20×20 mm black aluminum rail across K2 uprights + Shelly Plug
+      S Gen3, planned)
+    - flatweave / low-pile wool rug (300 × 400 cm, warm stone/greige melange, UFH-safe underlay — Priority
+    - 242 cm-friendly ambient/reading lighting (Flos Parentesi / Toio / Stylos / Glo-Ball F3 / Foscarini Twiggy)
     notes:
-      - 45 m² includes the open-plan kitchen-dining-living flow (dining moves to wintergarten in the new concept)
-      - dominant fixed element: dark anthracite large-format tiles — design must work with them
-      - two exterior glazed walls meeting at plan_bottom-right corner; balkon + wintergarten wrap the room
-
+    - 45 m² includes the open-plan kitchen-dining-living flow (dining moves to wintergarten)
+    - dominant fixed element: dark anthracite large-format tiles — design works with them
+    - two exterior glazed walls meeting at plan_bottom-right (SE) corner; balkon + wintergarten wrap the room
   balkon:
-    label: Balkon (balcony)
+    label: Balkon (balcony — East facade)
     area_m2: 10.4
-    dimensions_m: { length: 7.72, width: 1.5 }
-    bbox: { x: 738, y: 248, w: 90, h: 463 }
+    dimensions_m:
+      length: 7.72
+      width: 1.5
+    ceiling_cm: 242
+    bbox:
+      x: 738
+      y: 248
+      w: 90
+      h: 463
     walls:
       plan_left: glass wall to living_room
       plan_bottom: opens through door to wintergarten (at plan_bottom-left corner)
-      plan_right: exterior
+      plan_right: exterior (East railing)
       plan_top: exterior
     adjacent_to:
-      - { space: living_room, type: glass wall, note: floor-to-ceiling glazing, wall: plan_left }
-      - { space: wintergarten, type: door, wall: plan_bottom, note: single door at plan_bottom-left corner of balkon }
+    - space: living_room
+      type: glass wall
+      note: floor-to-ceiling glazing
+      wall: plan_left
+    - space: wintergarten
+      type: door
+      wall: plan_bottom
+      note: single door at plan_bottom-left corner of balkon
     windows: []
     fixed_elements:
-      - outdoor railing / balcony structure (plan_right + plan_top edges)
+    - outdoor dark vertical-picket railing / balcony structure (plan_right + plan_top edges, H ~105 cm)
     notes:
-      - exterior outdoor space running full length of living room's plan_right side
-      - wraps into wintergarten at the plan_bottom-right corner of the apartment
-
+    - exterior outdoor space running full length of living room's east side
+    - east sun shading inquiry active (under-balcony awning options)
   wintergarten:
-    label: Wintergarten (conservatory — planned new dining room)
+    label: Wintergarten (conservatory — dining room)
     area_m2: 11.5
-    dimensions_m: { length: 4.76, width: 2.5, note: "dining zone inside partition; total slab ~6.35 × 2.5 m including former balkon overhang on plan_right" }
-    bbox: { x: 447, y: 716, w: 381, h: 150 }
+    dimensions_m:
+      length: 4.76
+      width: 2.5
+      note: dining zone inside partition; total slab ~6.35 × 2.5 m including former balkon overhang on plan_right (East)
+    ceiling_cm: 239
+    ceiling_outer_cm: 237.4
+    ceiling_type: solid white plaster slab (2. OG balcony slab above; 2 ceiling light outlets, existing 3-spot track)
+    bbox:
+      x: 447
+      y: 716
+      w: 381
+      h: 150
     walls:
-      plan_top: sliding glass partition to living_room (ordered — Ernst Schweizer Aldura Slide, 2-panel fixed-left / sliding-right, RAL 7016) + short door opening to balkon at plan_right
-      plan_left: solid exterior (connects to 0.42 m pillar)
-      plan_right: full-height glazing (exterior)
-      plan_bottom: full-height glazing (exterior)
+      plan_top: sliding glass partition to living_room (installed Dec 15–16, 2026 — Aldura Slide RAL 7016) + balcony door
+        at plan_right
+      plan_left: solid white plaster wall (West; continues from 0.42 m pillar; light switch/socket & curtain pull wand)
+      plan_right: full-height glazing / exterior double door (East)
+      plan_bottom: full-height glazing (South, behind sheer greige curtains)
     adjacent_to:
-      - { space: living_room, type: sliding glass partition (ordered), note: "measured 4.758 × 2.412 m (RAM 4.742 × 2.397 m), 160 mm frame; 2-panel fixed-left / sliding-right; triple glazing Ug = 0.6 W/m²K (SIA 380/1 compliant)", wall: plan_top }
-      - { space: balkon, type: door, wall: plan_top, note: small door at plan_right end connecting to balkon corner }
-      - { space: corridor, type: open (step-over ~60 mm), note: via gap between pillar and partition }
+    - space: living_room
+      type: sliding glass partition (installed — Dec 15–16
+      2026): null
+      note: measured 4.758 × 2.412 m (RAM 4.742 × 2.397 m), 160 mm frame; 2-panel fixed-east/left (2,312 mm) + sliding-west/right
+        (2,222 mm) viewed from salon; triple glazing Ug = 0.6 W/m²K (SIA 380/1 compliant)
+      wall: plan_top
+    - space: balkon
+      type: door
+      wall: plan_top
+      note: small door at plan_right (East) end connecting to balkon corner
+    - space: corridor
+      type: open (step-over ~60 mm)
+      note: via west sliding panel east of 0.42 m pillar
     windows:
-      - { wall: plan_right, count: 1, orientation: exterior, type: floor-to-ceiling glazing }
-      - { wall: plan_bottom, count: 1, orientation: exterior, type: floor-to-ceiling glazing, span_m: 6.35 }
-      - { wall: plan_left, count: 1, orientation: exterior, type: floor-to-ceiling glazing, span_m: 2.5 }
+    - wall: plan_right
+      count: 1
+      orientation: exterior
+      type: floor-to-ceiling glazing + exterior door
+      sill_cm: 0
+      head_cm: 237
+    - wall: plan_bottom
+      count: 1
+      orientation: exterior
+      type: floor-to-ceiling glazing
+      span_m: 6.35
+      sill_cm: 0
+      head_cm: 237
+    columns:
+    - id: wg_east_column
+      shape: cylinder
+      x_cm: 472
+      y_cm: 18
+      diameter_cm: 20
+      height_cm: 238
+      finish: white plaster
+      note: STÜTZE Ø 20 on 2000 plans
     fixed_elements:
-      - glass ceiling (existing — provides primary atmosphere for dining room)
-      - 60 mm step-over at partition threshold (Aldura Slide floor track glued with Montagekleber — UFH-safe)
-      - structural pillar (0.42 × 1.95 m) at plan_top-left corner (shared with corridor)
+    - solid white plaster ceiling (2. OG balcony slab overhead — NOT glass) with 2 ceiling light outlets (currently 3-spot
+      track)
+    - 60 mm step-over at partition threshold (Aldura Slide floor track glued with Montagekleber — UFH-safe)
+    - structural white circular column (Ø 20 cm) at inner east/balcony corner
+    - structural pillar (0.42 × 1.95 m) at plan_top-left corner (shared with corridor)
     planned_furniture:
-      - dining table (solid oak, 200 × 90 cm)
-      - 6× dining chairs
-      - single sculptural pendant light
-      - flatweave rug (250 × 350 cm)
-      - 2–3 large plant pots
+    - slim warm oak dining table (170–190 × 75–85 cm, 19–22 mm top — HAY Pyramid 02 / Muuto 70/70 / USM Haller oak+chrome
+      / Vitra Plate / Ethnicraft Bok)
+    - 4 daily dining chairs (+ 2 extra for guests)
+    - slim linear bar or compact saucer/opal pendant light
+    - flatweave wool rug (~220 × 300 cm, oatmeal/warm stone)
+    - P3 Rubber Plant (floor by east column/sheers), P4 Coral Berry & P5 Peperomia (on table)
     notes:
-      - unheated space today; partition project separates it thermally from living_room
-      - currently an enclosed conservatory-style extension; aluminum-framed structure
-      - design treats this as the new dining room (moved from living room)
-
-# --- ADJACENCY GRAPH (quick-reference edges) ---
-
+    - thermally separated from living_room by installed Aldura Slide (Dec 15–16, 2026)
+    - solid plaster ceiling supports standard ceiling-mounted pendant without glass-roof restrictions
+    - design treats this as the dedicated dining room (moved from living room)
 adjacency_edges:
-  - [treppenhaus, entrée, door]                  # apartment entrance
-  - [entrée, dusche, door]
-  - [entrée, master_bedroom, door]
-  - [entrée, küche, open]
-  - [entrée, corridor, open]                     # continuous
-  - [corridor, home_office, door]
-  - [corridor, guest_bedroom, door]
-  - [corridor, living_room, open]
-  - [corridor, wintergarten, open]               # past pillar
-  - [master_bedroom, bad, door]                  # en-suite
-  - [küche, living_room, open]                   # open-plan
-  - [living_room, balkon, glass_wall]
-  - [living_room, wintergarten, sliding_partition_ordered]
-  - [balkon, wintergarten, door]
-
-# --- ORIENTATION NOTES ---
-
+- - treppenhaus
+  - entrée
+  - door
+- - entrée
+  - dusche
+  - door
+- - entrée
+  - master_bedroom
+  - door
+- - entrée
+  - küche
+  - open
+- - entrée
+  - corridor
+  - open
+- - corridor
+  - home_office
+  - door
+- - corridor
+  - guest_bedroom
+  - door
+- - corridor
+  - living_room
+  - open
+- - corridor
+  - wintergarten
+  - open
+- - master_bedroom
+  - bad
+  - door
+- - küche
+  - living_room
+  - open
+- - living_room
+  - balkon
+  - glass_wall
+- - living_room
+  - wintergarten
+  - sliding_partition_installed
+- - balkon
+  - wintergarten
+  - door
 orientation:
-  cardinal: unknown (not documented in project files)
-  plan_left_wall: exterior long facade — all three Zimmer + Bad have their windows here
-  plan_right_wall: exterior — balkon runs full length of this side
-  plan_bottom_wall: exterior — wintergarten + guest_bedroom corner
-  plan_top_wall: Treppenhaus (shared stairwell) — no apartment exterior here except above Bad/Dusche
-  note: if orientation becomes relevant, confirm from apartment/docs/building_permit.pdf or by asking the owner
+  cardinal_confirmed: true
+  source: 2000 plans + Dec 2026 exterior east facade
+  plan_left_wall: West — exterior long facade (all three Zimmer + Bad have their windows here)
+  plan_right_wall: East — balkon runs full length of this side (morning/midday sun; shading inquiry open)
+  plan_bottom_wall: South — wintergarten + guest_bedroom corner (South-East dining exposure)
+  plan_top_wall: North — Treppenhaus (shared stairwell), except exterior above Bad/Dusche
+camera_angles:
+- id: A1
+  label: A1 Salon Hero
+  pos:
+  - 8.25
+  - 1.2
+  - 7.65
+  target:
+  - 10.75
+  - 0.85
+  - 11.4
+  fov: 52
+  ceiling: true
+  photo: living_room_2026_12_wassily.jpg
+- id: A2
+  label: A2 Sofa Wall
+  pos:
+  - 7.95
+  - 1.15
+  - 9.75
+  target:
+  - 12.0
+  - 0.85
+  - 10.2
+  fov: 52
+  ceiling: true
+  photo: living_room_2026_11_2.jpg
+- id: A3
+  label: A3 K2 Divider
+  pos:
+  - 5.95
+  - 1.35
+  - 9.45
+  target:
+  - 7.45
+  - 1.28
+  - 10.2
+  fov: 54
+  ceiling: true
+  photo: living_k2_2026_12_full.jpg
+- id: A4
+  label: A4 Wintergarten
+  pos:
+  - 9.85
+  - 1.25
+  - 10.45
+  target:
+  - 10.05
+  - 0.9
+  - 13.7
+  fov: 54
+  ceiling: true
+  photo: wintergarten_2026_12_installed.jpg
+- id: A5
+  label: A5 Threshold
+  pos:
+  - 12.05
+  - 1.2
+  - 11.15
+  target:
+  - 7.8
+  - 0.95
+  - 11.85
+  fov: 54
+  ceiling: true
+  photo: null
+- id: A6
+  label: A6 Bar Niche
+  pos:
+  - 6.42
+  - 1.25
+  - 10.2
+  target:
+  - 6.42
+  - 1.15
+  - 12.95
+  fov: 50
+  ceiling: true
+  photo: null
+- id: A7
+  label: A7 Home Office
+  pos:
+  - 5.45
+  - 1.25
+  - 9.95
+  target:
+  - 2.3
+  - 0.95
+  - 8.65
+  fov: 54
+  ceiling: true
+  photo: null
+- id: A8
+  label: A8 East Facade
+  pos:
+  - 20.5
+  - 1.6
+  - 9.5
+  target:
+  - 13.0
+  - 1.2
+  - 9.5
+  fov: 44
+  ceiling: false
+  photo: exterior_east_facade_2026_12.jpg
