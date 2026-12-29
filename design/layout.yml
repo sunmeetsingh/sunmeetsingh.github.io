@@ -544,7 +544,8 @@ rooms:
     walls:
       plan_top: sliding glass partition to living_room (installed Dec 15–16, 2026 — Aldura Slide RAL 7016) + balcony door
         at plan_right
-      plan_left: solid white plaster wall (West; continues from 0.42 m pillar; light switch/socket & curtain pull wand)
+      plan_left: solid white plaster north half (~1.23 m beside 0.42 m pillar; switch/socket & curtain wand) + 2-panel floor-to-ceiling
+        glass window south half (~1.35 m, behind wrap-around sheer curtain)
       plan_right: full-height glazing / exterior double door (East)
       plan_bottom: full-height glazing (South, behind sheer greige curtains)
     adjacent_to:
@@ -562,6 +563,13 @@ rooms:
       type: open (step-over ~60 mm)
       note: via west sliding panel east of 0.42 m pillar
     windows:
+    - wall: plan_left
+      count: 1
+      orientation: exterior
+      type: floor-to-ceiling 2-panel glass window (south half)
+      span_m: 1.35
+      sill_cm: 0
+      head_cm: 237
     - wall: plan_right
       count: 1
       orientation: exterior
@@ -578,12 +586,12 @@ rooms:
     columns:
     - id: wg_east_column
       shape: cylinder
-      x_cm: 472
-      y_cm: 18
+      x_cm: 485
+      y_cm: 122
       diameter_cm: 20
       height_cm: 238
       finish: white plaster
-      note: STÜTZE Ø 20 on 2000 plans
+      note: STÜTZE Ø 20 on 2000 plans (~49% depth from partition, inner east overhang edge)
     fixed_elements:
     - solid white plaster ceiling (2. OG balcony slab overhead — NOT glass) with 2 ceiling light outlets (currently 3-spot
       track)
@@ -593,7 +601,7 @@ rooms:
     planned_furniture:
     - slim warm oak dining table (170–190 × 75–85 cm, 19–22 mm top — HAY Pyramid 02 / Muuto 70/70 / USM Haller oak+chrome
       / Vitra Plate / Ethnicraft Bok)
-    - 4 daily dining chairs (+ 2 extra for guests)
+    - 6× dining chairs (2 north + 2 south + 2 head chairs)
     - slim linear bar or compact saucer/opal pendant light
     - flatweave wool rug (~220 × 300 cm, oatmeal/warm stone)
     - P3 Rubber Plant (floor by east column/sheers), P4 Coral Berry & P5 Peperomia (on table)

@@ -8,7 +8,7 @@
 #   elevation_cm = bottom height above floor (OKFF ±0) in cm (default 0)
 #   model        = optional bespoke 3D/2D shape tag (decouples geometry from `id`,
 #                  so pieces can be renamed or duplicated safely without editing JS!)
-#   facing       = optional orientation hint for chairs (north | south)
+#   facing       = optional orientation hint for chairs (north | south | east | west)
 #   render_2d    = false skips rendering in 2D plan SVG overlay (used for items already
 #                  drawn in floorplan.svg, overhead fixtures, shelf/table-top objects, & rugs)
 # rotation in degrees, clockwise. Default 0.
@@ -39,16 +39,18 @@ living_room:
 
 wintergarten:
   # Room: 635 × 250 cm. Pillar (42 × 195) sits just OUTSIDE plan_top-left corner (in corridor).
-  # Solid white plaster ceiling (~239 cm inner, ~237.4 cm outer). White Ø 20 cm column at (472, 18).
+  # Solid white plaster ceiling (~239 cm inner, ~237.4 cm outer). White Ø 20 cm column at (485, 122).
   # Furniture concentrated in the western 4.76 m (the partitioned dining zone).
   - { id: dining_table,       model: dining_table,    type: table,   label: "Slim Oak 185×85",  w: 185, d: 85,  x: 138, y: 82,  height_cm: 74, top_thickness_cm: 2.1, elevation_cm: 0, status: considering }
   - { id: chair_n1,           model: dining_chair,    type: chair,   label: "",                 w: 48,  d: 46,  x: 162, y: 32,  height_cm: 78, elevation_cm: 0, facing: south, status: considering }
   - { id: chair_n2,           model: dining_chair,    type: chair,   label: "",                 w: 48,  d: 46,  x: 242, y: 32,  height_cm: 78, elevation_cm: 0, facing: south, status: considering }
   - { id: chair_s1,           model: dining_chair,    type: chair,   label: "",                 w: 48,  d: 46,  x: 162, y: 172, height_cm: 78, elevation_cm: 0, facing: north, status: considering }
   - { id: chair_s2,           model: dining_chair,    type: chair,   label: "",                 w: 48,  d: 46,  x: 242, y: 172, height_cm: 78, elevation_cm: 0, facing: north, status: considering }
+  - { id: chair_w,            model: dining_chair,    type: chair,   label: "",                 w: 46,  d: 48,  x: 88,  y: 101, height_cm: 78, elevation_cm: 0, facing: east, status: considering }
+  - { id: chair_e,            model: dining_chair,    type: chair,   label: "",                 w: 46,  d: 48,  x: 327, y: 101, height_cm: 78, elevation_cm: 0, facing: west, status: considering }
   - { id: pendant,            model: linear_pendant,  type: fixture, label: "Pendant ↑",        w: 120, d: 12,  x: 170, y: 118, height_cm: 8,  elevation_cm: 155, status: considering }
   - { id: wg_rug,             model: rug,             type: accent,  label: "Wool Rug 220×300", w: 300, d: 220, x: 80,  y: 15,  height_cm: 1,  elevation_cm: 0, status: planned, render_2d: false }
-  - { id: plant_p3_rubber,    model: plant_rubber,    type: accent,  label: "P3 Ficus",         w: 42,  d: 42,  x: 420, y: 24,  height_cm: 125, elevation_cm: 0, status: purchased }
+  - { id: plant_p3_rubber,    model: plant_rubber,    type: accent,  label: "P3 Ficus",         w: 42,  d: 42,  x: 418, y: 175, height_cm: 125, elevation_cm: 0, status: purchased }
   - { id: plant_p4_coral,     model: plant_coral,     type: accent,  label: "P4 Coral Berry",   w: 22,  d: 22,  x: 205, y: 112, height_cm: 32, elevation_cm: 74, status: purchased, render_2d: false }
   - { id: plant_p5_peperomia, model: plant_peperomia, type: accent,  label: "P5 Peperomia",     w: 20,  d: 20,  x: 238, y: 114, height_cm: 20, elevation_cm: 74, status: purchased, render_2d: false }
 

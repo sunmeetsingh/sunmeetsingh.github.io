@@ -1045,8 +1045,14 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       ], MAT.wallExt);
       addWallWithOpenings(shell, true, 3.56, 7.40, 12.25, 0.10, H, [], MAT.concreteWall);
       addWallWithOpenings(shell, true, 13.133, 0.93, 7.45, 0.20, H, [], MAT.wallExt);
-      // Wintergarten west solid plaster wall
-      addWallWithOpenings(shell, false, 7.45, 11.85, 14.43, 0.16, H, [], MAT.wall);
+      // Wintergarten west wall: solid white plaster north stub (Z=11.85..13.08) + 2-panel floor-to-ceiling glass window south (Z=13.08..14.43)
+      addWallWithOpenings(shell, false, 7.45, 11.85, 13.08, 0.16, 2.38, [], MAT.wall);
+      addBox(shell, 0.04, 2.38, 1.35, 7.45, 1.19, 13.08 + 1.35/2, MAT.glass, false, false);
+      addBox(shell, 0.08, 0.06, 1.35, 7.45, 2.36, 13.08 + 1.35/2, MAT.ral7016, false);
+      for (const mz of [13.10, 13.75, 14.40]) {
+        addBox(shell, 0.08, 2.38, 0.06, 7.45, 1.19, mz, MAT.ral7016, false);
+      }
+      addCurtain(shell, 7.56, 13.10, 7.56, 14.28, 2.36);
 
       // Intercom + 6-gang white Swiss switch panel on Entrée East wall nib (X=7.40, Z=3.46)
       addBox(shell, 0.018, 0.15, 0.08, 7.39, 1.48, 3.46, MAT.cabinetWhite, false);
@@ -1108,7 +1114,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       colBalk.position.set(11.967, H/2, 8.25); colBalk.castShadow = true; colBalk.receiveShadow = true;
       shell.add(colBalk);
       const colWG = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 2.38, 24), MAT.wall);
-      colWG.position.set(12.17, 1.19, 12.11); colWG.castShadow = true;
+      colWG.position.set(12.30, 1.19, 13.15); colWG.castShadow = true; colWG.receiveShadow = true;
       shell.add(colWG);
 
       // Double matte-black spotlight on corridor side of 0.42 m pillar
@@ -1142,6 +1148,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         addBox(shell, 0.06, 2.38, 0.08, mx, 1.19, 14.43, MAT.ral7016, false);
       }
       addCurtain(shell, 7.56, 14.28, 13.68, 14.28, 2.36);
+      addCurtain(shell, 13.68, 11.98, 13.68, 14.28, 2.36);
 
       // Balcony-to-Wintergarten door wall
       addBox(shell, 1.58, 2.38, 0.06, 12.22 + 1.58/2, 1.19, 11.85, MAT.glass, false, false);
@@ -2240,9 +2247,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             }
             g.add(chr); diningLegGroups.chrome.push(chr);
           } else if (model === 'dining_chair' || item.id.startsWith('chair_')) {
-            const faceNorth = item.facing ? item.facing === 'north' : !item.id.startsWith('chair_n');
+            const f = item.facing || (item.id.startsWith('chair_n') ? 'south' : item.id.endsWith('_w') ? 'east' : item.id.endsWith('_e') ? 'west' : 'north');
             addBox(g, iw, 0.03, id, 0, 0.45, 0, MAT.leather);
-            addBox(g, iw, 0.30, 0.03, 0, 0.64, faceNorth ? id/2 - 0.02 : -id/2 + 0.02, MAT.leather);
+            if (f === 'east' || f === 'west') {
+              addBox(g, 0.03, 0.30, id, f === 'east' ? -iw/2 + 0.02 : iw/2 - 0.02, 0.64, 0, MAT.leather);
+            } else {
+              addBox(g, iw, 0.30, 0.03, 0, 0.64, f === 'north' ? id/2 - 0.02 : -id/2 + 0.02, MAT.leather);
+            }
             for (const sx of [-iw/2 + 0.03, iw/2 - 0.03]) {
               for (const sz of [-id/2 + 0.03, id/2 - 0.03]) {
                 addBox(g, 0.018, 0.45, 0.018, sx, 0.225, sz, MAT.chrome);
