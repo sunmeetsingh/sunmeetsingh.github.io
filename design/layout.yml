@@ -224,7 +224,8 @@ rooms:
     area_m2: 7
     dimensions_m:
       length: 4.25
-      width: 1.7
+      width: 1.57
+      note: 157 cm clear between west sliding-door track and 62×300 cm cabinet divider; 160 cm wall-to-cabinet
     ceiling_cm: 242
     bbox:
       x: 348
@@ -257,8 +258,14 @@ rooms:
     windows: []
     fixed_elements:
     - apartment entrance door (from stairwell)
-    - stepped 3-column matte-white tall cabinets facing East into kitchen (60 × 141 cm; 242 / 205 / 205 cm H)
-    - translucent white glass sliding door (Schiebetür) into master_bedroom with recessed chrome pulls
+    - north floor-to-ceiling double white built-in coat closet (154 × 48 cm)
+    - black-and-white circular LED ring ceiling lamp
+    - intercom + 6-gang white Swiss switch wall nib (X=7.40 m)
+    - 62 × 300 cm back-to-back divider cabinet (X=7.40..8.02 m, NO concrete dividing wall) — north 150 cm glossy white hallway
+      closet (concrete-look kitchen back) + south 150 cm 3 stepped matte-white kitchen cabinets (50 cm @ 242 cm + 2×50 cm
+      @ 205 cm)
+    - full-height ornate white-framed corridor mirror beside 2-panel full-height glossy white glass sliding doors (Schiebetüren)
+      into master_bedroom
     notes:
     - entrée transitions directly into corridor without a door or threshold
     - kitchen is visible immediately on entry (open to plan_right)
@@ -348,9 +355,10 @@ rooms:
       w: 289
       h: 150
     walls:
-      plan_left: concrete-look (Betonoptik) stub return wall continuing south from stairwell corner, then open to entrée/corridor
-        past stepped tall cabinets
-      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.10 m modular kitchen run along this wall)
+      plan_left: NO concrete dividing wall — west kitchen edge is the 62 × 300 cm back-to-back cabinet divider (X=7.40..8.02
+        m; north 150 cm back panel finished in Betonoptik concrete-look plaster)
+      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.10 m modular kitchen run along X=8.02..12.12
+        m)
       plan_right: open to living_room (no wall — continues to balkon glazing)
       plan_bottom: open to living_room (dotted/imaginary boundary)
     adjacent_to:
@@ -368,12 +376,13 @@ rooms:
       wall: plan_top
     windows: []
     fixed_elements:
-    - textured grey concrete-look (Betonoptik) plaster across north wall and west return wall
-    - 4.10 m modular north run (45 cm pantry + 60 cm Miele oven + 4×60 cm dark stone counter/sink/dishwasher & 4 uppers incl.
-      2 glass-front + 65 cm freestanding Bosch fridge)
+    - textured grey concrete-look (Betonoptik) plaster across north wall and kitchen-facing back panel of the north half of
+      the 62 × 300 cm cabinet divider (no concrete dividing wall)
+    - 4.10 m modular north run spanning X=8.02..12.12 m (45 cm pantry + 60 cm Miele oven + 4×60 cm dark stone counter/sink/dishwasher
+      & 4 uppers incl. 2 glass-front + 65 cm freestanding Bosch fridge, ~10 cm from east glass)
     - kitchen island (215 × 122 × 90 cm, matte-white handleless base, warm wood butcherblock top, BORA center-downdraft induction
-      hob, circular pop-up power outlet, ~28 cm East wood overhang; 85 cm west of east balcony glazing, 145 cm north of Ø
-      21 cm corridor/balcony pillar line)
+      hob, circular pop-up power outlet, ~28 cm East wood overhang; 120 cm east of divider, 85 cm west of east balcony glazing,
+      145 cm north of Ø 21 cm corridor/balcony pillar line)
     - 2× existing cream tufted high-back counter stools on chrome trumpet bases tucked along the East overhang
     notes:
     - style: white/matte German-style handleless units, concrete-look backsplash wall, warm wood island top (fixed)

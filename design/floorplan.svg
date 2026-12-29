@@ -56,8 +56,9 @@
   <g fill="url(#wardrobe-X)" stroke="#666" stroke-width="1">
     <rect x="140" y="248" width="202" height="36" />
     <rect x="450" y="62" width="96" height="96" />
-    <rect x="450" y="248" width="246" height="36" />
-    <rect x="414" y="332" width="36" height="85" />
+    <rect x="481" y="248" width="246" height="36" />
+    <rect x="444" y="240" width="37" height="180" />
+    <rect x="349" y="149" width="92" height="29" />
     <rect x="306" y="370" width="36" height="76" />
   </g>
 
@@ -225,8 +226,8 @@
     <text x="202" y="705" font-weight="600">Zimmer</text>
     <text x="202" y="720" font-size="9" fill="#888" font-style="italic">Bedroom (ca. 14 m²)</text>
     <text x="415" y="175" font-weight="600">Entrée</text>
-    <text x="600" y="303" font-weight="600">Küche</text>
-    <text x="600" y="318" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
+    <text x="603" y="303" font-weight="600">Küche</text>
+    <text x="603" y="318" font-size="9" fill="#888" font-style="italic">Kitchen (ca. 9 m²)</text>
     <text x="590" y="450" font-weight="600">Wohnen / Essen</text>
     <text x="590" y="465" font-size="9" fill="#888" font-style="italic">Living / Dining room (ca. 45 m²)</text>
     <text x="590" y="781" font-weight="600">Wintergarten</text>
@@ -243,8 +244,14 @@
     <text x="30" y="539" transform="rotate(-90, 30, 539)">2.7 m</text>
     <line x1="62" y1="590" x2="342" y2="590" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="202" y="586">4.65 m</text>
-    <line x1="348" y1="360" x2="450" y2="360" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
-    <text x="399" y="356">1.7 m</text>
+    <line x1="350" y1="222" x2="444" y2="222" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="397" y="218">1.57 m</text>
+    <line x1="481" y1="366" x2="553" y2="366" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="517" y="362" font-size="8">1.20 m</text>
+    <line x1="682" y1="366" x2="733" y2="366" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="707" y="362" font-size="8">0.85 m</text>
+    <line x1="666" y1="402" x2="666" y2="489" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
+    <text x="660" y="445" transform="rotate(-90, 660, 445)" font-size="8">1.45 m</text>
     <line x1="375" y1="143" x2="375" y2="398" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>
     <text x="369" y="270" transform="rotate(-90, 369, 270)">4.25 m</text>
     <line x1="440" y1="398" x2="440" y2="659" stroke="#2266cc" stroke-width="1.5" marker-start="url(#arr-s)" marker-end="url(#arr-e)"/>

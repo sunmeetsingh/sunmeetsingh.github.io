@@ -1574,8 +1574,15 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         </div>
         <span class="sec-meta">1. Obergeschoss · proportional SVG (60 px/m)</span>
       </div>
+      <div class="controls-bar" style="margin-bottom:12px;">
+        <div class="seg-group" role="tablist" aria-label="Floor plan version">
+          <button class="seg-btn active" data-fp-src="/design/floorplan_furnished.svg" type="button">Furnished Plan</button>
+          <button class="seg-btn" data-fp-src="/design/floorplan_shell.svg" type="button">Fixed Shell Only</button>
+        </div>
+        <a id="floorplan-open-link" class="toggle-pill" href="/design/floorplan_furnished.svg" target="_blank" rel="noopener" style="text-decoration:none;">Open SVG ↗</a>
+      </div>
       <div class="floorplan-wrap">
-        <img src="/design/floorplan.svg" alt="Zwyssigstrasse 11 master apartment floor plan">
+        <img id="master-floorplan-img" src="/design/floorplan_furnished.svg" alt="Zwyssigstrasse 11 master apartment floor plan">
       </div>
     </section>
 
@@ -2178,6 +2185,18 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       });
       var niceTitle = rk.replace(/_/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
       bindExpand(c, niceTitle);
+    });
+
+    var fpImg = document.getElementById('master-floorplan-img');
+    var fpLink = document.getElementById('floorplan-open-link');
+    document.querySelectorAll('.seg-btn[data-fp-src]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.seg-btn[data-fp-src]').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var src = btn.getAttribute('data-fp-src');
+        if (fpImg) fpImg.src = src;
+        if (fpLink) fpLink.href = src;
+      });
     });
 
     document.getElementById('rd-modal-close').addEventListener('click', function () { modal.classList.remove('open'); });

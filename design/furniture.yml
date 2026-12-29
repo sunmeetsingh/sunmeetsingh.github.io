@@ -85,9 +85,10 @@ guest_bedroom:
   - { id: nightstand,      type: storage,  label: "NS",            w: 40,  d: 40,  x: 110, y: 30, height_cm: 48, elevation_cm: 0 }
 
 küche:
-  # Room: 482 × 250 cm (origin X=7.50, Z=4.133). Textured grey concrete-look (Betonoptik) north & west return walls.
-  # Island tape-measured Dec 2026: 215 × 122 cm, 85 cm west of East glass (X=12.217 → x=172..387), 145 cm north of Ø21 cm pillar (Z=8.145 → y=134..256).
-  - { id: kitchen_north_wall, model: kitchen_north_run, type: storage,   label: "Kitchen Wall",   w: 410, d: 60,  x: 0,   y: 0,   height_cm: 214, elevation_cm: 0, status: purchased }
+  # Room: 482 × 250 cm (origin X=7.50, Z=4.133). West kitchen boundary is the 62×300 cm cabinet divider (X=7.40..8.02, NO concrete dividing wall).
+  # North run (410 cm modular) sits flush against the divider at X=8.02..12.12 (x=52..462), leaving ~10 cm to East window.
+  # Island tape-measured Dec 2026: 215 × 122 cm, 120 cm east of divider (X=9.22..11.37), 85 cm west of East glass (X=12.217 → x=172..387), 145 cm north of Ø21 cm pillar (Z=8.145 → y=134..256).
+  - { id: kitchen_north_wall, model: kitchen_north_run, type: storage,   label: "Kitchen Wall",   w: 410, d: 60,  x: 52,  y: 0,   height_cm: 214, elevation_cm: 0, status: purchased }
   - { id: kitchen_island,     model: kitchen_island,    type: appliance, label: "Island 215×122", w: 215, d: 122, x: 172, y: 134, height_cm: 90,  elevation_cm: 0, status: purchased }
   - { id: island_stool_1,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 374, y: 146, height_cm: 98,  elevation_cm: 0, status: purchased }
   - { id: island_stool_2,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 374, y: 202, height_cm: 98,  elevation_cm: 0, status: purchased }
@@ -108,6 +109,8 @@ dusche:
 # Empty placeholders (no furniture planned yet but room exists in layout.yml):
 balkon: []
 entrée:
-  # Stepped 3-column matte-white tall cabinets facing East into kitchen (45 cm @ 242 cm + 2×48 cm @ 205 cm).
-  - { id: kitchen_stepped_cabinets, model: stepped_cabinets, type: storage, label: "Tall Cabinets", w: 60, d: 141, x: 110, y: 315, height_cm: 242, elevation_cm: 0, status: purchased }
+  # Room origin X=5.80, Z=2.383. Clear corridor floor = 157 cm (between West 3 cm sliding-door track at X=5.83 and 62×300 cm divider at X=7.40).
+  # Back-to-back 62×300 cm divider (no concrete dividing wall): North 150 cm glossy white hallway closet (concrete-look kitchen back) + South 150 cm 3 stepped matte-white kitchen cabinets (50 cm @ 242 cm + 2×50 cm @ 205 cm).
+  - { id: entree_north_closet,      model: entree_closet,          type: storage, label: "Coat Closet",      w: 154, d: 48,  x: 2,   y: 10,  height_cm: 236, elevation_cm: 0, status: purchased }
+  - { id: kitchen_stepped_cabinets, model: entree_kitchen_divider, type: storage, label: "Divider 62×300",   w: 62,  d: 300, x: 160, y: 162, height_cm: 242, elevation_cm: 0, status: purchased }
 treppenhaus: []
