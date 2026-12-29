@@ -837,7 +837,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       ral7016: new THREE.MeshStandardMaterial({ color: 0x32373b, roughness: 0.42, metalness: 0.55 }),
       blackMetal: new THREE.MeshStandardMaterial({ color: 0x1e1e20, roughness: 0.45, metalness: 0.65 }),
       chrome: new THREE.MeshStandardMaterial({ color: 0xd8dde2, roughness: 0.14, metalness: 0.95 }),
-      brass: new THREE.MeshStandardMaterial({ color: 0xc9a96e, roughness: 0.30, metalness: 0.85 }),
+      brass: new THREE.MeshStandardMaterial({ color: 0xd6b676, roughness: 0.30, metalness: 0.60 }),
       leather: new THREE.MeshStandardMaterial({ color: 0x19191b, roughness: 0.48, metalness: 0.08 }),
       boucle: new THREE.MeshStandardMaterial({ color: 0xeeebe4, roughness: 0.95, metalness: 0.0 }),
       ceramic: new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: 0.25, metalness: 0.05 }),
@@ -870,7 +870,8 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       quartz: new THREE.MeshStandardMaterial({ color: 0xdad5cd, roughness: 0.36, metalness: 0.04 }),
       oakDark: new THREE.MeshStandardMaterial({ color: 0x8d6943, roughness: 0.68 }),
       wineGlassDoor: new THREE.MeshPhysicalMaterial({ color: 0x181a1d, transparent: true, opacity: 0.24, roughness: 0.08, metalness: 0.12, depthWrite: false, side: THREE.DoubleSide }),
-      smokedGlassClear: new THREE.MeshPhysicalMaterial({ color: 0x26211d, transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0.18, depthWrite: false, side: THREE.DoubleSide }),
+      smokedGlassClear: new THREE.MeshPhysicalMaterial({ color: 0x2a241f, transparent: true, opacity: 0.26, roughness: 0.12, metalness: 0.18, depthWrite: false, side: THREE.DoubleSide }),
+      polishedSteel: new THREE.MeshStandardMaterial({ color: 0xe2e6ea, roughness: 0.22, metalness: 0.58 }),
       clearGlass: new THREE.MeshPhysicalMaterial({ color: 0xeaf2f7, transparent: true, opacity: 0.32, roughness: 0.06, metalness: 0.05, depthWrite: false }),
       bottleGreen: new THREE.MeshStandardMaterial({ color: 0x1b3322, roughness: 0.22, metalness: 0.14 }),
       bottleAmber: new THREE.MeshPhysicalMaterial({ color: 0x8a5220, transparent: true, opacity: 0.78, roughness: 0.14 }),
@@ -1835,13 +1836,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       artGroup.add(artPlane);
       g.add(artGroup);
 
-      const vesselProfile = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.088, 18), MAT.taupe);
-      vesselProfile.scale.set(1.12, 1, 1.12);
-      vesselProfile.position.set(0.19, 0.944, 0.11);
+      const vesselProfile = new THREE.Mesh(new THREE.SphereGeometry(0.052, 16, 12), MAT.taupe);
+      vesselProfile.scale.set(1.0, 0.78, 1.0);
+      vesselProfile.position.set(0.19, 0.938, 0.11);
       vesselProfile.castShadow = true;
       g.add(vesselProfile);
-      const vesselRim = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.014, 14), MAT.felt);
-      vesselRim.position.set(0.19, 0.985, 0.11);
+      const vesselRim = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.015, 0.008, 14), MAT.oakDark);
+      vesselRim.position.set(0.19, 0.976, 0.11);
       g.add(vesselRim);
     }
 
@@ -1918,23 +1919,23 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           foot.position.set(ex + fx, 0.911, ez + fz); g.add(foot);
         }
       }
-      addBox(g, 0.28, 0.35, 0.30, ex, 1.097, ez + 0.02, MAT.chrome);
+      addBox(g, 0.28, 0.35, 0.30, ex, 1.097, ez + 0.02, MAT.polishedSteel);
       // Front drip tray & slatted grate
       addBox(g, 0.28, 0.058, 0.10, ex, 0.951, ez - 0.145, MAT.stainless);
       addBox(g, 0.25, 0.008, 0.082, ex, 0.982, ez - 0.145, MAT.appliance, false);
       // E61 group head cylinder + brew lever + portafilter w/ walnut handle
-      const grp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.040, 0.11, 18), MAT.chrome);
+      const grp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.040, 0.11, 18), MAT.polishedSteel);
       grp.position.set(ex, 1.11, ez - 0.155); grp.castShadow = true; g.add(grp);
-      const lever = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.09, 8), MAT.chrome);
+      const lever = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.09, 8), MAT.polishedSteel);
       lever.position.set(ex + 0.052, 1.14, ez - 0.16); lever.rotation.z = -0.3; g.add(lever);
-      const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.030, 0.040, 16), MAT.chrome);
+      const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.030, 0.040, 16), MAT.polishedSteel);
       basket.position.set(ex, 1.045, ez - 0.155); g.add(basket);
       const pfHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.010, 0.135, 10), MAT.walnut);
       pfHandle.rotation.x = Math.PI / 2 - 0.12;
       pfHandle.position.set(ex, 1.042, ez - 0.24); g.add(pfHandle);
       // Dual white circular pressure gauges + steam/hot-water wands
       for (const gx of [-0.078, 0.078]) {
-        const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.010, 14), MAT.chrome);
+        const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.010, 14), MAT.polishedSteel);
         bezel.rotation.x = Math.PI / 2;
         bezel.position.set(ex + gx, 1.055, ez - 0.133); g.add(bezel);
         const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 14), MAT.ceramic);
@@ -1942,7 +1943,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         dial.position.set(ex + gx, 1.055, ez - 0.134); g.add(dial);
       }
       for (const wx of [-0.105, 0.105]) {
-        const wand = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.13, 8), MAT.chrome);
+        const wand = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.13, 8), MAT.polishedSteel);
         wand.position.set(ex + wx, 1.08, ez - 0.155);
         wand.rotation.z = wx < 0 ? 0.18 : -0.18;
         g.add(wand);
@@ -1981,7 +1982,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       addBox(g, t, ih, cabD, -iw / 2 + t / 2, ih / 2, cabZ, MAT.blackMetal);
       addBox(g, t, ih, cabD,  iw / 2 - t / 2, ih / 2, cabZ, MAT.blackMetal);
       addBox(g, 0.016, ih - t * 2, cabD - 0.02, 0, ih / 2, cabZ + 0.01, MAT.blackMetal);
-      addBox(g, iw - t * 2, ih - t * 2, 0.014, 0, ih / 2, cabBackZ - 0.007, MAT.felt, false, true);
+      addBox(g, iw - t * 2, ih - t * 2, 0.014, 0, ih / 2, cabBackZ - 0.007, MAT.oakDark, false, true);
 
       // 1 interior clear glass shelf
       addBox(g, iw - t * 2, 0.008, cabD - 0.04, 0, 0.22, cabZ + 0.01, MAT.clearGlass, false, false);
@@ -2024,7 +2025,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
       // Warm 2700K recessed LED strips (top interior + under-cabinet)
       addBox(g, iw - 0.06, 0.008, 0.018, 0, ih - t - 0.004, cabZ - 0.06, MAT.ledWarm, false, false);
-      const inLight = new THREE.PointLight(0xffda98, 0.80, 1.6, 2);
+      const inLight = new THREE.PointLight(0xffda98, 1.45, 2.0, 2);
       inLight.position.set(0, ih - 0.06, cabZ - 0.02);
       g.add(inLight); accentLights.push(inLight);
 
@@ -2413,9 +2414,10 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
     // Load YAML & build apartment
     try {
+      const cacheBust = '?v=' + Date.now();
       const [layoutText, furnText] = await Promise.all([
-        fetch('/design/layout.yml').then(r => { if (!r.ok) throw new Error('layout.yml HTTP ' + r.status); return r.text(); }),
-        fetch('/design/furniture.yml').then(r => { if (!r.ok) throw new Error('furniture.yml HTTP ' + r.status); return r.text(); })
+        fetch('/design/layout.yml' + cacheBust, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('layout.yml HTTP ' + r.status); return r.text(); }),
+        fetch('/design/furniture.yml' + cacheBust, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('furniture.yml HTTP ' + r.status); return r.text(); })
       ]);
       const layout = jsyaml.load(layoutText);
       const furniture = jsyaml.load(furnText);

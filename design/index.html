@@ -1931,9 +1931,10 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
 
     var layout, furniture;
     try {
+      var cacheBust = '?v=' + Date.now();
       var res = await Promise.all([
-        fetch('/design/layout.yml').then(function (r) { return r.text(); }),
-        fetch('/design/furniture.yml').then(function (r) { return r.text(); })
+        fetch('/design/layout.yml' + cacheBust, { cache: 'no-cache' }).then(function (r) { return r.text(); }),
+        fetch('/design/furniture.yml' + cacheBust, { cache: 'no-cache' }).then(function (r) { return r.text(); })
       ]);
       layout = jsyaml.load(res[0]);
       furniture = jsyaml.load(res[1]);
