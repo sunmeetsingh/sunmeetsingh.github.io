@@ -589,6 +589,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         <label class="toggle-item"><span>242 cm Ceiling Slab</span><input type="checkbox" id="chk-ceiling"></label>
         <label class="toggle-item"><span>Sheer Greige Curtains</span><input type="checkbox" id="chk-curtains" checked></label>
         <label class="toggle-item"><span>Warm Accent Lights</span><input type="checkbox" id="chk-lights" checked></label>
+        <label class="toggle-item"><span>Room Dimensions</span><input type="checkbox" id="chk-dims"></label>
       </div>
     </div>
   </aside>
@@ -926,6 +927,11 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
     let ikeaClampGroup = null;
     let wgExistingGroup = new THREE.Group();
     let ceilingGroup = new THREE.Group();
+    const roomDimsGroup = new THREE.Group();
+    roomDimsGroup.visible = false;
+    scene.add(roomDimsGroup);
+    const selectionMeasureGroup = new THREE.Group();
+    scene.add(selectionMeasureGroup);
     let slidingPanelGroup = null;
     let diningLegGroups = { black: [], chrome: [] };
     let diningBaseMode = 'black';
@@ -1142,7 +1148,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         title: 'Ernst Schweizer Aldura Slide',
         dims: '475.8 × 16 × 241.2 cm · RAL 7016',
         status: 'Installed · Dec 2026',
-        badge: 'b-purchased'
+        badge: 'b-purchased',
+        bounds: {
+          minX: 7.45, maxX: 12.208, minZ: 11.77, maxZ: 11.93,
+          minY: 0, maxY: 2.412, w: 4.758, d: 0.16, h: 2.412,
+          cx: 9.83, cz: 11.85, roomKey: 'living_room',
+          model: 'aldura_slide', id: 'aldura_slide', isArchitectural: true
+        }
       });
 
       // Ceiling Slab (toggleable)
@@ -1373,7 +1385,13 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
         title: 'Current Dining Table (Existing)',
         dims: '185 × 90 × 76 cm · dark chunky wood',
         status: 'ACTUAL TODAY',
-        badge: 'b-purchased'
+        badge: 'b-purchased',
+        bounds: {
+          minX: cx - 0.925, maxX: cx + 0.925, minZ: cz - 0.45, maxZ: cz + 0.45,
+          minY: 0, maxY: 0.76, w: 1.85, d: 0.90, h: 0.76,
+          cx, cz, roomKey: 'wintergarten', model: 'dining_table_existing', id: 'dining_table_existing',
+          roomBox: { minX: 7.45, maxX: 13.80, minZ: 11.933, maxZ: 14.433, ceilH: 2.39 }
+        }
       });
       // 4 existing black moulded chairs on slim chrome legs
       const chairPos = [
@@ -2048,11 +2066,19 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
     function buildFurniture(layout, furniture) {
       const scale = (layout.meta && layout.meta.scale_px_per_m) || 60;
+      const defaultCeilCm = (layout.meta && layout.meta.ceiling_cm) || 242;
       for (const [roomKey, items] of Object.entries(furniture)) {
         const room = layout.rooms && layout.rooms[roomKey];
         if (!room || !room.bbox || !Array.isArray(items)) continue;
         const ox = room.bbox.x / scale;
         const oz = room.bbox.y / scale;
+        const roomBox = {
+          minX: ox,
+          maxX: ox + room.bbox.w / scale,
+          minZ: oz,
+          maxZ: oz + room.bbox.h / scale,
+          ceilH: (room.ceiling_cm || defaultCeilCm) / 100
+        };
 
         for (const item of items) {
           const iw = item.w / 100;
@@ -2226,7 +2252,14 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             title: item.label || item.id.replace(/_/g, ' '),
             dims: `${item.w} × ${item.d} × ${item.height_cm || 75} cm`,
             status: (item.status || 'planned').toUpperCase(),
-            badge: item.status === 'purchased' ? 'b-purchased' : 'b-considering'
+            badge: item.status === 'purchased' ? 'b-purchased' : 'b-considering',
+            bounds: {
+              minX: cx - iw / 2, maxX: cx + iw / 2,
+              minZ: cz - id / 2, maxZ: cz + id / 2,
+              minY: ie, maxY: ie + ih,
+              w: iw, d: id, h: ih, cx, cz,
+              roomKey, model, id: item.id, roomBox
+            }
           });
         }
       }
@@ -2256,10 +2289,239 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       };
     }
 
+    // 3D CAD measurement lines & labels
+    function clearGroupWithDispose(group) {
+      while (group.children.length > 0) {
+        const child = group.children.pop();
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          if (Array.isArray(child.material)) {
+            child.material.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+          } else {
+            if (child.material.map) child.material.map.dispose();
+            child.material.dispose();
+          }
+        }
+      }
+    }
+
+    function formatDist(m, unit = 'auto') {
+      if (unit === 'cm' || (unit === 'auto' && m < 1.0)) return `${Math.round(m * 100)} cm`;
+      return `${m.toFixed(2)} m`;
+    }
+
+    function makeDimSprite(text, accentHex = '#c9a96e', scaleH = 0.14) {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      const font = '600 30px "JetBrains Mono", ui-monospace, monospace';
+      ctx.font = font;
+      const tw = ctx.measureText(text).width;
+      const cw = Math.max(96, Math.ceil(tw + 40));
+      const ch = 54;
+      c.width = cw;
+      c.height = ch;
+
+      const r = 14;
+      ctx.beginPath();
+      ctx.moveTo(r + 2, 2);
+      ctx.lineTo(cw - r - 2, 2);
+      ctx.quadraticCurveTo(cw - 2, 2, cw - 2, r + 2);
+      ctx.lineTo(cw - 2, ch - r - 2);
+      ctx.quadraticCurveTo(cw - 2, ch - 2, cw - r - 2, ch - 2);
+      ctx.lineTo(r + 2, ch - 2);
+      ctx.quadraticCurveTo(2, ch - 2, 2, ch - r - 2);
+      ctx.lineTo(2, r + 2);
+      ctx.quadraticCurveTo(2, 2, r + 2, 2);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(20, 20, 19, 0.90)';
+      ctx.fill();
+      ctx.strokeStyle = accentHex;
+      ctx.lineWidth = 2.6;
+      ctx.stroke();
+
+      ctx.font = font;
+      ctx.fillStyle = '#f8f6f2';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, cw / 2, ch / 2 + 1);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const mat = new THREE.SpriteMaterial({
+        map: tex,
+        transparent: true,
+        depthTest: false,
+        depthWrite: false
+      });
+      const spr = new THREE.Sprite(mat);
+      spr.scale.set(scaleH * (cw / ch), scaleH, 1);
+      spr.renderOrder = 999;
+      return spr;
+    }
+
+    function addDimLine(parent, p1, p2, label, opts = {}) {
+      const accent = opts.accent || '#c9a96e';
+      const color = new THREE.Color(opts.color || accent);
+      const v1 = new THREE.Vector3(...p1);
+      const v2 = new THREE.Vector3(...p2);
+      const dir = new THREE.Vector3().subVectors(v2, v1);
+      const len = dir.length();
+      if (len < 0.005) return;
+
+      const mat = opts.dashed
+        ? new THREE.LineDashedMaterial({ color, dashSize: 0.06, gapSize: 0.04, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false })
+        : new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.96, depthTest: false, depthWrite: false });
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([v1, v2]);
+      const line = new THREE.Line(lineGeo, mat);
+      if (opts.dashed) line.computeLineDistances();
+      line.renderOrder = 998;
+      parent.add(line);
+
+      // Perpendicular tick marks
+      const tickLen = opts.tickLen || 0.045;
+      let perp;
+      if (Math.abs(dir.y) > Math.abs(dir.x) && Math.abs(dir.y) > Math.abs(dir.z)) {
+        perp = new THREE.Vector3(tickLen, 0, 0);
+      } else {
+        const horiz = new THREE.Vector3(dir.x, 0, dir.z).normalize();
+        perp = new THREE.Vector3(-horiz.z * tickLen, 0, horiz.x * tickLen);
+      }
+      const tickMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false });
+      for (const vp of [v1, v2]) {
+        const tg = new THREE.BufferGeometry().setFromPoints([
+          vp.clone().sub(perp),
+          vp.clone().add(perp)
+        ]);
+        const tl = new THREE.Line(tg, tickMat);
+        tl.renderOrder = 998;
+        parent.add(tl);
+      }
+
+      const mid = v1.clone().add(v2).multiplyScalar(0.5);
+      const lo = opts.labelOffset || [0, 0.06, 0];
+      const spr = makeDimSprite(label, accent, opts.scaleH || 0.14);
+      spr.position.set(mid.x + lo[0], mid.y + lo[1], mid.z + lo[2]);
+      parent.add(spr);
+    }
+
+    function showSelectionMeasurements(info) {
+      clearGroupWithDispose(selectionMeasureGroup);
+      if (!info || !info.bounds) return;
+      const b = info.bounds;
+      const brass = '#c9a96e';
+      const emerald = '#52b788';
+
+      // Subtle selected footprint outline
+      const fy = b.minY + 0.015;
+      const footPts = [
+        new THREE.Vector3(b.minX, fy, b.minZ),
+        new THREE.Vector3(b.maxX, fy, b.minZ),
+        new THREE.Vector3(b.maxX, fy, b.maxZ),
+        new THREE.Vector3(b.minX, fy, b.maxZ),
+      ];
+      const footLoop = new THREE.LineLoop(
+        new THREE.BufferGeometry().setFromPoints(footPts),
+        new THREE.LineBasicMaterial({ color: brass, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false })
+      );
+      footLoop.renderOrder = 997;
+      selectionMeasureGroup.add(footLoop);
+
+      // Piece W, D, H dimensions offset 10 cm outside footprint
+      const dy = b.minY + 0.025;
+      const zForW = (b.roomBox && (b.roomBox.maxZ - b.maxZ) < 0.25) ? b.minZ - 0.10 : b.maxZ + 0.10;
+      addDimLine(selectionMeasureGroup, [b.minX, dy, zForW], [b.maxX, dy, zForW], formatDist(b.w, 'cm'), { accent: brass, scaleH: 0.13 });
+
+      if (b.d >= 0.18 || b.isArchitectural) {
+        const xForD = (b.roomBox && (b.minX - b.roomBox.minX) < 0.25) ? b.maxX + 0.10 : b.minX - 0.10;
+        addDimLine(selectionMeasureGroup, [xForD, dy, b.minZ], [xForD, dy, b.maxZ], formatDist(b.d, 'cm'), { accent: brass, scaleH: 0.13 });
+      }
+
+      if (b.h >= 0.05) {
+        const xH = (b.roomBox && (b.roomBox.maxX - b.maxX) < 0.25) ? b.minX - 0.08 : b.maxX + 0.08;
+        const zH = (b.roomBox && (b.roomBox.maxZ - b.maxZ) < 0.25) ? b.minZ - 0.08 : b.maxZ + 0.08;
+        addDimLine(selectionMeasureGroup, [xH, b.minY, zH], [xH, b.maxY, zH], formatDist(b.h, 'cm'), { accent: brass, labelOffset: [0, 0, 0], scaleH: 0.13 });
+      }
+
+      // Curated live clearances (max 3-4 dashed lines)
+      if (b.model === 'kitchen_island') {
+        addDimLine(selectionMeasureGroup, [b.maxX, 0.04, b.cz], [12.217, 0.04, b.cz], formatDist(12.217 - b.maxX, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [11.05, 0.04, b.maxZ], [11.05, 0.04, 8.145], formatDist(8.145 - b.maxZ, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [b.cx, 0.04, b.minZ], [b.cx, 0.04, 4.733], formatDist(b.minZ - 4.733, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+      } else if (b.model === 'arco_lamp') {
+        const reach = Math.hypot(10.60 - b.cx, 9.433 - b.cz);
+        addDimLine(selectionMeasureGroup, [b.cx, 1.98, b.cz], [10.60, 1.98, 9.433], formatDist(reach, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [b.cx - 0.89, 2.38, b.cz + 1.19], [b.cx - 0.89, 2.42, b.cz + 1.19], `${Math.round((2.42 - 2.38) * 100)} cm ↑`, { accent: emerald, dashed: true, labelOffset: [0, 0.09, 0], scaleH: 0.13 });
+        addDimLine(selectionMeasureGroup, [b.cx, 0.04, b.maxZ], [b.cx, 0.04, 8.145], formatDist(8.145 - b.maxZ, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+      } else if (!b.isArchitectural && b.roomBox) {
+        const cands = [];
+        const eastX = (b.roomKey === 'living_room' || b.roomKey === 'küche') ? 12.217 : b.roomBox.maxX;
+        const dEast = eastX - b.maxX;
+        if (dEast >= 0.04 && dEast <= 2.20) cands.push({ d: dEast, p1: [b.maxX, 0.04, b.cz], p2: [eastX, 0.04, b.cz] });
+
+        if (!['living_room', 'küche', 'entrée'].includes(b.roomKey)) {
+          const dWest = b.minX - b.roomBox.minX;
+          if (dWest >= 0.04 && dWest <= 2.20) cands.push({ d: dWest, p1: [b.roomBox.minX, 0.04, b.cz], p2: [b.minX, 0.04, b.cz] });
+        }
+        if (!['living_room', 'corridor'].includes(b.roomKey)) {
+          const dNorth = b.minZ - b.roomBox.minZ;
+          if (dNorth >= 0.04 && dNorth <= 2.20) cands.push({ d: dNorth, p1: [b.cx, 0.04, b.roomBox.minZ], p2: [b.cx, 0.04, b.minZ] });
+        }
+        if (!['küche', 'entrée'].includes(b.roomKey)) {
+          const dSouth = b.roomBox.maxZ - b.maxZ;
+          if (dSouth >= 0.04 && dSouth <= 2.20) cands.push({ d: dSouth, p1: [b.cx, 0.04, b.maxZ], p2: [b.cx, 0.04, b.roomBox.maxZ] });
+        }
+        cands.sort((a, c) => a.d - c.d);
+        cands.slice(0, 2).forEach(cd => {
+          addDimLine(selectionMeasureGroup, cd.p1, cd.p2, formatDist(cd.d, 'cm'), { accent: emerald, dashed: true, scaleH: 0.13 });
+        });
+
+        const ceilGap = b.roomBox.ceilH - b.maxY;
+        if (b.maxY >= 1.50 && ceilGap >= 0.01 && ceilGap <= 0.80) {
+          addDimLine(selectionMeasureGroup, [b.cx, b.maxY, b.cz], [b.cx, b.roomBox.ceilH, b.cz], `${Math.round(ceilGap * 100)} cm ↑`, { accent: emerald, dashed: true, labelOffset: [0, 0.05, 0], scaleH: 0.13 });
+        }
+      }
+    }
+
+    function buildRoomDimensions(H) {
+      clearGroupWithDispose(roomDimsGroup);
+      const blue = '#4a8ef0';
+      const o = { accent: blue, scaleH: 0.17, tickLen: 0.07 };
+
+      // Living Salon
+      addDimLine(roomDimsGroup, [7.50, 0.05, 7.08], [12.22, 0.05, 7.08], '4.72 m', o);
+      addDimLine(roomDimsGroup, [7.82, 0.05, 6.63], [7.82, 0.05, 11.85], '5.22 m', o);
+      addDimLine(roomDimsGroup, [12.14, 0, 11.76], [12.14, H, 11.76], '2.42 m', { ...o, labelOffset: [0, 0, 0] });
+      addDimLine(roomDimsGroup, [12.48, 0.05, 8.35], [12.48, 0.05, 11.85], '3.50 m', o);
+      addDimLine(roomDimsGroup, [11.86, 0.05, 8.12], [12.22, 0.05, 8.12], '0.35 m', o);
+
+      // Kitchen
+      addDimLine(roomDimsGroup, [7.50, 0.05, 4.80], [11.60, 0.05, 4.80], '4.10 m', o);
+      addDimLine(roomDimsGroup, [11.37, 0.05, 6.08], [12.22, 0.05, 6.08], '0.85 m', o);
+      addDimLine(roomDimsGroup, [11.05, 0.05, 6.70], [11.05, 0.05, 8.15], '1.45 m', o);
+
+      // Wintergarten
+      addDimLine(roomDimsGroup, [7.45, 0.05, 12.06], [12.21, 0.05, 12.06], '4.76 m', o);
+      addDimLine(roomDimsGroup, [7.52, 0, 11.96], [7.52, 2.41, 11.96], '2.41 m', { ...o, labelOffset: [0, 0, 0] });
+      addDimLine(roomDimsGroup, [13.55, 0.05, 11.93], [13.55, 0.05, 14.43], '2.50 m', o);
+
+      // Corridor / Bar / Entrée
+      addDimLine(roomDimsGroup, [5.80, 0.05, 12.30], [7.03, 0.05, 12.30], '1.23 m', o);
+      addDimLine(roomDimsGroup, [6.92, 0.05, 10.98], [6.92, 0.05, 13.03], '2.05 m', o);
+      addDimLine(roomDimsGroup, [5.80, 0.05, 3.85], [7.50, 0.05, 3.85], '1.70 m', o);
+
+      // West Bedrooms
+      addDimLine(roomDimsGroup, [1.03, 0.05, 9.85], [5.68, 0.05, 9.85], '4.65 m', o);
+      addDimLine(roomDimsGroup, [1.22, 0.05, 4.13], [1.22, 0.05, 7.63], '3.50 m', o);
+      addDimLine(roomDimsGroup, [1.22, 0.05, 7.63], [1.22, 0.05, 10.33], '2.70 m', o);
+      addDimLine(roomDimsGroup, [1.22, 0.05, 10.33], [1.22, 0.05, 13.03], '2.70 m', o);
+    }
+
     // Raycast click inspector
     const inspectorEl = document.getElementById('inspector');
     document.getElementById('insp-close').addEventListener('click', () => {
       inspectorEl.classList.remove('mobile-open');
+      clearGroupWithDispose(selectionMeasureGroup);
     });
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -2282,9 +2544,11 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           b.textContent = info.status;
           b.className = 'badge ' + info.badge;
           inspectorEl.classList.add('mobile-open');
+          showSelectionMeasurements(info);
         }
       } else {
         inspectorEl.classList.remove('mobile-open');
+        clearGroupWithDispose(selectionMeasureGroup);
       }
     });
 
@@ -2367,6 +2631,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       document.getElementById(id).addEventListener('change', applyToggleStates);
     });
     document.getElementById('chk-ceiling').addEventListener('change', e => { ceilingGroup.visible = e.target.checked; });
+    document.getElementById('chk-dims').addEventListener('change', e => { roomDimsGroup.visible = e.target.checked; });
 
     document.getElementById('btn-full-vision').addEventListener('click', () => {
       ['chk-rugs', 'chk-grove', 'chk-lamp', 'chk-wg-upgrade', 'chk-bar', 'chk-unbought-rooms'].forEach(id => {
@@ -2424,6 +2689,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       const H = ((layout.meta && layout.meta.ceiling_cm) || 242) / 100;
       buildShell(H);
       buildFurniture(layout, furniture);
+      buildRoomDimensions(H);
       applyToggleStates();
 
       const presets = [
