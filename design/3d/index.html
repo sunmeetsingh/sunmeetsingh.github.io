@@ -932,8 +932,10 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           const cx = ox + item.x / 100 + iw / 2;
           const cz = oz + item.y / 100 + id / 2;
 
+          const model = item.model || item.id;
+
           // Rugs handled as flat ground overlays
-          if (item.id === 'living_rug' || item.id === 'wg_rug') {
+          if (model === 'rug' || item.id === 'living_rug' || item.id === 'wg_rug') {
             const rm = new THREE.Mesh(new THREE.BoxGeometry(iw, 0.008, id), MAT.rug);
             rm.position.set(cx, 0.006, cz);
             rm.receiveShadow = true;
@@ -941,33 +943,33 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             rugMeshes.push(rm);
             continue;
           }
-          if (item.id === 'k2_plant_light') continue; // built on K2
+          if (model === 'k2_plant_light') continue; // built on K2
 
           const g = new THREE.Group();
           g.position.set(cx, ie, cz);
           if (item.rotation) g.rotation.y = -item.rotation * Math.PI / 180;
           scene.add(g);
 
-          if (item.id === 'salamanca_sofa') {
+          if (model === 'salamanca_sofa') {
             buildSalamanca(g, iw, id, ih);
-          } else if (item.id === 'santiago_table') {
+          } else if (model === 'santiago_table') {
             const ped = new THREE.Mesh(new THREE.CylinderGeometry(iw * 0.28, iw * 0.30, ih - 0.025, 24), MAT.taupe);
             ped.scale.set(1, 1, 1.55); ped.position.y = (ih - 0.025) / 2; ped.castShadow = true; g.add(ped);
             const top = new THREE.Mesh(new THREE.CylinderGeometry(iw / 2, iw / 2, 0.028, 32), MAT.ceramic);
             top.scale.set(1, 1, id / iw); top.position.y = ih - 0.014; top.castShadow = true; top.receiveShadow = true; g.add(top);
-          } else if (item.id === 'wassily_1' || item.id === 'wassily_2') {
+          } else if (model === 'wassily' || item.id === 'wassily_1' || item.id === 'wassily_2') {
             buildWassily(g);
-          } else if (item.id === 'thonet_b9') {
+          } else if (model === 'thonet_b9') {
             buildThonetB9(g, iw, id, ih);
-          } else if (item.id === 'k2_shelves') {
+          } else if (model === 'k2' || model === 'k2_shelves') {
             buildK2(g, item);
-          } else if (item.id === 'tv_stand') {
+          } else if (model === 'tv_easel' || model === 'tv_stand') {
             // FITUEYES Eiffel tripod + slim matte screen facing +X
             addBox(g, 0.035, 1.18, 0.035, 0, 0.59, -0.26, MAT.blackMetal);
             addBox(g, 0.035, 1.18, 0.035, 0, 0.59,  0.26, MAT.blackMetal);
             addBox(g, 0.30, 0.025, 0.62, 0, 0.34, 0, MAT.oak);
             addBox(g, 0.04, 0.72, id + 0.08, 0.08, 0.98, 0, MAT.leather);
-          } else if (item.id === 'floor_lamp') {
+          } else if (model === 'floor_lamp') {
             const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 1.55, 10), MAT.chrome);
             st.position.y = 0.775; g.add(st);
             const base = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.03, 18), MAT.blackMetal);
@@ -976,7 +978,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
             globe.position.y = 1.66; g.add(globe);
             const fl = new THREE.PointLight(0xffdfb0, 1.4, 5, 2);
             fl.position.y = 1.66; g.add(fl); accentLights.push(fl);
-          } else if (item.id === 'dining_table') {
+          } else if (model === 'dining_table') {
             const topH = (item.top_thickness_cm || 2.1) / 100;
             addBox(g, iw, topH, id, 0, ih - topH/2, 0, MAT.oak);
             // Open matte-black legs
@@ -998,43 +1000,44 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
               }
             }
             g.add(chr); diningLegGroups.chrome.push(chr);
-          } else if (item.id.startsWith('chair_')) {
+          } else if (model === 'dining_chair' || item.id.startsWith('chair_')) {
+            const faceNorth = item.facing ? item.facing === 'north' : !item.id.startsWith('chair_n');
             addBox(g, iw, 0.03, id, 0, 0.45, 0, MAT.leather);
-            addBox(g, iw, 0.30, 0.03, 0, 0.64, item.id.startsWith('chair_n') ? -id/2 + 0.02 : id/2 - 0.02, MAT.leather);
+            addBox(g, iw, 0.30, 0.03, 0, 0.64, faceNorth ? id/2 - 0.02 : -id/2 + 0.02, MAT.leather);
             for (const sx of [-iw/2 + 0.03, iw/2 - 0.03]) {
               for (const sz of [-id/2 + 0.03, id/2 - 0.03]) {
                 addBox(g, 0.018, 0.45, 0.018, sx, 0.225, sz, MAT.chrome);
               }
             }
-          } else if (item.id === 'pendant') {
+          } else if (model === 'linear_pendant' || model === 'pendant') {
             addBox(g, iw, 0.035, 0.04, 0, 0, 0, MAT.blackMetal);
             addBox(g, 0.008, 2.38 - ie, 0.008, -iw * 0.3, (2.38 - ie)/2, 0, MAT.blackMetal, false);
             addBox(g, 0.008, 2.38 - ie, 0.008,  iw * 0.3, (2.38 - ie)/2, 0, MAT.blackMetal, false);
             const pl = new THREE.PointLight(0xffe1ac, 1.3, 4.5, 2);
             pl.position.y = -0.10; g.add(pl); accentLights.push(pl);
-          } else if (item.id === 'plant_p1_pothos' || item.id === 'plant_p2_pothos') {
+          } else if (model === 'plant_pothos' || item.id === 'plant_p1_pothos' || item.id === 'plant_p2_pothos') {
             g.add(makePlant(ih, 0.08, MAT.potSage, MAT.plantBright));
-          } else if (item.id === 'plant_p3_rubber') {
+          } else if (model === 'plant_rubber' || item.id === 'plant_p3_rubber') {
             g.add(makePlant(ih, 0.16, MAT.potGrey, MAT.plant, true));
-          } else if (item.id === 'plant_p4_coral') {
+          } else if (model === 'plant_coral' || item.id === 'plant_p4_coral') {
             g.add(makePlant(ih, 0.085, MAT.potClay, MAT.plant, false, true));
-          } else if (item.id === 'plant_p5_peperomia') {
+          } else if (model === 'plant_peperomia' || item.id === 'plant_p5_peperomia') {
             g.add(makePlant(ih, 0.075, MAT.ceramic, MAT.plantBright));
-          } else if (item.id === 'wine_cooler') {
+          } else if (model === 'wine_cooler') {
             addBox(g, iw, ih, id, 0, ih/2, 0, MAT.appliance);
             addBox(g, iw - 0.06, ih - 0.16, 0.02, 0, ih/2 + 0.03, -id/2 - 0.005, MAT.smokedGlass);
             addBox(g, 1.24, 2.42, 0.03, 0.30, 1.21, id/2 - 0.015, MAT.slats);
-          } else if (item.id === 'bar_console') {
+          } else if (model === 'bar_console') {
             addBox(g, iw, ih - 0.02, id, 0, (ih - 0.02)/2, 0, MAT.oak);
             addBox(g, iw * 2, 0.025, id, -iw/2, ih - 0.012, 0, MAT.ceramic);
             // Espresso chrome silhouette
             addBox(g, 0.28, 0.36, 0.32, -0.45, ih + 0.18, 0, MAT.chrome);
-          } else if (item.id === 'bar_upper') {
+          } else if (model === 'bar_upper') {
             addBox(g, iw, ih, id, 0, ih/2, 0, MAT.blackMetal);
             addBox(g, iw - 0.06, ih - 0.06, 0.02, 0, ih/2, -id/2 - 0.005, MAT.smokedGlass);
             const bl = new THREE.PointLight(0xffd796, 1.1, 2.6, 2);
             bl.position.set(0, -0.04, -id/2 - 0.08); g.add(bl); accentLights.push(bl);
-          } else if (item.id === 'oako_desk') {
+          } else if (model === 'oako_desk') {
             addBox(g, iw, 0.04, id, 0, ih - 0.02, 0, MAT.oak);
             addBox(g, 0.06, ih - 0.04, id - 0.12, -iw/2 + 0.10, (ih - 0.04)/2, 0, MAT.blackMetal);
             addBox(g, 0.06, ih - 0.04, id - 0.12,  iw/2 - 0.10, (ih - 0.04)/2, 0, MAT.blackMetal);

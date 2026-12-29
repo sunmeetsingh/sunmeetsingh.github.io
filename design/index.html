@@ -1962,13 +1962,14 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var pw = item.w * CM_TO_PX;
       var ph = item.d * CM_TO_PX;
 
+      var model = item.model || item.id;
       var isForest = item.id === 'side_table';
-      var isB9 = item.id === 'thonet_b9';
+      var isB9 = model === 'thonet_b9';
       var isArco = item.id === 'arco_base';
-      var isFloorLamp = item.id === 'floor_lamp';
-      var isPendant = item.id === 'pendant';
-      var isSantiago = item.id === 'santiago_table';
-      var isBarUpper = item.id === 'bar_upper';
+      var isFloorLamp = model === 'floor_lamp';
+      var isPendant = model === 'linear_pendant' || model === 'pendant';
+      var isSantiago = model === 'santiago_table';
+      var isBarUpper = model === 'bar_upper';
       var owned = item.status === 'purchased';
 
       var fill = isForest ? '#2D4A3E' : isArco ? '#C9A96E' : isB9 ? '#F4F3EF' : (TYPE_FILL[item.type] || '#E5E1D9');
@@ -2112,8 +2113,9 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var baseItems = (furniture.living_room || []).filter(function (it) { return it.render_2d !== false; }).map(function (it) { return Object.assign({}, it); });
       if (salonState.mode === 'flanking') {
         baseItems.forEach(function (it) {
+          var m = it.model || it.id;
           if (it.id === 'wassily_1') { it.x = 290; it.y = 88; it.rotation = 20; }
-          if (it.id === 'thonet_b9' || it.id === 'side_table') { it.x = 222; it.y = 92; }
+          if (m === 'thonet_b9' || it.id === 'side_table') { it.x = 222; it.y = 92; }
           if (it.id === 'wassily_2') { it.x = 125; it.y = 205; it.rotation = -60; }
         });
       }
