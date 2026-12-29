@@ -591,7 +591,52 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       stainless: new THREE.MeshStandardMaterial({ color: 0xc2c7cc, roughness: 0.28, metalness: 0.82 }),
       stoolCream: new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: 0.72, metalness: 0.02 }),
       frostedGlass: new THREE.MeshPhysicalMaterial({ color: 0xf1f0eb, transparent: true, opacity: 0.86, roughness: 0.18, metalness: 0.04 }),
+      felt: new THREE.MeshStandardMaterial({ color: 0x161618, roughness: 0.96, metalness: 0.0 }),
+      quartz: new THREE.MeshStandardMaterial({ color: 0xdad5cd, roughness: 0.36, metalness: 0.04 }),
+      oakDark: new THREE.MeshStandardMaterial({ color: 0x8d6943, roughness: 0.68 }),
+      wineGlassDoor: new THREE.MeshPhysicalMaterial({ color: 0x181a1d, transparent: true, opacity: 0.24, roughness: 0.08, metalness: 0.12, depthWrite: false, side: THREE.DoubleSide }),
+      smokedGlassClear: new THREE.MeshPhysicalMaterial({ color: 0x26211d, transparent: true, opacity: 0.36, roughness: 0.12, metalness: 0.18, depthWrite: false, side: THREE.DoubleSide }),
+      clearGlass: new THREE.MeshPhysicalMaterial({ color: 0xeaf2f7, transparent: true, opacity: 0.32, roughness: 0.06, metalness: 0.05, depthWrite: false }),
+      bottleGreen: new THREE.MeshStandardMaterial({ color: 0x1b3322, roughness: 0.22, metalness: 0.14 }),
+      bottleAmber: new THREE.MeshPhysicalMaterial({ color: 0x8a5220, transparent: true, opacity: 0.78, roughness: 0.14 }),
+      forestAccent: new THREE.MeshStandardMaterial({ color: 0x2d4a3e, roughness: 0.55 }),
+      ledWarm: new THREE.MeshBasicMaterial({ color: 0xffebb8 }),
     };
+
+    function makeFramedArtTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f2ede5';
+      ctx.fillRect(0, 0, 128, 160);
+      ctx.fillStyle = '#dfd8cd';
+      ctx.beginPath(); ctx.ellipse(46, 70, 34, 48, 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#b9ab9a';
+      ctx.beginPath(); ctx.arc(76, 62, 24, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#252321';
+      ctx.beginPath(); ctx.ellipse(72, 108, 22, 16, -0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#6b6258'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(30, 126); ctx.quadraticCurveTo(64, 54, 96, 118); ctx.stroke();
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeWineTempTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 32;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#141517';
+      ctx.fillRect(0, 0, 256, 32);
+      ctx.fillStyle = '#b8dce8';
+      ctx.font = 'bold 16px monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('8°C   |   15°C', 128, 17);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
 
     const pickables = [];
     const rugMeshes = [];
@@ -696,7 +741,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       scene.add(shell);
 
       // Apartment main slab (minus stairwell cutout)
-      const floorLeft = addBox(shell, 6.47, 0.14, 12.10, 0.93 + 6.47/2, -0.07, 0.93 + 12.10/2, MAT.floor, false, true);
+      const floorLeft = addBox(shell, 6.47, 0.14, 12.12, 0.93 + 6.47/2, -0.07, 0.93 + 12.12/2, MAT.floor, false, true);
       const floorEast = addBox(shell, 4.82, 0.14, 7.82, 7.40 + 4.82/2, -0.07, 4.08 + 7.82/2, MAT.floor, false, true);
       const floorWG = addBox(shell, 6.35, 0.14, 2.58, 7.45 + 6.35/2, -0.07, 11.85 + 2.58/2, MAT.floor, false, true);
       const floorBalkon = addBox(shell, 1.58, 0.14, 7.72, 12.22 + 1.58/2, -0.09, 4.13 + 7.72/2, MAT.balkonFloor, false, true);
@@ -716,12 +761,12 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       ], MAT.wallExt);
       addWallWithOpenings(shell, true, 4.08, 7.40, 12.25, 0.20, H, [], MAT.concreteWall);
       addWallWithOpenings(shell, false, 7.40, 4.13, 5.53, 0.20, H, [], MAT.concreteWall);
-      addWallWithOpenings(shell, true, 13.08, 0.93, 7.45, 0.20, H, [], MAT.wallExt);
+      addWallWithOpenings(shell, true, 13.133, 0.93, 7.45, 0.20, H, [], MAT.wallExt);
       // Wintergarten west solid plaster wall
       addWallWithOpenings(shell, false, 7.45, 11.85, 14.43, 0.16, H, [], MAT.wall);
 
       // Interior partitions (0.10 m)
-      addWallWithOpenings(shell, false, 5.75, 1.03, 13.03, 0.10, H, [
+      addWallWithOpenings(shell, false, 5.75, 1.03, 13.04, 0.10, H, [
         { from: 3.17, to: 3.83, bottom: 0, top: 2.10 },
         { from: 6.96, to: 7.63, bottom: 0, top: 2.10 },
         { from: 9.67, to: 10.33, bottom: 0, top: 2.10 },
@@ -826,7 +871,7 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
 
       // Ceiling Slab (toggleable)
       ceilingGroup.visible = false;
-      addBox(ceilingGroup, 6.47, 0.08, 12.10, 0.93 + 6.47/2, H + 0.04, 0.93 + 12.10/2, MAT.ceiling, false, true);
+      addBox(ceilingGroup, 6.47, 0.08, 12.12, 0.93 + 6.47/2, H + 0.04, 0.93 + 12.12/2, MAT.ceiling, false, true);
       addBox(ceilingGroup, 4.82, 0.08, 7.82, 7.40 + 4.82/2, H + 0.04, 4.08 + 7.82/2, MAT.ceiling, false, true);
       addBox(ceilingGroup, 6.35, 0.08, 2.58, 7.45 + 6.35/2, 2.39 + 0.04, 11.85 + 2.58/2, MAT.ceiling, false, true);
       scene.add(ceilingGroup);
@@ -1226,6 +1271,346 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
       addBox(g, 0.008, hMid, 0.008, iw / 2 + 0.001, hMid / 2, z0 + 0.93, MAT.blackMetal, false);
     }
 
+    function buildBarWineCooler(g, iw, id, ih) {
+      // Group center: (6.720, 0, 12.7333). Local +X = East (viewer left), -X = West (viewer right), -Z = front, +Z = south wall.
+      // Full-height acoustic slatted wall across alcove X ∈ [5.800, 7.033] (w = 1.233, center local x = -0.3035)
+      addBox(g, 1.233, 2.42, 0.009, -0.3035, 1.21, id / 2 - 0.0045, MAT.felt, false, true);
+      const slatCount = 28;
+      const slatSpan = 1.188;
+      for (let i = 0; i < slatCount; i++) {
+        const sx = -0.3035 - slatSpan / 2 + (i / (slatCount - 1)) * slatSpan;
+        addBox(g, 0.026, 2.42, 0.012, sx, 1.21, id / 2 - 0.015, MAT.oak, true, true);
+      }
+      // Top ceiling-cove warm LED wash along slatted wall
+      addBox(g, 1.18, 0.012, 0.015, -0.3035, 2.408, id / 2 - 0.028, MAT.ledWarm, false, false);
+      const coveLight = new THREE.PointLight(0xffdca0, 0.55, 2.4, 2);
+      coveLight.position.set(-0.3035, 2.34, id / 2 - 0.10);
+      g.add(coveLight);
+      accentLights.push(coveLight);
+
+      // Left (East) matte-black surround cheek flush to pillar (X = 7.033)
+      addBox(g, 0.016, ih, 0.578, 0.305, ih / 2, -0.011, MAT.blackMetal);
+
+      // 60 cm built-in dual-zone wine cooler (clear between center divider & east cheek)
+      const coolW = 0.586;
+      const coolX = 0.002;
+      const coolBackZ = id / 2 - 0.023; // +0.277 → Z 13.010 (2 mm clear of slats)
+      const coolFrontZ = -0.294;
+      const coolD = coolBackZ - coolFrontZ; // 0.571
+      const coolZ = (coolBackZ + coolFrontZ) / 2;
+
+      // Front-venting 90 mm recessed matte-black plinth with dual louver grilles
+      addBox(g, coolW, 0.09, coolD - 0.02, coolX, 0.045, coolZ + 0.01, MAT.blackMetal);
+      for (const gx of [coolX - 0.135, coolX + 0.135]) {
+        addBox(g, 0.21, 0.056, 0.012, gx, 0.042, coolFrontZ + 0.014, MAT.felt, false, false);
+        for (const ry of [0.028, 0.042, 0.056]) {
+          addBox(g, 0.20, 0.006, 0.014, gx, ry, coolFrontZ + 0.013, MAT.appliance, false, false);
+        }
+      }
+
+      // Recessed hollow dark cavity (y = 0.09..0.88)
+      addBox(g, 0.028, 0.79, coolD, coolX - coolW / 2 + 0.014, 0.485, coolZ, MAT.blackMetal);
+      addBox(g, 0.028, 0.79, coolD, coolX + coolW / 2 - 0.014, 0.485, coolZ, MAT.blackMetal);
+      addBox(g, coolW, 0.032, coolD, coolX, 0.864, coolZ, MAT.blackMetal);
+      addBox(g, coolW, 0.028, coolD, coolX, 0.104, coolZ, MAT.blackMetal);
+      addBox(g, coolW - 0.02, 0.76, 0.025, coolX, 0.485, coolBackZ - 0.0125, MAT.felt, false, true);
+
+      // Center dual-zone digital control bar (8°C | 15°C)
+      const tempMat = new THREE.MeshBasicMaterial({ map: makeWineTempTexture() });
+      addBox(g, coolW - 0.056, 0.038, 0.035, coolX, 0.50, -0.22, MAT.appliance, false, false);
+      const disp = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.030), tempMat);
+      disp.position.set(coolX, 0.50, -0.238);
+      disp.rotation.y = Math.PI;
+      g.add(disp);
+
+      // 5 oak slatted wine racks + 12 horizontal wine bottles
+      const bottleBodyGeo = new THREE.CylinderGeometry(0.034, 0.034, 0.21, 8);
+      bottleBodyGeo.rotateX(Math.PI / 2);
+      const bottleNeckGeo = new THREE.CylinderGeometry(0.013, 0.017, 0.085, 8);
+      bottleNeckGeo.rotateX(Math.PI / 2);
+      const foilGeo = new THREE.CylinderGeometry(0.0135, 0.0135, 0.032, 8);
+      foilGeo.rotateX(Math.PI / 2);
+      const rackYs = [0.73, 0.61, 0.39, 0.27, 0.16];
+      const whiteWineMat = new THREE.MeshStandardMaterial({ color: 0x3b4d2a, roughness: 0.20, metalness: 0.12 });
+      rackYs.forEach((ry, rIdx) => {
+        const rw = coolW - 0.072;
+        addBox(g, rw, 0.016, 0.020, coolX, ry, -0.225, MAT.oak, false, true);
+        for (const sz of [-0.12, -0.02, 0.08, 0.18]) {
+          addBox(g, rw, 0.010, 0.018, coolX, ry - 0.002, sz, MAT.oakDark, false, false);
+        }
+        if (rIdx < 4) {
+          const bMat = rIdx < 2 ? whiteWineMat : MAT.bottleGreen;
+          const capMat = rIdx < 2 ? MAT.brass : MAT.appliance;
+          for (const bxOff of [-0.155, 0, 0.155]) {
+            const body = new THREE.Mesh(bottleBodyGeo, bMat);
+            body.position.set(coolX + bxOff, ry + 0.041, -0.03);
+            g.add(body);
+            const neck = new THREE.Mesh(bottleNeckGeo, bMat);
+            neck.position.set(coolX + bxOff, ry + 0.041, -0.17);
+            g.add(neck);
+            const cap = new THREE.Mesh(foilGeo, capMat);
+            cap.position.set(coolX + bxOff, ry + 0.041, -0.205);
+            g.add(cap);
+          }
+        }
+      });
+
+      // Subtle warm interior wine-cooler light
+      const wineLight = new THREE.PointLight(0xffe7c2, 0.42, 1.0, 2);
+      wineLight.position.set(coolX, 0.78, -0.08);
+      g.add(wineLight);
+      accentLights.push(wineLight);
+
+      // Full-glass UV door (slim 3.2 cm matte-black 4-sided frame + clear tinted pane)
+      const fw = 0.032;
+      const dh = 0.78;
+      const dy = 0.09 + dh / 2;
+      addBox(g, coolW, fw, 0.022, coolX, 0.87 - fw / 2, coolFrontZ, MAT.blackMetal, false);
+      addBox(g, coolW, fw, 0.022, coolX, 0.09 + fw / 2, coolFrontZ, MAT.blackMetal, false);
+      addBox(g, fw, dh, 0.022, coolX - coolW / 2 + fw / 2, dy, coolFrontZ, MAT.blackMetal, false);
+      addBox(g, fw, dh, 0.022, coolX + coolW / 2 - fw / 2, dy, coolFrontZ, MAT.blackMetal, false);
+      addBox(g, coolW - fw * 2, dh - fw * 2, 0.010, coolX, dy, coolFrontZ, MAT.wineGlassDoor, false, false);
+
+      // Single asymmetric brushed-brass cylindrical up/down wall sconce on left slats
+      addBox(g, 0.042, 0.070, 0.018, 0.02, 1.52, id / 2 - 0.030, MAT.brass, false);
+      const sconceBody = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.13, 18), MAT.brass);
+      sconceBody.position.set(0.02, 1.52, id / 2 - 0.062);
+      sconceBody.castShadow = true;
+      g.add(sconceBody);
+      for (const cy of [1.586, 1.454]) {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.005, 16), MAT.ledWarm);
+        cap.position.set(0.02, cy, id / 2 - 0.062);
+        g.add(cap);
+      }
+      const sconceLight = new THREE.PointLight(0xffda98, 0.78, 2.0, 2);
+      sconceLight.position.set(0.02, 1.52, id / 2 - 0.14);
+      g.add(sconceLight);
+      accentLights.push(sconceLight);
+
+      // Left counter decor (on quartz top y = 0.90): leaned minimalist framed print + small stone ceramic vessel
+      const artGroup = new THREE.Group();
+      artGroup.position.set(-0.02, 0.90 + 0.185 * Math.cos(0.10), 0.215);
+      artGroup.rotation.x = -0.10;
+      addBox(artGroup, 0.30, 0.37, 0.016, 0, 0, 0, MAT.blackMetal);
+      const artPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.272, 0.342),
+        new THREE.MeshStandardMaterial({ map: makeFramedArtTexture(), roughness: 0.85 })
+      );
+      artPlane.position.z = -0.009;
+      artPlane.rotation.y = Math.PI;
+      artGroup.add(artPlane);
+      g.add(artGroup);
+
+      const vesselProfile = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.088, 18), MAT.taupe);
+      vesselProfile.scale.set(1.12, 1, 1.12);
+      vesselProfile.position.set(0.19, 0.944, 0.11);
+      vesselProfile.castShadow = true;
+      g.add(vesselProfile);
+      const vesselRim = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.024, 0.014, 14), MAT.felt);
+      vesselRim.position.set(0.19, 0.985, 0.11);
+      g.add(vesselRim);
+    }
+
+    function buildBarBase(g, iw, id, ih) {
+      // Group center: (6.120, 0, 12.7333). Local x ∈ [-0.320, +0.913] spans alcove X ∈ [5.800, 7.033].
+      // Matte-black architectural surround & plinth
+      addBox(g, 0.020, 0.88, 0.578, -0.310, 0.44, -0.011, MAT.blackMetal); // West outer cheek flush to wall X=5.800
+      addBox(g, 0.016, 0.88, 0.578,  0.300, 0.44, -0.011, MAT.blackMetal); // Center divider stile X=6.412..6.428
+      addBox(g, 0.592, 0.09, 0.54,  -0.004, 0.045, 0.005, MAT.blackMetal); // Recessed plinth
+
+      // Right 600 mm module (local x ∈ [-0.300, +0.292], w = 0.592, center = -0.004)
+      // 1 Top Closed Flat-Faced Oiled-Oak Drawer (y = 0.72..0.88, 160 mm)
+      const modW = 0.592;
+      const modX = -0.004;
+      addBox(g, modW, 0.16, 0.55, modX, 0.80, 0.002, MAT.oakDark);
+      addBox(g, modW - 0.008, 0.154, 0.020, modX, 0.80, -0.289, MAT.oak);
+      // Slim brushed-brass top-edge lip pull
+      addBox(g, 0.16, 0.012, 0.024, modX, 0.874, -0.298, MAT.brass, false);
+
+      // 3 Open Oiled-Oak Shelf Tiers below (y = 0.09..0.72, ~186 mm clear height each)
+      addBox(g, 0.018, 0.63, 0.565, modX - modW / 2 + 0.009, 0.405, -0.004, MAT.oak);
+      addBox(g, 0.018, 0.63, 0.565, modX + modW / 2 - 0.009, 0.405, -0.004, MAT.oak);
+      addBox(g, modW - 0.036, 0.593, 0.018, modX, 0.4055, 0.268, MAT.oakDark, false, true);
+      addBox(g, modW - 0.036, 0.019, 0.565, modX, 0.0995, -0.004, MAT.oak);
+      addBox(g, modW - 0.036, 0.018, 0.565, modX, 0.711, -0.004, MAT.oak);
+      // 2 internal horizontal oak shelves
+      const innerW = modW - 0.036;
+      addBox(g, innerW, 0.018, 0.552, modX, 0.3037, -0.006, MAT.oak);
+      addBox(g, innerW, 0.018, 0.552, modX, 0.5073, -0.006, MAT.oak);
+
+      // Tier 1 (top open shelf, y = 0.5163): 2 canisters + 2 stacked white espresso cups
+      const can1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.140, 16), MAT.blackMetal);
+      can1.position.set(modX + 0.16, 0.586, -0.11); can1.castShadow = true; g.add(can1);
+      const can2 = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.125, 16), MAT.ceramic);
+      can2.position.set(modX + 0.03, 0.579, -0.12); can2.castShadow = true; g.add(can2);
+      const lid2 = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.053, 0.014, 16), MAT.oak);
+      lid2.position.set(modX + 0.03, 0.646, -0.12); g.add(lid2);
+      for (const cy of [0.542, 0.594]) {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.025, 0.050, 14), MAT.ceramic);
+        cup.position.set(modX - 0.15, cy, -0.12); g.add(cup);
+      }
+
+      // Tier 2 (middle open shelf, y = 0.3127): 3 coffee/tea tins + ceramic pour-over dripper
+      const tinSpecs = [
+        [0.18, 0.048, 0.130, MAT.taupe],
+        [0.06, 0.046, 0.145, MAT.forestAccent],
+        [-0.06, 0.048, 0.118, MAT.appliance],
+      ];
+      for (const [tx, tr, th, tm] of tinSpecs) {
+        const tin = new THREE.Mesh(new THREE.CylinderGeometry(tr, tr, th, 16), tm);
+        tin.position.set(modX + tx, 0.3127 + th / 2, -0.11);
+        tin.castShadow = true;
+        g.add(tin);
+      }
+      const drip = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.020, 0.092, 16), MAT.ceramic);
+      drip.position.set(modX - 0.18, 0.359, -0.11); g.add(drip);
+
+      // Tier 3 (bottom open shelf, y = 0.109): 2 stacked linen books + low accessory tray
+      addBox(g, 0.22, 0.030, 0.28, modX + 0.13, 0.124, -0.11, MAT.bedLinen);
+      addBox(g, 0.19, 0.026, 0.24, modX + 0.13, 0.152, -0.11, MAT.taupe);
+      addBox(g, 0.22, 0.026, 0.18, modX - 0.13, 0.122, -0.11, MAT.blackMetal);
+
+      // Full-width 20 mm honed light-grey quartz countertop + 85 mm rear & side upstands (strictly Z <= 13.011 m)
+      addBox(g, 1.233, 0.020, 0.583, 0.2965, 0.890, -0.014, MAT.quartz);
+      addBox(g, 1.233, 0.085, 0.018, 0.2965, 0.9425, 0.268, MAT.quartz);
+      addBox(g, 0.018, 0.085, 0.564, -0.311, 0.9425, -0.023, MAT.quartz);
+      addBox(g, 0.018, 0.085, 0.564,  0.904, 0.9425, -0.023, MAT.quartz);
+
+      // Chrome E61 Espresso Machine (local x = +0.10 → world X = 6.22, facing -Z)
+      const ex = 0.10, ez = 0.02;
+      for (const fx of [-0.11, 0.11]) {
+        for (const fz of [-0.12, 0.13]) {
+          const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.020, 0.022, 12), MAT.blackMetal);
+          foot.position.set(ex + fx, 0.911, ez + fz); g.add(foot);
+        }
+      }
+      addBox(g, 0.28, 0.35, 0.30, ex, 1.097, ez + 0.02, MAT.chrome);
+      // Front drip tray & slatted grate
+      addBox(g, 0.28, 0.058, 0.10, ex, 0.951, ez - 0.145, MAT.stainless);
+      addBox(g, 0.25, 0.008, 0.082, ex, 0.982, ez - 0.145, MAT.appliance, false);
+      // E61 group head cylinder + brew lever + portafilter w/ walnut handle
+      const grp = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.040, 0.11, 18), MAT.chrome);
+      grp.position.set(ex, 1.11, ez - 0.155); grp.castShadow = true; g.add(grp);
+      const lever = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.09, 8), MAT.chrome);
+      lever.position.set(ex + 0.052, 1.14, ez - 0.16); lever.rotation.z = -0.3; g.add(lever);
+      const basket = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.030, 0.040, 16), MAT.chrome);
+      basket.position.set(ex, 1.045, ez - 0.155); g.add(basket);
+      const pfHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.010, 0.135, 10), MAT.walnut);
+      pfHandle.rotation.x = Math.PI / 2 - 0.12;
+      pfHandle.position.set(ex, 1.042, ez - 0.24); g.add(pfHandle);
+      // Dual white circular pressure gauges + steam/hot-water wands
+      for (const gx of [-0.078, 0.078]) {
+        const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.010, 14), MAT.chrome);
+        bezel.rotation.x = Math.PI / 2;
+        bezel.position.set(ex + gx, 1.055, ez - 0.133); g.add(bezel);
+        const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.012, 14), MAT.ceramic);
+        dial.rotation.x = Math.PI / 2;
+        dial.position.set(ex + gx, 1.055, ez - 0.134); g.add(dial);
+      }
+      for (const wx of [-0.105, 0.105]) {
+        const wand = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.13, 8), MAT.chrome);
+        wand.position.set(ex + wx, 1.08, ez - 0.155);
+        wand.rotation.z = wx < 0 ? 0.18 : -0.18;
+        g.add(wand);
+      }
+      // Top cup warmer rail & 3 espresso cups
+      addBox(g, 0.276, 0.008, 0.008, ex, 1.292, ez - 0.122, MAT.stainless, false);
+      addBox(g, 0.008, 0.008, 0.28, ex - 0.134, 1.292, ez + 0.018, MAT.stainless, false);
+      addBox(g, 0.008, 0.008, 0.28, ex + 0.134, 1.292, ez + 0.018, MAT.stainless, false);
+      [[-0.075, 0.02, MAT.ceramic], [0.005, 0.04, MAT.boucle], [0.08, 0.01, MAT.potClay]].forEach(([cx, cz, cm]) => {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.052, 14), cm);
+        cup.position.set(ex + cx, 1.298, ez + cz); cup.castShadow = true; g.add(cup);
+      });
+
+      // Single-Dose Burr Grinder (local x = -0.17 → world X = 5.95, top Y = 1.23)
+      const grx = -0.17, grz = 0.03;
+      addBox(g, 0.13, 0.016, 0.20, grx, 0.908, grz - 0.02, MAT.blackMetal);
+      addBox(g, 0.095, 0.22, 0.12, grx, 1.026, grz + 0.015, MAT.stainless);
+      const bellows = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.036, 0.090, 16), MAT.appliance);
+      bellows.position.set(grx, 1.181, grz + 0.015); bellows.castShadow = true; g.add(bellows);
+      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.06, 10), MAT.chrome);
+      chute.rotation.x = 0.55; chute.position.set(grx, 1.06, grz - 0.055); g.add(chute);
+      const dCup = new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.025, 0.078, 16), MAT.stainless);
+      dCup.position.set(grx, 0.955, grz - 0.075); dCup.castShadow = true; g.add(dCup);
+    }
+
+    function buildBarUpper(g, iw, id, ih) {
+      // Group center: (6.110, 1.50, 12.8733). Local y ∈ [0, 0.48]. Back at +0.138 (Z 13.0113), front doors at -0.154.
+      const cabD = 0.284;
+      const cabBackZ = 0.138;
+      const cabZ = cabBackZ - cabD / 2; // -0.004
+      const t = 0.018;
+
+      // Hollow matte-black outer carcass + center mullion + back
+      addBox(g, iw, t, cabD, 0, ih - t / 2, cabZ, MAT.blackMetal);
+      addBox(g, iw, t, cabD, 0, t / 2, cabZ, MAT.blackMetal);
+      addBox(g, t, ih, cabD, -iw / 2 + t / 2, ih / 2, cabZ, MAT.blackMetal);
+      addBox(g, t, ih, cabD,  iw / 2 - t / 2, ih / 2, cabZ, MAT.blackMetal);
+      addBox(g, 0.016, ih - t * 2, cabD - 0.02, 0, ih / 2, cabZ + 0.01, MAT.blackMetal);
+      addBox(g, iw - t * 2, ih - t * 2, 0.014, 0, ih / 2, cabBackZ - 0.007, MAT.felt, false, true);
+
+      // 1 interior clear glass shelf
+      addBox(g, iw - t * 2, 0.008, cabD - 0.04, 0, 0.22, cabZ + 0.01, MAT.clearGlass, false, false);
+
+      // Upper shelf glassware (y = 0.224): whiskey decanter (+x), Chemex (center-left), coffee server (-x)
+      addBox(g, 0.082, 0.135, 0.082, 0.19, 0.292, -0.01, MAT.clearGlass, false, false);
+      addBox(g, 0.068, 0.072, 0.068, 0.19, 0.264, -0.01, MAT.bottleAmber, false, false);
+      const stop = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.014, 0.036, 12), MAT.clearGlass);
+      stop.position.set(0.19, 0.376, -0.01); g.add(stop);
+
+      const chBot = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.052, 0.095, 16), MAT.clearGlass);
+      chBot.position.set(0.07, 0.272, -0.01); g.add(chBot);
+      const chCol = new THREE.Mesh(new THREE.CylinderGeometry(0.029, 0.029, 0.030, 14), MAT.oak);
+      chCol.position.set(0.07, 0.320, -0.01); g.add(chCol);
+      const chTop = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.026, 0.070, 16), MAT.clearGlass);
+      chTop.position.set(0.07, 0.365, -0.01); g.add(chTop);
+
+      const srv = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.056, 0.115, 16), MAT.clearGlass);
+      srv.position.set(-0.14, 0.282, -0.01); g.add(srv);
+
+      // Lower shelf glassware (y = 0.018): 1 tasting glass (+x), 3 crystal lowball tumblers (-x)
+      const tg = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.022, 0.078, 12), MAT.clearGlass);
+      tg.position.set(0.20, 0.057, -0.01); g.add(tg);
+      for (const lx of [-0.07, -0.15, -0.23]) {
+        const tm = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.068, 12), MAT.clearGlass);
+        tm.position.set(lx, 0.052, -0.01); g.add(tm);
+      }
+
+      // 2 slim matte-black framed smoked-glass doors (local z = -0.154)
+      const doorZ = -0.154;
+      const dw = iw / 2 - 0.004;
+      const fw = 0.016;
+      for (const dx of [-iw / 4, iw / 4]) {
+        addBox(g, dw, fw, 0.016, dx, ih - fw / 2, doorZ, MAT.blackMetal, false);
+        addBox(g, dw, fw, 0.016, dx, fw / 2, doorZ, MAT.blackMetal, false);
+        addBox(g, fw, ih, 0.016, dx - dw / 2 + fw / 2, ih / 2, doorZ, MAT.blackMetal, false);
+        addBox(g, fw, ih, 0.016, dx + dw / 2 - fw / 2, ih / 2, doorZ, MAT.blackMetal, false);
+        addBox(g, dw - fw * 2, ih - fw * 2, 0.008, dx, ih / 2, doorZ, MAT.smokedGlassClear, false, false);
+      }
+
+      // Warm 2700K recessed LED strips (top interior + under-cabinet)
+      addBox(g, iw - 0.06, 0.008, 0.018, 0, ih - t - 0.004, cabZ - 0.06, MAT.ledWarm, false, false);
+      const inLight = new THREE.PointLight(0xffda98, 0.80, 1.6, 2);
+      inLight.position.set(0, ih - 0.06, cabZ - 0.02);
+      g.add(inLight); accentLights.push(inLight);
+
+      addBox(g, iw - 0.04, 0.008, 0.018, 0, -0.004, cabZ - 0.05, MAT.ledWarm, false, false);
+      const bl = new THREE.PointLight(0xffdfa0, 0.95, 2.2, 2);
+      bl.position.set(0, -0.08, -0.04);
+      g.add(bl); accentLights.push(bl);
+
+      // Undermount brushed-brass stemware rails & 3 hanging stemmed wine glasses (far right over grinder, ~7.5 cm clear)
+      for (const rx of [-0.22, -0.15, -0.08]) {
+        addBox(g, 0.012, 0.010, 0.24, rx, -0.010, cabZ, MAT.brass, false);
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.030, 0.030, 0.004, 14), MAT.clearGlass);
+        foot.position.set(rx, -0.018, cabZ - 0.03); g.add(foot);
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 0.095, 8), MAT.clearGlass);
+        stem.position.set(rx, -0.068, cabZ - 0.03); g.add(stem);
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.033, 0.082, 14), MAT.clearGlass);
+        bowl.position.set(rx, -0.154, cabZ - 0.03); g.add(bowl);
+      }
+    }
+
     function buildFurniture(layout, furniture) {
       const scale = (layout.meta && layout.meta.scale_px_per_m) || 60;
       for (const [roomKey, items] of Object.entries(furniture)) {
@@ -1355,19 +1740,11 @@ title: "Zwyssigstrasse 11 — 3D Apartment Shell"
           } else if (model === 'plant_peperomia' || item.id === 'plant_p5_peperomia') {
             g.add(makePlant(ih, 0.075, MAT.ceramic, MAT.plantBright));
           } else if (model === 'wine_cooler') {
-            addBox(g, iw, ih, id, 0, ih/2, 0, MAT.appliance);
-            addBox(g, iw - 0.06, ih - 0.16, 0.02, 0, ih/2 + 0.03, -id/2 - 0.005, MAT.smokedGlass);
-            addBox(g, 1.24, 2.42, 0.03, 0.30, 1.21, id/2 - 0.015, MAT.slats);
+            buildBarWineCooler(g, iw, id, ih);
           } else if (model === 'bar_console') {
-            addBox(g, iw, ih - 0.02, id, 0, (ih - 0.02)/2, 0, MAT.oak);
-            addBox(g, iw * 2, 0.025, id, -iw/2, ih - 0.012, 0, MAT.ceramic);
-            // Espresso chrome silhouette
-            addBox(g, 0.28, 0.36, 0.32, -0.45, ih + 0.18, 0, MAT.chrome);
+            buildBarBase(g, iw, id, ih);
           } else if (model === 'bar_upper') {
-            addBox(g, iw, ih, id, 0, ih/2, 0, MAT.blackMetal);
-            addBox(g, iw - 0.06, ih - 0.06, 0.02, 0, ih/2, -id/2 - 0.005, MAT.smokedGlass);
-            const bl = new THREE.PointLight(0xffd796, 1.1, 2.6, 2);
-            bl.position.set(0, -0.04, -id/2 - 0.08); g.add(bl); accentLights.push(bl);
+            buildBarUpper(g, iw, id, ih);
           } else if (model === 'oako_desk') {
             addBox(g, iw, 0.04, id, 0, ih - 0.02, 0, MAT.oak);
             addBox(g, 0.06, ih - 0.04, id - 0.12, -iw/2 + 0.10, (ih - 0.04)/2, 0, MAT.blackMetal);

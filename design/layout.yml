@@ -301,7 +301,7 @@ rooms:
     - structural pillar at plan_bottom-right corner (0.42 m wide × 1.95 m deep)
     planned_furniture:
     - bar / coffee station tucked into south dead-end alcove (120 × 60 cm 60/60 split console, oak render v7, wine cooler,
-      smoked-glass upper display, acoustic slats)
+      1 oiled oak drawer + 3 open shelves, right-aligned smoked-glass display, brass sconce, acoustic oak slats)
     notes:
     - bar nook sits in the corridor's south end, against the south stub wall (125 × 195 cm alcove)
     - narrow at ~1.20–1.25 m — bar console runs flush against the south end wall
@@ -711,13 +711,13 @@ camera_angles:
   label: A6 Bar Niche
   pos:
   - 6.42
-  - 1.25
-  - 10.2
+  - 1.22
+  - 9.8
   target:
   - 6.42
-  - 1.15
+  - 1.18
   - 12.95
-  fov: 50
+  fov: 55
   ceiling: true
   photo: null
 - id: A7

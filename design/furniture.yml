@@ -53,11 +53,14 @@ wintergarten:
   - { id: plant_p5_peperomia, model: plant_peperomia, type: accent,  label: "P5 Peperomia",     w: 20,  d: 20,  x: 238, y: 114, height_cm: 20, elevation_cm: 74, status: purchased, render_2d: false }
 
 corridor:
-  # Bar nook: dead-end south alcove (125 cm wide × 195 cm deep below pillar at y=445).
-  # Bespoke 120 × 60 cm 60/60 split console flush against south end wall (y=580–640).
-  - { id: wine_cooler,      model: wine_cooler, type: appliance, label: "Wine 60",     w: 60,  d: 60,  x: 0,   y: 580, height_cm: 88, elevation_cm: 0,   status: planned }
-  - { id: bar_console,      model: bar_console, type: storage,   label: "Bar 60",      w: 60,  d: 60,  x: 60,  y: 580, height_cm: 90, elevation_cm: 0,   status: planned }
-  - { id: bar_upper,        model: bar_upper,   type: fixture,   label: "Display ↑",   w: 120, d: 32,  x: 0,   y: 608, height_cm: 40, elevation_cm: 148, status: planned }
+  # Bar nook: dead-end south alcove (123.3 cm clear wide × 205 cm deep below pillar at y=435).
+  # Bespoke 120 × 60 cm 60/60 split console flush against south end wall (y=580–640),
+  # centered at x=2..122 (matte-black side surround fills cleanly to x=0 and x=123.3).
+  # Looking North→South (A6): Viewer's LEFT = East (x=62..122, Wine Cooler);
+  # Viewer's RIGHT = West (x=2..62, 1 Oak Drawer + 3 Open Shelves, Espresso + Right-Aligned Upper Display).
+  - { id: wine_cooler,      model: wine_cooler, type: appliance, label: "Wine 60",     w: 60,  d: 60,  x: 62,  y: 580, height_cm: 88, elevation_cm: 0,   status: planned }
+  - { id: bar_console,      model: bar_console, type: storage,   label: "Bar 60",      w: 60,  d: 60,  x: 2,   y: 580, height_cm: 90, elevation_cm: 0,   status: planned }
+  - { id: bar_upper,        model: bar_upper,   type: fixture,   label: "Display ↑",   w: 62,  d: 32,  x: 0,   y: 608, height_cm: 48, elevation_cm: 150, status: planned }
 
 master_bedroom:
   # Room: 467 × 350 cm. plan_top wall = built-in wardrobe (along bath wall).

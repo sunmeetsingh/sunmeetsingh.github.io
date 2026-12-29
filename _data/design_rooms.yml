@@ -36,8 +36,8 @@
       spec: "warm stone/greige, 300×400 cm (Priority #1)"
       status: Open
       status_class: badge-open
-    - name: "Lighting"
-      spec: "Flos Parentesi / Toio / Glo-Ball F3 / Stylos / Twiggy"
+    - name: "Flos Arco LED"
+      spec: "Carrara base NE behind B9, 217 cm arch over Santiago (verify 242 cm clearance)"
       status: Considering
       status_class: badge-considering
 
@@ -76,7 +76,7 @@
   badge_class: badge-owned
   items:
     - name: "60/60 Joinery"
-      spec: "black surround, closed oiled oak drawers (render_oak)"
+      spec: "black surround, 1 oiled oak drawer + 3 open shelves"
       status: "Spec Ready"
       status_class: badge-owned
     - name: "60 cm Wine Cooler"
@@ -84,7 +84,7 @@
       status: Open
       status_class: badge-open
     - name: "Counter & Smoked Display"
-      spec: "20 mm light quartz + 2700K LED"
+      spec: "20 mm light quartz + upstand, right-aligned smoked vitrine"
       status: "Spec Ready"
       status_class: badge-owned
     - name: "Acoustic Slatted Backdrop"
