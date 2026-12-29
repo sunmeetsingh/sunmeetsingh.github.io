@@ -804,16 +804,116 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       overflow: auto;
     }
     .rd-modal-body svg { width: 100%; height: auto; max-height: 74vh; display: block; }
+    .rd-modal-body img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ── Wintergarten Visual Study ─────────────────────────── */
+    .wg-stage {
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .wg-stage img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .wg-refs-head {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wg-refs-title {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+    }
+    .wg-refs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .wg-ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .wg-ref-thumb {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 5px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .wg-ref-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .wg-ref-thumb:hover img { transform: scale(1.03); }
+    .wg-ref-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .wg-ref-meta {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+    .wg-ref-link {
+      margin-top: auto;
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .wg-ref-link:hover { color: var(--ink); border-color: var(--ink); }
 
     /* ── Responsive ────────────────────────────────────────── */
     @media (max-width: 960px) {
       .hero, .salon-grid, .rooms-grid, .projects-grid { grid-template-columns: 1fr; }
       .tenets-grid { grid-template-columns: repeat(2, 1fr); }
+      .wg-refs-grid { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
       .page { padding: 28px 16px 64px; }
       .nav-inner { padding: 0 16px; }
       .tenets-grid { grid-template-columns: 1fr; }
+      .wg-refs-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-brand-tag { display: none; }
     }
   </style>
@@ -829,6 +929,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </a>
       <div class="nav-links">
         <a href="#salon">Salon</a>
+        <a href="#wintergarten">Wintergarten</a>
         <a href="#style">Style</a>
         <a href="#floorplan">Floor Plan</a>
         <a href="#rooms">Rooms</a>
@@ -866,7 +967,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         </p>
         <div class="hero-pills">
           <span class="pill"><span class="dot dot-owned"></span>5 Living Anchors Owned</span>
-          <span class="pill"><span class="dot dot-ordered"></span>Wintergarten Ordered · Dec 2026</span>
+          <span class="pill"><span class="dot dot-owned"></span>Wintergarten Installed · Dec 2026</span>
           <span class="pill"><span class="dot dot-ready"></span>Bar Niche Specs Ready</span>
         </div>
       </div>
@@ -967,11 +1068,137 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 2: Style Language & Materiality ───────────── -->
+    <!-- ── Section 2: Wintergarten Dining Visual Study ───────── -->
+    <section id="wintergarten" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">02 · Wintergarten Visual Study</div>
+          <h2 class="sec-title">Wintergarten Dining — Slim Warm Oak &amp; Lightness Study</h2>
+        </div>
+        <span class="sec-meta">~11.5 m² bay · in-room mockups from Dec 2026 photo</span>
+      </div>
+
+      <div class="salon-grid">
+        <div class="canvas-card">
+          <div class="controls-bar">
+            <div class="seg-group" role="tablist" aria-label="Wintergarten dining table concepts">
+              <button class="seg-btn active" data-wg-view="slim_open_black" type="button">Slim Open Black</button>
+              <button class="seg-btn" data-wg-view="slim_chrome_usm" type="button">Slim Chrome</button>
+              <button class="seg-btn" data-wg-view="oak_em" type="button">Vitra EM</button>
+              <button class="seg-btn" data-wg-view="ceramic_oval" type="button">Oval Ceramic</button>
+              <button class="seg-btn" data-wg-view="actual" type="button">Actual Room</button>
+            </div>
+          </div>
+
+          <div class="wg-stage">
+            <button class="rd-expand-btn" id="wg-expand-btn" type="button" title="Expand render" aria-label="Expand render">
+              <svg width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 3.5V1h2.5M6.5 1H9v2.5M9 6.5V9H6.5M3.5 9H1V6.5"/>
+              </svg>
+            </button>
+            <img id="wg-preview-img" src="/design/wintergarten/slim_open_black.jpg" alt="Wintergarten mockup with slim beveled oak table on open matte-black frame legs and four black/chrome chairs">
+          </div>
+
+          <div class="canvas-note">
+            <span id="wg-preview-caption">Open matte-black frame (Muuto 70/70 / HAY Pyramid 02 style): wafer-thin ~20 mm beveled oak top, see-through triangular legs, 4 daily Einpunkt-style chairs, trimmer oatmeal flatweave, and a slim linear pendant.</span>
+            <span style="font-family:var(--mono); font-size:0.68rem;">Click expand icon for full view</span>
+          </div>
+        </div>
+
+        <div class="study-stack">
+          <div class="card">
+            <div class="study-card-title">
+              <span>Why Slimmer Works Here</span>
+              <span class="badge badge-considering">Preferred Direction</span>
+            </div>
+            <p class="study-p">
+              The warm oiled oak direction works naturally against the anthracite tiles and greige sheers, but the Vitra EM render&rsquo;s thicker slab and wide splayed legs felt slightly heavy inside the ~11.5 m² bay. Three adjustments restore visual air:
+            </p>
+            <ul class="study-list">
+              <li><strong>Wafer-Thin Top</strong><span>19–22 mm beveled/crisp oak vs. 34 mm slab</span></li>
+              <li><strong>Airy Open Base</strong><span>Open black frames or thin chrome legs</span></li>
+              <li><strong>4 Daily / 6 Guests</strong><span>170–190 × 75–85 cm · open ends</span></li>
+              <li><strong>Trimmer Grounding</strong><span>~220 × 300 cm oatmeal wool flatweave</span></li>
+              <li><strong>Lighter Pendant</strong><span>Slim linear bar or compact saucer/opal</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="study-card-title">
+              <span>Shortlisted Slim Tables</span>
+              <span class="badge badge-open">5 Swiss Options</span>
+            </div>
+            <ul class="study-list">
+              <li><strong>HAY Pyramid Table 02</strong><span>190 × 85 cm · 21 mm oak · black steel</span></li>
+              <li><strong>Muuto 70/70 Table</strong><span>170 × 85 cm · oak · open black frame</span></li>
+              <li><strong>USM Haller Table</strong><span>200 × 75 / 100 cm · 19 mm oak · chrome</span></li>
+              <li><strong>Vitra Plate Dining Table</strong><span>180 × 90 cm · 22 mm oiled oak · corner legs</span></li>
+              <li><strong>Ethnicraft Bok</strong><span>180 × 90 cm · beveled solid oak · tapered</span></li>
+            </ul>
+            <div class="watchout">
+              <strong>Depth tip:</strong> 85 cm (Pyramid 02 / 70/70) hits the sweet spot between walkway clearance and dining width; USM 75 cm feels ultra-airy for 2–4 daily meals (choose 100 cm if hosting large shared platters).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wg-refs-head">
+        <span class="wg-refs-title">Official Product References</span>
+        <span class="sec-meta">Click any photo to zoom</span>
+      </div>
+      <div class="wg-refs-grid">
+        <article class="wg-ref-card">
+          <div class="wg-ref-thumb" data-zoom-src="/design/wintergarten/ref_hay_pyramid02.jpg" data-zoom-title="HAY Pyramid Table 02 — Matt Lacquered Oak / Black Steel">
+            <img src="/design/wintergarten/ref_hay_pyramid02.jpg" alt="HAY Pyramid Table 02 in matt lacquered oak with black steel legs" loading="lazy">
+          </div>
+          <div class="wg-ref-name">HAY Pyramid Table 02</div>
+          <div class="wg-ref-meta">190 × 85 cm · Wim Rietveld</div>
+          <a href="https://www.smow.ch/esstische/pyramid-table-02-eiche-matt-lackiert-stahl-pulverbeschichtet-schwarz.html" target="_blank" rel="noopener" class="wg-ref-link">smow.ch ↗</a>
+        </article>
+
+        <article class="wg-ref-card">
+          <div class="wg-ref-thumb" data-zoom-src="/design/wintergarten/ref_muuto_7070.jpg" data-zoom-title="Muuto 70/70 Table — 170 × 85 cm Oak / Black">
+            <img src="/design/wintergarten/ref_muuto_7070.jpg" alt="Muuto 70/70 Table in oak with open black cast-aluminum frame" loading="lazy">
+          </div>
+          <div class="wg-ref-name">Muuto 70/70 Table</div>
+          <div class="wg-ref-meta">170 × 85 cm · TAF Studio</div>
+          <a href="https://www.smow.ch/esstische/70-70-table-l-170-x-b-85-cm-eiche-schwarz.html" target="_blank" rel="noopener" class="wg-ref-link">smow.ch ↗</a>
+        </article>
+
+        <article class="wg-ref-card">
+          <div class="wg-ref-thumb" data-zoom-src="/design/wintergarten/ref_usm_haller_oak.jpg" data-zoom-title="USM Haller Table — 200 × 75 cm Natural Oak / Chrome">
+            <img src="/design/wintergarten/ref_usm_haller_oak.jpg" alt="USM Haller Table in natural lacquered oak with chrome legs" loading="lazy">
+          </div>
+          <div class="wg-ref-name">USM Haller Table</div>
+          <div class="wg-ref-meta">200 × 75 cm · Natural Oak / Chrome</div>
+          <a href="https://www.smow.ch/usm-haller/usm-haller-tisch-200-x-75-cm-holz-eiche-lackiert-natur.html" target="_blank" rel="noopener" class="wg-ref-link">smow.ch ↗</a>
+        </article>
+
+        <article class="wg-ref-card">
+          <div class="wg-ref-thumb" data-zoom-src="/design/wintergarten/ref_vitra_plate_oak.jpg" data-zoom-title="Vitra Plate Dining Table — 180 × 90 cm Solid Oiled Oak">
+            <img src="/design/wintergarten/ref_vitra_plate_oak.jpg" alt="Vitra Plate Dining Table in solid oiled natural oak" loading="lazy">
+          </div>
+          <div class="wg-ref-name">Vitra Plate Dining Table</div>
+          <div class="wg-ref-meta">180 × 90 cm · Jasper Morrison</div>
+          <a href="https://www.smow.ch/vitra/tische/plate-dining-table-180-x-90-cm-eiche-natur-massiv-geoelt-weiss.html" target="_blank" rel="noopener" class="wg-ref-link">smow.ch ↗</a>
+        </article>
+
+        <article class="wg-ref-card">
+          <div class="wg-ref-thumb" data-zoom-src="/design/wintergarten/ref_ethnicraft_bok.jpg" data-zoom-title="Ethnicraft Bok Dining Table — Solid Oiled Oak">
+            <img src="/design/wintergarten/ref_ethnicraft_bok.jpg" alt="Ethnicraft Bok dining table in solid oiled oak" loading="lazy">
+          </div>
+          <div class="wg-ref-name">Ethnicraft Bok</div>
+          <div class="wg-ref-meta">180 × 90 cm · Solid Oiled Oak</div>
+          <a href="https://www.pfister.ch/de/produkt/2033811/ethnicraft-esstisch-bok" target="_blank" rel="noopener" class="wg-ref-link">pfister.ch ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Section 3: Style Language & Materiality ───────────── -->
     <section id="style" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">02 · Design System (v7)</div>
+          <div class="sec-eyebrow">03 · Design System (v7)</div>
           <h2 class="sec-title">Style Language — Architectural Soft-Modernism</h2>
         </div>
         <span class="sec-meta">BoConcept × Kriptonite × Knoll/Bauhaus × Italian Lighting</span>
@@ -1071,11 +1298,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 3: Master Floor Plan ──────────────────────── -->
+    <!-- ── Section 4: Master Floor Plan ──────────────────────── -->
     <section id="floorplan" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">03 · Architectural Plan</div>
+          <div class="sec-eyebrow">04 · Architectural Plan</div>
           <h2 class="sec-title">Master Floor Plan</h2>
         </div>
         <span class="sec-meta">1. Obergeschoss · proportional SVG (60 px/m)</span>
@@ -1085,11 +1312,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 4: Rooms & Scaled Spatial Diagrams ────────── -->
+    <!-- ── Section 5: Rooms & Scaled Spatial Diagrams ────────── -->
     <section id="rooms" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">04 · Room-by-Room Blueprint</div>
+          <div class="sec-eyebrow">05 · Room-by-Room Blueprint</div>
           <h2 class="sec-title">Rooms &amp; Spatial Layouts</h2>
         </div>
         <span class="sec-meta">Solid border = owned · dashed border = considering / planned</span>
@@ -1134,10 +1361,10 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
             <div class="rd-loading">Loading layout…</div>
           </div>
           <ul class="room-items">
-            <li><span><strong>Dining Table</strong> — solid oak 200×90 cm (or Lehni black #1020)</span><span class="badge badge-open">Open</span></li>
-            <li><span><strong>6× Dining Chairs</strong> — Horgen Glarus Einpunkt, S533, or J39</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Pendant Light</strong> — Fog &amp; Mørup Semi Ø 70 cm or Gubi/Normann</span><span class="badge badge-considering">Considering</span></li>
-            <li><span><strong>Flatweave Wool Rug</strong> — warm stone, 250×350 cm</span><span class="badge badge-open">Open</span></li>
+            <li><span><strong>Dining Table</strong> — slim warm oak 170–190×85 cm (Pyramid 02 / Muuto 70/70 / USM Haller / Plate)</span><span class="badge badge-considering">Shortlisted</span></li>
+            <li><span><strong>4–6× Dining Chairs</strong> — Horgen Glarus Einpunkt, S533, or J39 (4 daily, 6 guests)</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Pendant Light</strong> — slim linear bar, compact saucer/opal, or Semi Ø 70 cm</span><span class="badge badge-considering">Considering</span></li>
+            <li><span><strong>Flatweave Wool Rug</strong> — warm stone/oatmeal, ~220×300 cm</span><span class="badge badge-open">Open</span></li>
             <li><span><strong>Architectural Plants</strong> — 2–3 sculptural planters</span><span class="badge badge-open">Open</span></li>
           </ul>
         </article>
@@ -1226,11 +1453,11 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 5: Curated Ideas & Sourcing ───────────────── -->
+    <!-- ── Section 6: Curated Ideas & Sourcing ───────────────── -->
     <section id="ideas" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">05 · Curated Archive &amp; New Editions</div>
+          <div class="sec-eyebrow">06 · Curated Archive &amp; New Editions</div>
           <h2 class="sec-title">Curated Ideas &amp; Sourcing</h2>
         </div>
         <span class="sec-meta">elster&amp;kauz (Aargau) · madeindesign.ch · Swiss/EU ateliers</span>
@@ -1523,19 +1750,67 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
           </div>
         </article>
 
+        <article class="idea-card is-rec" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Dining Table</span>
+              <span class="badge badge-considering">Slim Black Frame</span>
+            </div>
+            <h3 class="idea-title">HAY Pyramid Table 02</h3>
+            <div class="idea-sub">Wim Rietveld / Ahrend · 190 × 85 × H 74 cm · 21 mm solid oak</div>
+            <p class="idea-body">The narrower, slimmer, lighter cousin of the Vitra EM: matt lacquered solid oak on slender cutout matte-black steel V-legs with generous walkway clearance.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">smow.ch</span>
+            <a href="https://www.smow.ch/esstische/pyramid-table-02-eiche-matt-lackiert-stahl-pulverbeschichtet-schwarz.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card is-rec" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Dining Table</span>
+              <span class="badge badge-considering">Open Frame</span>
+            </div>
+            <h3 class="idea-title">Muuto 70/70 Table</h3>
+            <div class="idea-sub">TAF Studio · 170 × 85 × H 73 cm · chamfered oak + cast aluminum</div>
+            <p class="idea-body">Razor-thin open triangular black frames keep floor sightlines completely open under the chamfered oak top; compact 170 cm footprint suits 4 daily chairs effortlessly.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">smow.ch</span>
+            <a href="https://www.smow.ch/esstische/70-70-table-l-170-x-b-85-cm-eiche-schwarz.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
+          </div>
+        </article>
+
+        <article class="idea-card" data-cats="wintergarten">
+          <div>
+            <div class="idea-top">
+              <span class="idea-room">Wintergarten · Dining Table</span>
+              <span class="badge badge-considering">Slim Chrome</span>
+            </div>
+            <h3 class="idea-title">USM Haller Natural Oak</h3>
+            <div class="idea-sub">200 × 75 / 100 cm · 19 mm lacquered oak + tubular chrome</div>
+            <p class="idea-body">Lowest visual mass of the shortlist: pencil-thin chrome corner legs echo the Wassily chairs. 75 cm depth feels ultra-airy; pick 100 cm if hosting large shared platters.</p>
+          </div>
+          <div class="idea-foot">
+            <span class="idea-source">smow.ch</span>
+            <a href="https://www.smow.ch/usm-haller/usm-haller-tisch-200-x-75-cm-holz-eiche-lackiert-natur.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
+          </div>
+        </article>
+
         <article class="idea-card" data-cats="wintergarten">
           <div>
             <div class="idea-top">
               <span class="idea-room">Wintergarten · Table &amp; Pendant</span>
-              <span class="badge badge-open">200 × 90 cm</span>
+              <span class="badge badge-open">180 × 90 cm</span>
             </div>
-            <h3 class="idea-title">Solid Oak Table &amp; Fog &amp; Mørup Semi</h3>
-            <div class="idea-sub">Mazawood / Tikamoon oak (or Lehni #1020) · Semi Ø 70 cm chrome (#1105)</div>
-            <p class="idea-body">A clean-lined 200×90 cm solid oak dining table keeps the wintergarten warm; verify glass-roof ceiling mount feasibility before picking the Ø 70 cm Semi chrome dome.</p>
+            <h3 class="idea-title">Vitra Plate / Ethnicraft Bok &amp; Slim Pendant</h3>
+            <div class="idea-sub">Wafer-thin 22 mm solid oak · linear/saucer or Semi Ø 70 cm</div>
+            <p class="idea-body">Jasper Morrison&rsquo;s Plate pairs ultra-slim corner legs with oiled oak (dark frames on request), while Ethnicraft Bok offers tapered all-oak warmth. Pair with a compact pendant to stay light.</p>
           </div>
           <div class="idea-foot">
-            <span class="idea-source">Mazawood / #1105</span>
-            <a href="https://elsterundkauz.ch/1105" target="_blank" rel="noopener" class="idea-link">View #1105 ↗</a>
+            <span class="idea-source">smow.ch / pfister.ch</span>
+            <a href="https://www.smow.ch/vitra/tische/plate-dining-table-180-x-90-cm-eiche-natur-massiv-geoelt-weiss.html" target="_blank" rel="noopener" class="idea-link">smow.ch ↗</a>
           </div>
         </article>
 
@@ -1612,14 +1887,14 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       </div>
     </section>
 
-    <!-- ── Section 6: Architectural Projects ─────────────────── -->
+    <!-- ── Section 7: Architectural Projects ─────────────────── -->
     <section id="projects" class="section">
       <div class="sec-head">
         <div>
-          <div class="sec-eyebrow">06 · Active Architectural Works</div>
+          <div class="sec-eyebrow">07 · Active Architectural Works</div>
           <h2 class="sec-title">Wintergarten Partition &amp; Coffee/Bar Console</h2>
         </div>
-        <span class="sec-meta">Ordered &amp; technical specification dossiers</span>
+        <span class="sec-meta">Installed &amp; technical specification dossiers</span>
       </div>
 
       <div class="projects-grid">
@@ -1628,7 +1903,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         <div class="card">
           <div class="study-card-title">
             <span>Wintergarten Thermal Partition</span>
-            <span class="badge badge-ordered">Ordered · Dec 2026</span>
+            <span class="badge badge-owned">Installed · Dec 2026</span>
           </div>
           <p class="study-p">
             Separates the ~11.5 m² dining conservatory thermally from the living salon while aligning in finish with the apartment's matte black/anthracite metalwork.
@@ -1642,10 +1917,14 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
             <li><span class="spec-k">Delivery &amp; Sign-Off</span><span class="spec-v">Mplanwerk GmbH · Plan und Bau · AfB photo closure</span></li>
           </ul>
           <ul class="steps-list">
-            <li><span class="step-n">01</span><span>Confirm Mplanwerk delivery &amp; crane installation window (Dec 2026).</span></li>
-            <li><span class="step-n">02</span><span>Remove floor metal angle &amp; adjust baseboards ahead of track gluing.</span></li>
-            <li><span class="step-n">03</span><span>Install full-width 2-panel assembly and send AfB completion photos.</span></li>
+            <li><span class="step-n">01</span><span>Aldura Slide 2-panel assembly installed Dec 15, 2026 by Mplanwerk GmbH; joints sealed Dec 16.</span></li>
+            <li><span class="step-n">02</span><span>4 completion photos submitted to Stadt Zürich AfB (Dec 17, 2026) via Plan und Bau GmbH.</span></li>
+            <li><span class="step-n">03</span><span>Awaiting written AfB closure confirmation and final masonry invoice; dining furnishing active.</span></li>
           </ul>
+          <div class="btn-row">
+            <a href="/zwyssigstrasse/wintergarten/" class="btn">Open 2D/3D Threshold Schematic ↗</a>
+            <a href="#wintergarten" class="btn">Jump to Dining Study ↑</a>
+          </div>
         </div>
 
         <!-- Coffee & Bar Console -->
@@ -1723,6 +2002,90 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
           var show = f === 'all' || cats.indexOf(f) !== -1;
           card.classList.toggle('is-hidden', !show);
         });
+      });
+    });
+  })();
+
+  (function initWintergartenStudy() {
+    var imgEl = document.getElementById('wg-preview-img');
+    var capEl = document.getElementById('wg-preview-caption');
+    var expandBtn = document.getElementById('wg-expand-btn');
+    var modal = document.getElementById('rd-modal');
+    var modalTitle = document.getElementById('rd-modal-title');
+    var modalBody = modal ? modal.querySelector('.rd-modal-body') : null;
+    if (!imgEl || !capEl) return;
+
+    var VIEWS = {
+      slim_open_black: {
+        src: '/design/wintergarten/slim_open_black.jpg',
+        title: 'Wintergarten — Slim Oak + Open Matte-Black Frame',
+        alt: 'Wintergarten mockup with slim beveled oak table on open matte-black frame legs and four black/chrome chairs',
+        caption: 'Open matte-black frame (Muuto 70/70 / HAY Pyramid 02 style): wafer-thin ~20 mm beveled oak top, see-through triangular legs, 4 daily Einpunkt-style chairs, trimmer oatmeal flatweave, and a slim linear pendant.'
+      },
+      slim_chrome_usm: {
+        src: '/design/wintergarten/slim_chrome_usm.jpg',
+        title: 'Wintergarten — Slim Oak + Pencil-Thin Chrome Legs',
+        alt: 'Wintergarten mockup with slim natural oak table on four thin polished chrome corner legs',
+        caption: 'Slim chrome corner legs (USM Haller style): ~19 mm oak top floating on pencil-thin tubular chrome that echoes the living room Wassily chairs, with 4 daily chairs and a compact saucer/opal pendant.'
+      },
+      oak_em: {
+        src: '/design/wintergarten/oak_em.jpg',
+        title: 'Wintergarten — Vitra EM Reference (6 Chairs)',
+        alt: 'Wintergarten mockup with Vitra EM oak and matte-black steel table and six dining chairs',
+        caption: 'Earlier Vitra EM reference: thicker tabletop feel, wider splayed matte-black steel legs, larger spun-dome pendant, and 6 chairs filling the bay—kept for direct bulk comparison.'
+      },
+      ceramic_oval: {
+        src: '/design/wintergarten/ceramic_oval.jpg',
+        title: 'Wintergarten — Oval Matte Ceramic Direction',
+        alt: 'Wintergarten mockup with oval matte veined white ceramic dining table on fluted taupe pillars',
+        caption: 'Sculptural oval matte veined ceramic sibling to the living room Santiago coffee table—100% UV- and temperature-proof with rounded ends easing circulation past the slider.'
+      },
+      actual: {
+        src: '/design/wintergarten/actual.jpg',
+        title: 'Wintergarten — Actual Room (Dec 2026)',
+        alt: 'Actual installed Wintergarten bay behind RAL 7016 Aldura Slide with current wooden dining table',
+        caption: 'Actual photo (Dec 2026) after Aldura Slide installation—showing the existing chunky-legged table, 3-spot track light, dark anthracite tiles, white column, and sheer greige curtains.'
+      }
+    };
+
+    var currentKey = 'slim_open_black';
+    var btns = document.querySelectorAll('.seg-btn[data-wg-view]');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.wgView;
+        var v = VIEWS[key];
+        if (!v) return;
+        currentKey = key;
+        btns.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        imgEl.src = v.src;
+        imgEl.alt = v.alt;
+        capEl.textContent = v.caption;
+      });
+    });
+
+    function openImageModal(src, title, alt) {
+      if (!modal || !modalTitle || !modalBody) return;
+      modalTitle.textContent = title;
+      modalBody.innerHTML = '';
+      var zoomed = document.createElement('img');
+      zoomed.src = src;
+      zoomed.alt = alt || title;
+      modalBody.appendChild(zoomed);
+      modal.classList.add('open');
+    }
+
+    if (expandBtn) {
+      expandBtn.addEventListener('click', function () {
+        var v = VIEWS[currentKey];
+        if (v) openImageModal(v.src, v.title, v.alt);
+      });
+    }
+
+    document.querySelectorAll('.wg-ref-thumb[data-zoom-src]').forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        var im = thumb.querySelector('img');
+        openImageModal(thumb.dataset.zoomSrc, thumb.dataset.zoomTitle || 'Product Reference', im ? im.alt : '');
       });
     });
   })();
