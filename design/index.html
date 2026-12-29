@@ -1141,8 +1141,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
               <button class="seg-btn active" data-layout="paired" type="button">Option A · Actual Setup</button>
               <button class="seg-btn" data-layout="flanking" type="button">Option B · Alt Spread Wing</button>
             </div>
-            <button class="toggle-pill" id="arco-toggle" type="button" aria-pressed="false">
-              <span class="dot dot-ordered"></span>Arco Reference (Tight at 242 cm)
+            <button class="toggle-pill active" id="arco-toggle" type="button" aria-pressed="true">
+              <span class="dot dot-ordered"></span>Flos Arco LED Arch
             </button>
           </div>
 
@@ -1185,21 +1185,21 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
 
           <div class="card">
             <div class="study-card-title">
-              <span>Flos Arco LED vs. 242 cm Ceiling</span>
-              <span class="badge badge-open">Tight at 242 cm</span>
+              <span>Flos Arco LED · Placement &amp; 242 cm Clearance</span>
+              <span class="badge badge-considering">Preferred · Tight Fit</span>
             </div>
             <p class="study-p">
-              While a marble base behind the balcony column reaches the Santiago table cleanly, the <strong>Flos Arco LED peaks at 240 cm</strong>—leaving only ~<strong>2 cm</strong> below a confirmed <strong>242 cm</strong> ceiling (or 0 cm if placed on a rug) and looking visually compressed. Better 242 cm-friendly options with the same Milanese DNA:
+              Carrara marble base tucks into the NE lounge corner behind Thonet B9 (<code>440, 106 cm</code>), clearing the balcony column by <strong>38 cm</strong> and projecting its <strong>217 cm</strong> telescoping arch cleanly over the Santiago coffee table. Because the apex peaks around <strong>238–240 cm</strong> under the confirmed <strong>242 cm</strong> ceiling, place the marble block directly on the anthracite tiles (not on a thick rug) and verify overhead clearance in person.
             </p>
             <ul class="study-list">
-              <li><strong>Flos Parentesi (Castiglioni, 1971)</strong><span>Tension wire · adapts to 242 cm</span></li>
-              <li><strong>Flos Toio (Castiglioni, 1962)</strong><span>H 158–195 cm · 47 cm headroom</span></li>
-              <li><strong>Flos Stylos (#1032, Castiglioni)</strong><span>H 200 cm · opal light column</span></li>
-              <li><strong>Flos Glo-Ball F3 (#1149)</strong><span>H 185 cm · Ø 44 cm opal globe</span></li>
-              <li><strong>Foscarini Twiggy</strong><span>H 195–215 cm · lower overhead arc</span></li>
+              <li><strong>Flos Arco LED (Castiglioni, 1962)</strong><span>Preferred · NE behind B9 · 217 cm reach</span></li>
+              <li><strong>Flos Parentesi (Castiglioni, 1971)</strong><span>Fallback · tension wire adapts to 242 cm</span></li>
+              <li><strong>Flos Toio (Castiglioni, 1962)</strong><span>Fallback · H 158–195 cm · 47 cm headroom</span></li>
+              <li><strong>Flos Glo-Ball F3 (#1149)</strong><span>Fallback · H 185 cm · Ø 44 cm opal globe</span></li>
+              <li><strong>Foscarini Twiggy</strong><span>Fallback · H 195–215 cm · lower arc</span></li>
             </ul>
             <div class="watchout">
-              <strong>Verdict:</strong> Skip the Arco at 242 cm unless you test one under a 240 cm soffit in person; Parentesi, Toio, Glo-Ball F3, or Twiggy fit the room's proportions naturally.
+              <strong>Placement watch-out:</strong> Keep the marble block off the 300×400 wool rug edge on the bare anthracite tiles so the top of the stainless arch stays clear of the 242 cm ceiling slab.
             </div>
           </div>
 
@@ -1962,7 +1962,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       accent:    '#DCE5DF'
     };
 
-    var salonState = { mode: 'paired', showArco: false };
+    var salonState = { mode: 'paired', showArco: true };
 
     function renderItem(item, bx, by) {
       var px = bx + item.x * CM_TO_PX;
@@ -1973,7 +1973,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       var model = item.model || item.id;
       var isForest = item.id === 'side_table';
       var isB9 = model === 'thonet_b9';
-      var isArco = item.id === 'arco_base';
+      var isArco = item.id === 'arco_base' || model === 'arco_lamp';
       var isFloorLamp = model === 'floor_lamp';
       var isPendant = model === 'linear_pendant' || model === 'pendant';
       var isSantiago = model === 'santiago_table';
@@ -2006,7 +2006,7 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
       }
 
       var fs = Math.min(7.2, Math.max(3.6, Math.min(pw, ph) * 0.16));
-      var label = item.label || '';
+      var label = isArco ? 'Arco' : (item.label || '');
       var textColor = isForest ? '#FFFFFF' : '#1E1D1B';
       var fillOpacity = isBarUpper ? '0.32' : '0.92';
       var rx = isSantiago ? (pw / 2) : 1;
@@ -2036,12 +2036,12 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
     }
 
     function renderArcoOverlay(bx, by) {
-      var ax = bx + 447 * CM_TO_PX;
-      var ay = by + 136 * CM_TO_PX;
-      var tx = bx + 299 * CM_TO_PX;
-      var ty = by + 294.5 * CM_TO_PX;
-      var cx = bx + 425 * CM_TO_PX;
-      var cy = by + 245 * CM_TO_PX;
+      var ax = bx + 440 * CM_TO_PX;
+      var ay = by + 106 * CM_TO_PX;
+      var tx = bx + 310 * CM_TO_PX;
+      var ty = by + 280 * CM_TO_PX;
+      var cx = bx + 392 * CM_TO_PX;
+      var cy = by + 188 * CM_TO_PX;
       var rHead = 16 * CM_TO_PX;
 
       return '<g class="arco-overlay">' +
@@ -2128,12 +2128,8 @@ title: "Zwyssigstrasse 11 — Architectural Soft-Modernism"
         });
       }
       var visibleItems = salonState.showArco
-        ? baseItems.map(function (it) {
-            return it.id === 'floor_lamp'
-              ? { id: 'arco_base', type: 'accent', label: 'Arco', w: 24, d: 24, x: 435, y: 124, status: 'considering' }
-              : it;
-          })
-        : baseItems;
+        ? baseItems
+        : baseItems.filter(function (it) { return it.id !== 'floor_lamp'; });
 
       salonCanvas.innerHTML = buildRoomSvgHtml('living_room', visibleItems, {
         showArco: salonState.showArco,

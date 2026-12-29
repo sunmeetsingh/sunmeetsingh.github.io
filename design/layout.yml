@@ -350,7 +350,7 @@ rooms:
     walls:
       plan_left: concrete-look (Betonoptik) stub return wall continuing south from stairwell corner, then open to entrée/corridor
         past stepped tall cabinets
-      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.25 m kitchen run along this wall)
+      plan_top: concrete-look (Betonoptik) interior wall shared with Treppenhaus (4.10 m modular kitchen run along this wall)
       plan_right: open to living_room (no wall — continues to balkon glazing)
       plan_bottom: open to living_room (dotted/imaginary boundary)
     adjacent_to:
@@ -369,9 +369,8 @@ rooms:
     windows: []
     fixed_elements:
     - textured grey concrete-look (Betonoptik) plaster across north wall and west return wall
-    - 4.25 m north run — 45 cm tall matte-white pantry, 60 cm Miele stainless oven tower, dark anthracite stone counter w/
-      stainless sink & dishwasher, 4 upper wall cabinets (2 glass-front center units + dark inset panel on left), freestanding
-      brushed-stainless Bosch fridge/freezer
+    - 4.10 m modular north run (45 cm pantry + 60 cm Miele oven + 4×60 cm dark stone counter/sink/dishwasher & 4 uppers incl.
+      2 glass-front + 65 cm freestanding Bosch fridge)
     - kitchen island (215 × 122 × 90 cm, matte-white handleless base, warm wood butcherblock top, BORA center-downdraft induction
       hob, circular pop-up power outlet, ~28 cm East wood overhang; 85 cm west of east balcony glazing, 145 cm north of Ø
       21 cm corridor/balcony pillar line)
@@ -479,7 +478,8 @@ rooms:
     - Soltech Grove top plant light (45.7 cm, 3000K, no-drill 20×20 mm black aluminum rail across K2 uprights + Shelly Plug
       S Gen3, planned)
     - flatweave / low-pile wool rug (300 × 400 cm, warm stone/greige melange, UFH-safe underlay — Priority
-    - 242 cm-friendly ambient/reading lighting (Flos Parentesi / Toio / Stylos / Glo-Ball F3 / Foscarini Twiggy)
+    - Flos Arco LED floor lamp (Castiglioni, 1962 — Carrara marble base at NE behind Thonet B9, 217 cm arch over Santiago
+      coffee table; verify 238–240 cm apex clearance under 242 cm ceiling)
     notes:
     - 45 m² includes the open-plan kitchen-dining-living flow (dining moves to wintergarten)
     - dominant fixed element: dark anthracite large-format tiles — design works with them

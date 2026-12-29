@@ -56,17 +56,17 @@
   <g fill="url(#wardrobe-X)" stroke="#666" stroke-width="1">
     <rect x="140" y="248" width="202" height="36" />
     <rect x="450" y="62" width="96" height="96" />
-    <rect x="450" y="248" width="255" height="36" />
+    <rect x="450" y="248" width="246" height="36" />
     <rect x="414" y="332" width="36" height="85" />
     <rect x="306" y="370" width="36" height="76" />
   </g>
 
   <!-- Kitchen Island -->
   <rect x="553" y="328" width="129" height="73" fill="#fafafa" stroke="#888" stroke-width="1" />
-  <circle cx="582" cy="352" r="8" fill="none" stroke="#888" />
-  <circle cx="582" cy="367" r="8" fill="none" stroke="#888" />
-  <circle cx="610" cy="352" r="8" fill="none" stroke="#888" />
-  <circle cx="610" cy="367" r="8" fill="none" stroke="#888" />
+  <circle cx="593" cy="346" r="8" fill="none" stroke="#888" />
+  <circle cx="593" cy="360" r="8" fill="none" stroke="#888" />
+  <circle cx="616" cy="346" r="8" fill="none" stroke="#888" />
+  <circle cx="616" cy="360" r="8" fill="none" stroke="#888" />
 
   <!-- ==================== FURNITURE ==================== -->
   <!-- Living Room Sofa (L-shape, scaled and shifted) -->

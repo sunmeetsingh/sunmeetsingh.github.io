@@ -34,7 +34,7 @@ living_room:
   - { id: wassily_1,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 290, y: 150, rotation: 0, height_cm: 73, elevation_cm: 0, status: purchased }
   - { id: thonet_b9,       model: thonet_b9,       type: table,   label: "Thonet B9",         w: 65,  d: 45,  x: 372, y: 122, height_cm: 50.5, elevation_cm: 0, status: purchased }
   - { id: wassily_2,       model: wassily,         type: chair,   label: "Wassily",           w: 79,  d: 69,  x: 206, y: 150, rotation: 0, height_cm: 73, elevation_cm: 0, status: purchased }
-  - { id: floor_lamp,      model: floor_lamp,      type: accent,  label: "Lamp",              w: 36,  d: 36,  x: 428, y: 62,  height_cm: 185, elevation_cm: 0, status: considering }
+  - { id: floor_lamp,      model: arco_lamp,       type: accent,  label: "Flos Arco",         w: 24,  d: 24,  x: 428, y: 94,  height_cm: 238, elevation_cm: 0, status: considering }
   - { id: living_rug,      model: rug,             type: accent,  label: "Wool Rug 300×400",  w: 300, d: 400, x: 155, y: 78,  height_cm: 1, elevation_cm: 0, status: planned, render_2d: false }
 
 wintergarten:
@@ -87,10 +87,10 @@ guest_bedroom:
 küche:
   # Room: 482 × 250 cm (origin X=7.50, Z=4.133). Textured grey concrete-look (Betonoptik) north & west return walls.
   # Island tape-measured Dec 2026: 215 × 122 cm, 85 cm west of East glass (X=12.217 → x=172..387), 145 cm north of Ø21 cm pillar (Z=8.145 → y=134..256).
-  - { id: kitchen_north_wall, model: kitchen_north_run, type: storage,   label: "Kitchen Wall",   w: 425, d: 60,  x: 0,   y: 0,   height_cm: 212, elevation_cm: 0, status: purchased }
+  - { id: kitchen_north_wall, model: kitchen_north_run, type: storage,   label: "Kitchen Wall",   w: 410, d: 60,  x: 0,   y: 0,   height_cm: 214, elevation_cm: 0, status: purchased }
   - { id: kitchen_island,     model: kitchen_island,    type: appliance, label: "Island 215×122", w: 215, d: 122, x: 172, y: 134, height_cm: 90,  elevation_cm: 0, status: purchased }
-  - { id: island_stool_1,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 372, y: 146, height_cm: 98,  elevation_cm: 0, status: purchased }
-  - { id: island_stool_2,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 372, y: 202, height_cm: 98,  elevation_cm: 0, status: purchased }
+  - { id: island_stool_1,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 374, y: 146, height_cm: 98,  elevation_cm: 0, status: purchased }
+  - { id: island_stool_2,     model: counter_stool,     type: chair,     label: "",               w: 44,  d: 44,  x: 374, y: 202, height_cm: 98,  elevation_cm: 0, status: purchased }
 
 bad:
   # Room: 245 × 305 cm. en-suite to master.
